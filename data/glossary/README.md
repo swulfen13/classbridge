@@ -28,7 +28,7 @@ An open list of German school terms with translations into the languages of newl
 
 Some terms are left out on purpose, because the word alone is ambiguous: *Satz* (sentence, theorem), *Lösung* (solution to a problem, chemical solution), *Kreis* (shape, sitting in a circle), *Wurzel* (square root, plant root), *Spannung* (voltage, suspense). Where possible the list has the unambiguous form instead, such as *elektrische Spannung* or *Quadratwurzel*. A few entries can still misfire, for example *Umfang* when it means "amount" or *Note* in a music lesson.
 
-`eval-sentences.json` has 30 classroom sentences with the ids of the terms they contain. `node scripts/eval-glossary.ts` translates them with and without the glossary and prints the share of correct terms per language. It needs an `ANTHROPIC_API_KEY`. No result is published here yet.
+`eval-sentences.json` has 30 classroom sentences with the ids of the terms they contain. `node scripts/eval-glossary.ts` translates them with and without the glossary and prints the share of correct terms per language. It needs a `GEMINI_API_KEY` or an `ANTHROPIC_API_KEY`. No result is published here yet.
 
 ## Next steps
 

@@ -4,6 +4,7 @@ import type { Page } from "../main";
 import { createTeacherRoom } from "../room/teacher";
 import { h } from "../shared/dom";
 import type { TeacherRoom, Translator } from "../shared/types";
+import { createCloud, type Cloud } from "../translate/cloud";
 import { createTranslator } from "../translate/index";
 import { mountJoinScreen } from "./join-screen";
 import { STRINGS, type Ui } from "./strings";
@@ -27,23 +28,24 @@ export const teacherPage: Page = (root) => {
     const host = h("div", { class: "tv-message", role: "status" }, h("p", {}, t.opening));
     root.replaceChildren(host);
     try {
-      const translator = createTranslator();
+      const cloud = createCloud();
+      const translator = createTranslator(cloud);
       const code = await newRoomCode();
       if (gone) return;
       room = createTeacherRoom({ code, bus: openTeacherBus(code), translate: translator.translate });
-      showJoin(room, translator);
+      showJoin(room, translator, cloud);
     } catch (err) {
       console.error(err);
       host.replaceChildren(h("p", {}, t.roomFailed), h("button", { class: "btn btn-primary", type: "button", onclick: () => void open() }, t.retry));
     }
   }
 
-  function showJoin(current: TeacherRoom, translator: Translator) {
+  function showJoin(current: TeacherRoom, translator: Translator, cloud: Cloud) {
     const joinUrl = `${location.origin}/join/${current.state.code}`;
     const onStart = () => {
       unmount();
       teaching = true;
-      unmount = mountTeacherView(root, current, { ui, joinUrl, translator, onUi });
+      unmount = mountTeacherView(root, current, { ui, joinUrl, translator, cloud, onUi });
       root.querySelector<HTMLElement>(".tv-mic:enabled, .tv-input")?.focus();
     };
     root.replaceChildren();

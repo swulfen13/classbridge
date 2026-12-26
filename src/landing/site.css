@@ -1,0 +1,45 @@
+/*
+ * What the pages around the app share: squared paper with a red margin line, blue ink, one headline font.
+ * The app views (.tv, .sv) inside the devices keep their own look.
+ */
+@import "@fontsource-variable/gabarito";
+/* Same widths as Gabarito, so nothing jumps when the font arrives. */
+@font-face { font-family: "Gabarito Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 92%; ascent-override: 104%; descent-override: 26%; line-gap-override: 0%; }
+
+.site {
+  /* The red margin line. Text starts right of it, and the covers fold at the same place. */
+  --line-x: max(calc(3 * var(--square)), calc((100vw - 1440px) / 2 + 3 * var(--square)));
+  --start: calc(var(--line-x) + 1.5 * var(--square));
+  --end: calc(var(--line-x) - 1 * var(--square));
+  background: var(--sheet); color: var(--pen-text);
+}
+.site :focus-visible { outline-color: var(--pen); outline-offset: 3px; }
+.site .on-ink :focus-visible { outline-color: var(--teacher); }
+
+.paper {
+  position: relative; background-color: var(--sheet);
+  background-image: linear-gradient(var(--margin-line), var(--margin-line)), linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px);
+  background-size: 2px 100%, var(--square) var(--square), var(--square) var(--square);
+  background-position: var(--line-x) 0, var(--line-x) 0, var(--line-x) 0;
+  background-repeat: no-repeat, repeat, repeat;
+}
+
+.site-logo { display: inline-flex; align-items: center; gap: 0.4em; min-block-size: var(--tap); color: var(--pen); font: 800 1.625rem/1 var(--display); letter-spacing: -0.01em; text-decoration: none; }
+.site-logo svg { inline-size: 1.25em; block-size: 1.25em; }
+
+.site-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-block-size: 3.5rem; padding: 0.5rem 1.5rem;
+  border: 2px solid var(--pen); border-radius: 10px; background: var(--sheet); color: var(--pen); font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
+}
+.site-btn:hover { background: #e8eefc; }
+.site-btn:active { transform: translateY(1px); }
+.site-btn-main { background: var(--pen); color: #fff; }
+.site-btn-main:hover { background: var(--pen-deep); border-color: var(--pen-deep); }
+.site-link { display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--pen); font-weight: 650; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+.site-link:hover { color: var(--pen-deep); text-decoration-thickness: 3px; }
+
+.site-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 calc(1.5 * var(--square)); padding: var(--square) var(--end) calc(2 * var(--square)) var(--start); }
+.site-foot .site-logo { margin-inline-end: auto; }
+
+@media (max-width: 1099px) { .site { --line-x: calc(1.5 * var(--square)); --start: calc(var(--line-x) + var(--square)); --end: var(--square); } }
+@media (max-width: 599px) { .site { --square: 20px; --line-x: 12px; --start: 28px; --end: 18px; } .site-foot .site-logo { inline-size: 100%; } }

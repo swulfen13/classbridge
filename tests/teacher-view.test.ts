@@ -164,6 +164,39 @@ describe("content", () => {
     await vi.waitFor(() => expect($("li.tv-notice").hidden).toBe(true));
   });
 
+  it("tells a question that is being translated from one that failed", () => {
+    const question = { kind: "question", id: "q", at: 1, lang: "uk", original: "Що це?", de: null } as const;
+    const { room, set } = fakeRoom({ inbox: [question] });
+    mount(room);
+    expect($(".tv-item-sub").textContent).toBe("Wird übersetzt …");
+    set({ inbox: [{ ...question, failed: true }] });
+    expect($(".tv-item-text").textContent).toBe("Що це?");
+    expect($(".tv-item-sub").textContent).toBe("Konnte nicht übersetzt werden");
+  });
+
+  it.each([["gemini", "Google Gemini"], ["claude", "Anthropic Claude"], [null, "bleibt auf diesem Computer"]] as const)(
+    "says where sentences go: %s",
+    async (provider, text) => {
+      mount(fakeRoom().room, { cloud: { provider: async () => provider } });
+      await vi.waitFor(() => expect($(".tv-composer").textContent).toContain(text));
+    },
+  );
+
+  it("does not claim anything while the server cannot be asked", async () => {
+    vi.useFakeTimers();
+    try {
+      const provider = vi.fn(async (): Promise<"gemini" | undefined> => undefined);
+      mount(fakeRoom().room, { cloud: { provider } });
+      await vi.advanceTimersByTimeAsync(0);
+      expect($(".tv-composer").textContent).not.toContain("Übersetzung");
+      provider.mockResolvedValue("gemini");
+      await vi.advanceTimersByTimeAsync(5000);
+      expect($(".tv-composer").textContent).toContain("Google Gemini");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("leaves out microphone, header and overlays in compact mode", () => {
     const { room } = fakeRoom({ captions: [caption("a", 3)] });
     mount(room, { compact: true });

@@ -1,4 +1,4 @@
-/** Client for our own POST /api/translate (Claude). The key stays on the server. */
+/** Client for our own /api/translate (Gemini or Claude). The key stays on the server. */
 import type { AnyLang } from "../shared/langs";
 import type { Translate, TranslateError, TranslateResult } from "../shared/types";
 
@@ -10,31 +10,35 @@ const MAX_CONTEXT = 3;
 const FAILURES_BEFORE_PAUSE = 2;
 const PAUSE_MS = 15_000;
 
+export type CloudProvider = "gemini" | "claude";
+
 export interface Cloud {
+  /** Who receives the sentences. null = nobody, undefined = the server could not be asked right now. */
+  provider(): Promise<CloudProvider | null | undefined>;
   configured(): Promise<boolean>;
   translate: Translate;
 }
 
 export function createCloud(fetcher: typeof fetch = (...args) => fetch(...args), timeoutMs = 8_000): Cloud {
-  let known: boolean | undefined;
-  let checking: Promise<boolean> | undefined;
+  let known: CloudProvider | null | undefined;
+  let checking: Promise<CloudProvider | null | undefined> | undefined;
   let failures = 0;
   let pausedUntil = 0;
 
-  const check = async (): Promise<boolean> => {
+  const check = async () => {
     try {
       const res = await fetcher(URL, { signal: AbortSignal.timeout(timeoutMs) });
       // A static host answers with 404 or with index.html: no cloud there.
-      const body = (await res.json().catch(() => ({}))) as { configured?: unknown };
-      if (res.status < 500) known = body.configured === true;
-      return known === true;
+      const body = (await res.json().catch(() => ({}))) as { provider?: unknown };
+      if (res.status < 500) known = body.provider === "gemini" || body.provider === "claude" ? body.provider : null;
     } catch {
-      return false; // Offline right now. Ask again next time.
+      // Offline right now. Ask again next time.
     } finally {
       checking = undefined;
     }
+    return known;
   };
-  const configured = async () => known ?? (checking ??= check());
+  const provider = async () => (known === undefined ? (checking ??= check()) : known);
 
   const post = async (body: object): Promise<TranslateResult> => {
     try {
@@ -45,7 +49,7 @@ export function createCloud(fetcher: typeof fetch = (...args) => fetch(...args),
         signal: AbortSignal.timeout(timeoutMs),
       });
       if (res.status === 503 || res.status === 404) {
-        known = false;
+        known = null;
         return fail("not_configured");
       }
       if (res.status === 429) return fail("rate_limited");
@@ -58,10 +62,12 @@ export function createCloud(fetcher: typeof fetch = (...args) => fetch(...args),
   };
 
   return {
-    configured,
+    provider,
+    configured: async () => Boolean(await provider()),
 
     async translate({ text, from, to, context = [] }) {
-      if (!(await configured())) return fail(known === false ? "not_configured" : "failed");
+      const receiver = await provider();
+      if (!receiver) return fail(receiver === null ? "not_configured" : "failed");
       if (Date.now() < pausedUntil) return fail("failed");
 
       const recent = context.slice(-MAX_CONTEXT).map((sentence) => sentence.slice(-MAX_CHARS));

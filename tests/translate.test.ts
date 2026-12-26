@@ -34,7 +34,7 @@ type Handler = (body: { text: string; to: string[] }) => Response | Promise<Resp
 /** `post` missing = no key on the server. */
 function fakeServer(post?: Handler) {
   return vi.fn(async (_url: unknown, init?: RequestInit) => {
-    if (init?.method !== "POST") return Response.json({ configured: Boolean(post) });
+    if (init?.method !== "POST") return Response.json({ configured: Boolean(post), provider: post ? "gemini" : null });
     return post ? post(JSON.parse(String(init.body))) : Response.json({ error: "not_configured" }, { status: 503 });
   });
 }
@@ -117,9 +117,23 @@ describe("without a cloud", () => {
 });
 
 describe("cloud client", () => {
+  it.each(["gemini", "claude"] as const)("names %s as the receiver", async (id) => {
+    const cloud = createCloud(vi.fn(async () => Response.json({ configured: true, provider: id })) as unknown as typeof fetch);
+    expect(await cloud.provider()).toBe(id);
+    expect(await cloud.configured()).toBe(true);
+  });
+
+  it("tells nobody (null) from not known yet (undefined), and asks again after being offline", async () => {
+    expect(await createCloud(fakeServer() as unknown as typeof fetch).provider()).toBeNull();
+    const flaky = vi.fn(async () => Response.json({ configured: true, provider: "gemini" })).mockRejectedValueOnce(new TypeError("offline"));
+    const cloud = createCloud(flaky as unknown as typeof fetch);
+    expect(await cloud.provider()).toBeUndefined();
+    expect(await cloud.provider()).toBe("gemini");
+  });
+
   it("stops posting after a 503", async () => {
     const server = vi.fn(async (_url: unknown, init?: RequestInit) =>
-      init?.method === "POST" ? new Response("{}", { status: 503 }) : Response.json({ configured: true }),
+      init?.method === "POST" ? new Response("{}", { status: 503 }) : Response.json({ configured: true, provider: "gemini" }),
     );
     const cloud = createCloud(server as unknown as typeof fetch);
     const req = { ...de, to: ["ar" as const] };
@@ -133,7 +147,7 @@ describe("cloud client", () => {
     const hanging = vi.fn((_url: unknown, init?: RequestInit) =>
       init?.method === "POST"
         ? new Promise<Response>((_resolve, reject) => init.signal!.addEventListener("abort", () => reject(init.signal!.reason)))
-        : Promise.resolve(Response.json({ configured: true })),
+        : Promise.resolve(Response.json({ configured: true, provider: "gemini" })),
     );
     const cloud = createCloud(hanging as unknown as typeof fetch, 20);
     expect(await cloud.translate({ ...de, to: ["ar"] })).toEqual({ ok: false, error: "failed" });

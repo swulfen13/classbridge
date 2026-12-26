@@ -1,0 +1,10 @@
+/* Flat drawings of a laptop and a phone. Whatever is on the screens is the real app, scaled with zoom. */
+.dev-laptop, .dev-phone { background: var(--ink); overflow: hidden; }
+.dev-laptop { padding: 12px; border-radius: 18px; }
+.dev-phone { padding: 9px; border-radius: 34px; }
+.dev-screen { block-size: 100%; overflow: hidden; border-radius: 8px; background: var(--ink); }
+.dev-phone .dev-screen { border-radius: 26px; }
+.dev-laptop .dev-screen { background: var(--paper); }
+.dev-screen .tv, .dev-screen .tv-full { block-size: 100%; }
+.dev-screen > * { zoom: var(--dev-zoom, 1); }
+.dev-screen .tv-scroll, .dev-screen .sv-scroll, .dev-screen .sv-panel-body, .dev-screen .tv-items { scrollbar-width: none; }

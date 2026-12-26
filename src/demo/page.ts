@@ -1,4 +1,5 @@
 import "./demo.css";
+import { logo } from "../landing/site";
 import type { Page } from "../main";
 import { h } from "../shared/dom";
 import { LANG_INFO, type Lang } from "../shared/langs";
@@ -57,11 +58,11 @@ export const demoPage: Page = (root) => {
 
   // ---------- top ----------
 
-  const soundButton = h("button", { type: "button", class: "btn dm-sound", "aria-pressed": "false", "aria-label": "German speech", onclick: () => setSound(!sound) }, "Sound off");
+  const soundButton = h("button", { type: "button", class: "site-btn dm-sound", "aria-pressed": "false", "aria-label": "German speech", onclick: () => setSound(!sound) }, "Sound off");
   const top = h(
     "header",
-    { class: "dm-top on-ink" },
-    h("a", { class: "dm-brand", href: "/" }, "ClassBridge"),
+    { class: "dm-top" },
+    logo(),
     h("p", { class: "dm-honest" }, h("b", {}, "Scripted input, real app."), h("span", {}, " The words, translations and taps were written in advance. The rooms and all five screens are the app itself.")),
     canSpeak() && soundButton,
   );
@@ -82,13 +83,13 @@ export const demoPage: Page = (root) => {
   const glossLabel = h("span", { class: "dm-gloss-label" });
   const glossText = h("span", { class: "dm-gloss-text" });
   const gloss = h("p", { class: "dm-gloss" }, glossLabel, " ", glossText);
-  const start = h("button", { type: "button", class: "btn dm-start", onclick: () => play() }, glyph(PLAY), "Play the lesson");
+  const start = h("button", { type: "button", class: "site-btn site-btn-main dm-start", onclick: () => play() }, glyph(PLAY), "Play the lesson");
   const nextSteps = h(
     "div",
     { class: "dm-next" },
-    h("a", { class: "btn btn-primary", href: "/teacher" }, "Open your own room"),
-    h("a", { class: "btn", href: "/train" }, "Try the sign camera"),
-    h("button", { type: "button", class: "btn", onclick: () => restart() }, "Watch again"),
+    h("a", { class: "site-btn site-btn-main", href: "/teacher" }, "Open your own room"),
+    h("a", { class: "site-btn", href: "/train" }, "Try the sign camera"),
+    h("button", { type: "button", class: "site-btn", onclick: () => restart() }, "Watch again"),
   );
   const story = h("section", { class: "dm-story", "aria-label": "What is happening" }, noteBox, gloss, start, nextSteps);
 
@@ -305,8 +306,8 @@ export const demoPage: Page = (root) => {
   // ---------- controls ----------
 
   const toggleLabel = h("span");
-  const toggleButton = h("button", { type: "button", class: "btn dm-toggle", onclick: toggle });
-  const restartButton = h("button", { type: "button", class: "btn dm-restart", "aria-label": "Restart", title: "Restart", onclick: restart }, glyph(AGAIN, true));
+  const toggleButton = h("button", { type: "button", class: "site-btn site-btn-main dm-toggle", onclick: toggle });
+  const restartButton = h("button", { type: "button", class: "site-btn dm-restart", "aria-label": "Restart", title: "Restart", onclick: restart }, glyph(AGAIN, true));
   const time = h("span", { class: "dm-time" });
   const status = h("p", { class: "dm-status" });
   const steps = STEPS.map((step, i) => {
@@ -318,7 +319,7 @@ export const demoPage: Page = (root) => {
     return { ...step, end, fill, button, item };
   });
   const stepList = h("ol", { class: "dm-steps", "aria-label": "Jump to a moment" }, ...steps.map((x) => x.item));
-  const controls = h("footer", { class: "dm-player on-ink" }, h("div", { class: "dm-buttons" }, toggleButton, restartButton), stepList, h("div", { class: "dm-info" }, time, status));
+  const controls = h("footer", { class: "dm-player" }, h("div", { class: "dm-buttons" }, toggleButton, restartButton), stepList, h("div", { class: "dm-info" }, time, status));
 
   let shownToggle = "";
   function renderPlayer() {
@@ -383,7 +384,7 @@ export const demoPage: Page = (root) => {
     resumeWhenVisible = false;
   }
 
-  const page = h("div", { class: "dm" }, top, h("main", { class: "dm-main" }, story, tabs, teacherPane, stage), controls);
+  const page = h("div", { class: "site paper dm" }, top, h("main", { class: "dm-main" }, story, tabs, teacherPane, stage), controls);
   root.replaceChildren(page);
   document.title = "Demo lesson | ClassBridge";
   document.documentElement.lang = "en";

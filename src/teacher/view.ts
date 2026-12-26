@@ -5,6 +5,7 @@ import type { InboxItem, TeacherCaption, TeacherRoom, TeacherState, Translator }
 import { canRecognize, createRecognizer, installLocalSpeech, localSpeech, type LocalSpeech, type RecognizerState } from "../speech/recognize";
 import { canSpeak, speak } from "../speech/speak";
 import { icon, type IconName } from "./icons";
+import type { Cloud } from "../translate/cloud";
 import { createJoinPanel, createLangList } from "./join-panel";
 import { createLangNotices } from "./lang-notices";
 import { fillOf, hottest, markOf, MIN_STUDENTS_FOR_NUMBERS, type Mark } from "./radar";
@@ -13,6 +14,7 @@ import { STRINGS, type Ui } from "./strings";
 const TEACHER_SPEECH = "de-DE";
 /** A click this soon after a new item moved the list was aimed at the item that used to be there. */
 const MISCLICK_MS = 400;
+const ASK_AGAIN_MS = 5000;
 
 export interface TeacherViewOptions {
   ui: Ui;
@@ -21,6 +23,8 @@ export interface TeacherViewOptions {
   compact?: boolean;
   /** Enables the "download language" notices. */
   translator?: Translator;
+  /** Lets the view say which company the sentences go to. */
+  cloud?: Pick<Cloud, "provider">;
   /** false = no microphone and nothing read aloud. Default true. */
   speech?: boolean;
   /** The teacher switched the interface language. */
@@ -333,7 +337,7 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
       setText(text, item.de ?? item.original);
       text.lang = translated ? "de" : bcp47;
       text.dir = translated ? "ltr" : dir;
-      setText(sub, translated ? item.original : t().notTranslated);
+      setText(sub, translated ? item.original : item.failed ? t().notTranslated : t().translating);
       sub.lang = translated ? bcp47 : ui;
       sub.dir = translated ? dir : "ltr";
       sub.hidden = item.de === item.original;
@@ -426,6 +430,21 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
   const speechHint = h("p", { class: "tv-hint" }, h("span", { role: "status" }, speechText), " ", speechInstall);
   label(speechInstall, () => t().speechInstall);
 
+  const translateHint = h("p", { class: "tv-hint", hidden: true });
+  let translatedBy: keyof ReturnType<typeof t>["translatedBy"] | undefined;
+  staticTexts.push(() => {
+    translateHint.hidden = !translatedBy;
+    setText(translateHint, translatedBy ? t().translatedBy[translatedBy] : "");
+  });
+  /** While the server cannot be asked the line stays away, because "stays here" could be wrong. */
+  async function findTranslator() {
+    const provider = await opts.cloud?.provider();
+    if (disposed || !opts.cloud) return;
+    if (provider === undefined) return void setTimeout(findTranslator, ASK_AGAIN_MS);
+    translatedBy = provider ?? "device";
+    paintAll();
+  }
+
   function renderMic() {
     if (!full || !speech) return;
     const on = micWanted && !reading && micState === "listening";
@@ -480,7 +499,7 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
         local = s;
         if (!disposed) renderMic();
       });
-    return h("section", { class: "tv-composer" }, speech && mic.el, h("form", { class: "tv-form", onsubmit: submit }, field, send), speech && speechHint);
+    return h("section", { class: "tv-composer" }, speech && mic.el, h("form", { class: "tv-form", onsubmit: submit }, field, send), speech && speechHint, translateHint);
   }
 
   // ---- header, notices, dialogs ----
@@ -607,6 +626,7 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
   const container = h("div", { class: full ? "tv tv-full" : "tv tv-compact" }, view, ended, ...dialogs, frame);
   root.append(container);
   paintAll();
+  if (full) void findTranslator();
   const unsubscribe = room.subscribe(render);
 
   return () => {

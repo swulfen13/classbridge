@@ -1,149 +1,115 @@
 import "./landing.css";
 import glossaryUrl from "../../data/glossary/glossary.json?url";
-import { SENTENCES, SIGN } from "../demo/lesson";
 import type { Page } from "../main";
 import { h } from "../shared/dom";
-import { LANG_INFO, type Lang } from "../shared/langs";
-import { createCloud } from "../translate/cloud";
+import type { Scene } from "./scenes";
+import { drawing, logo } from "./site";
 
-const SENTENCE = SENTENCES.common;
-/** English first: most people who open this page read it. */
-const SHOWN: Lang[] = ["en", "ar", "uk", "tr", "de-simple"];
+const screen = () => h("div", { class: "dev-screen" });
+const device = (kind: "laptop" | "phone", className: string, on: HTMLElement) => h("div", { class: `dev-${kind} ${className}` }, on);
+/** A picture made of live views: nothing in it can be focused, and screen readers get one sentence instead. */
+const picture = (className: string, alt: string, ...devices: Node[]) =>
+  h("div", { class: className }, h("p", { class: "visually-hidden" }, alt), h("div", { class: "ld-inert", inert: true, "aria-hidden": "true" }, ...devices));
 
-const german = (text: string, className?: string) => h("span", { lang: "de", class: className }, text);
-const bar = (who: string, ...text: (Node | string)[]) => h("span", { class: `ld-bar is-${who}` }, ...text);
+/** One sentence per line, where there is room. */
+const title = (...lines: string[]) => h("h2", {}, ...lines.map((line) => h("span", {}, line)));
+const demoButton = () => h("a", { class: "site-btn site-btn-main", href: "/demo#play" }, "Watch the demo lesson");
 
-/** One sentence as the teacher says it, and as five phones show it. */
-function hero(): HTMLElement {
-  return h(
-    "figure",
-    { class: "ld-screen" },
-    h("figcaption", { class: "visually-hidden" }, "The teacher says one German sentence. Every phone shows it in another language."),
-    h("div", {}, h("span", { class: "ld-lang" }, "The teacher says"), h("p", { class: "ld-said", lang: "de" }, bar("teacher", SENTENCE.de))),
-    h(
-      "ul",
-      { class: "ld-read" },
-      ...SHOWN.map((lang, i) => {
-        const { bcp47, dir, en } = LANG_INFO[lang];
-        const line = h(
-          "li",
-          { class: "ld-line" },
-          h("span", { class: "ld-lang" }, en),
-          h("p", { lang: bcp47, dir }, bar("reader", SENTENCE.t[lang])),
-        );
-        line.style.setProperty("--i", String(i));
-        return line;
-      }),
-    ),
-  );
+function ruled() {
+  const lines = drawing("0 0 1000 14", "ld-ruled", "M2 4.5 997 2.5", "M5 12 992 10.5");
+  lines.setAttribute("preserveAspectRatio", "none");
+  return lines;
 }
-
-const direction = (title: string, text: (Node | string)[], ...example: Node[]) =>
-  h("li", { class: "ld-direction" }, h("div", {}, h("h3", {}, title), h("p", {}, ...text)), h("div", { class: "ld-example" }, ...example));
-
-const step = (label: string, ...content: (Node | string)[]) => h("p", {}, h("span", { class: "ld-label" }, label), ...content);
-
-const row = (what: string, ...where: (Node | string)[]) => h("tr", {}, h("th", { scope: "row" }, what), h("td", {}, ...where));
 
 export const landingPage: Page = (root) => {
   let gone = false;
-  /** What this very website does with a sentence, asked from its own server. */
-  const now = h("span", { class: "ld-now" });
+  const scenes: Scene[] = [];
+  const observers: IntersectionObserver[] = [];
 
+  const hero = { laptop: screen(), phones: [screen(), screen(), screen()] };
+  const sign = { phone: screen(), teacher: screen() };
+  const unclear = { phone: screen(), radar: h("div", { class: "ld-radar" }) };
+  const question = { phone: screen(), teacher: h("div", { class: "ld-asked" }) };
+  const count = h("p", { class: "visually-hidden", role: "status" });
+
+  const heroSection = h(
+    "section",
+    { class: "ld-hero paper" },
+    logo(),
+    h(
+      "h1",
+      {},
+      "The teacher speaks German. ",
+      // Ruled twice, the way German pupils mark the result of a calculation.
+      h("span", { class: "ld-result" }, "Every student reads along.", ruled()),
+    ),
+    h(
+      "div",
+      { class: "ld-pitch" },
+      h("p", {}, "Live captions on every phone, in the student’s own language, and deaf students can answer in signs."),
+      h("div", { class: "ld-actions" }, demoButton(), h("a", { class: "site-btn", href: "/teacher" }, "Start a room"), h("a", { class: "site-link", href: "/join" }, "Join with a code")),
+    ),
+    picture(
+      "ld-stage",
+      "The teacher’s laptop shows a German sentence. Three phones show the same sentence in Arabic, Ukrainian and easy German.",
+      device("laptop", "ld-laptop", hero.laptop),
+      ...hero.phones.map((on, i) => device("phone", `ld-phone ld-phone-${i + 1}`, on)),
+    ),
+  );
+  const signSection = h(
+    "section",
+    { class: "ld-cover ld-sign" },
+    h("div", { class: "ld-words" }, title("A deaf student signs. ", "The teacher reads it."), h("p", {}, "The phone’s camera recognises classroom signs. The picture stays on the phone.")),
+    picture(
+      "ld-scene",
+      "The student’s phone says what the teacher sees. The teacher’s screen shows the sign as a German sentence: “Bitte wiederholen.”, please repeat.",
+      device("phone", "ld-sign-phone", sign.phone),
+      drawing("0 0 200 110", "ld-arrow", "M6 92C44 30 108 10 186 38", "M156 12l32 27-36 21"),
+      device("laptop", "ld-sign-screen", sign.teacher),
+    ),
+  );
+  const unclearSection = h(
+    "section",
+    { class: "ld-cover ld-unclear" },
+    h("div", { class: "ld-words" }, title("Lost? One tap. ", "Nobody sees who."), h("p", {}, "The teacher sees at which sentence the class got lost. Try it: tap the pink button.")),
+    device("phone", "ld-tap", unclear.phone),
+    picture("ld-strip", "The teacher’s screen shows the lesson as a strip. The sentence that was hard stands out.", unclear.radar),
+    count,
+  );
+  const questionSection = h(
+    "section",
+    { class: "ld-cover ld-question" },
+    picture(
+      "ld-scene",
+      "A phone with a question in Ukrainian. The teacher reads it in German: “Kann man auch 8 als gemeinsamen Nenner nehmen?”, can we also use 8 as the common denominator?",
+      device("phone", "ld-ask-phone", question.phone),
+      question.teacher,
+    ),
+    h("div", { class: "ld-words" }, title("Asked in Ukrainian. ", "Read in German."), h("p", {}, "Students ask in the language they think in.")),
+  );
+  const limits = h(
+    "section",
+    { class: "ld-limits paper" },
+    h("h2", {}, "What it cannot do"),
+    h("div", {}, h(
+      "ul",
+      {},
+      h("li", {}, "It does not translate German Sign Language, only a fixed list of classroom signs and the finger alphabet."),
+      h("li", {}, "Sign recognition still waits for its first recordings."),
+      h("li", {}, "Translations are made by AI and can be wrong."),
+    ), demoButton()),
+  );
   const page = h(
     "div",
-    { class: "ld" },
-    h(
-      "header",
-      { class: "ld-hero on-ink" },
-      h("p", { class: "ld-brand" }, "ClassBridge"),
-      h(
-        "div",
-        { class: "ld-pitch" },
-        h("h1", {}, "The teacher speaks German. Every student reads along."),
-        h(
-          "p",
-          {},
-          "Live captions on each student’s own phone, in their own language. Deaf students read easy German and answer with classroom signs. For classes with newly arrived students, inclusive classes, and teachers without an interpreter.",
-        ),
-        h(
-          "div",
-          { class: "ld-actions" },
-          h("a", { class: "btn ld-main", href: "/demo#play" }, "Watch the demo lesson"),
-          h("div", { class: "ld-more" }, h("a", { class: "btn", href: "/teacher" }, "Start a room"), h("a", { class: "btn", href: "/join" }, "Join with a code")),
-        ),
-        h("p", { class: "ld-small" }, "The demo takes 90 seconds. No login, microphone or camera."),
-      ),
-      hero(),
-    ),
-    h(
-      "main",
-      {},
-      h(
-        "section",
-        { class: "ld-section" },
-        h("h2", {}, "Everyone in the room can say something"),
-        h(
-          "ul",
-          { class: "ld-directions" },
-          direction(
-            "The teacher to every student",
-            ["The teacher speaks or types. Each phone shows the sentence in Arabic, Ukrainian, Turkish, Russian, Polish, Romanian, English or easy German. School terms carry a short explanation. Students join with a QR code or four digits and need no account."],
-            step("Teacher says", bar("teacher", german(SENTENCES.parts.de))),
-            step("Student taps a term", h("span", { class: "ld-term" }, h("b", { lang: "de" }, "der Nenner"), " denominator")),
-          ),
-          direction(
-            "A signing student to the teacher",
-            ["The phone’s camera compares a sign with recorded ones. If it matches, the teacher reads a German sentence and can hear it too. Words outside the list can be spelled with the finger alphabet, and every sentence can also be tapped."],
-            step("Student signs", h("b", { class: "ld-gloss", lang: "de" }, SIGN.gloss)),
-            step("Teacher reads", bar("sign", german(SIGN.de)), h("span", { class: "ld-aside" }, SIGN.en)),
-          ),
-          direction(
-            "Every student to the teacher",
-            ["Students ask in their own language and the teacher reads German. One tap says “I did not understand”. The teacher sees which sentence was hard, never who tapped. In a class of one or two, no number is shown."],
-            step("Student asks", h("span", { lang: "uk" }, "Що таке знаменник?")),
-            step("Teacher reads", bar("question", german("Was ist ein Nenner?")), h("span", { class: "ld-aside" }, "What is a denominator?")),
-            step("Teacher sees", bar("unclear", "3 of 4"), h("span", { class: "ld-aside" }, "did not understand this sentence")),
-          ),
-        ),
-      ),
-      h(
-        "section",
-        { class: "ld-section ld-limits" },
-        h("h2", {}, "What it cannot do"),
-        h(
-          "ul",
-          {},
-          h("li", {}, h("b", {}, "It does not translate German Sign Language."), " DGS is a full language with its own grammar, facial expression and use of space. ClassBridge knows a fixed list of single classroom signs plus the finger alphabet."),
-          h("li", {}, h("b", {}, "Sign recognition starts empty."), " We are still collecting recordings. A sign is only recognised once it has been recorded; until then students tap the sentence."),
-          h("li", {}, h("b", {}, "Translations are automatic and can be wrong."), " That is why the German sentence stays visible under the translation. The glossary was drafted with AI and has not been checked by native speakers yet."),
-          h("li", {}, h("b", {}, "The teacher needs Chrome on a computer"), " for speech recognition and for translation without a cloud service. Easy German captions need the cloud service; without it these students read the original sentence with explained terms."),
-        ),
-      ),
-      h(
-        "section",
-        { class: "ld-section" },
-        h("h2", {}, "Where the words and pictures go"),
-        h(
-          "table",
-          { class: "ld-data" },
-          h(
-            "tbody",
-            {},
-            row("Captions and questions", "ClassBridge stores none of them. They pass through a realtime service (Supabase) to the phones in the room and are gone when the pages are closed."),
-            row("Camera picture", "Never leaves the device. The phone turns it into points of the hands and body, and only the recognised sentence is sent."),
-            row("Voice", "Chrome turns the teacher’s speech into text and may send the audio to Google. If Chrome’s on-device speech pack is installed, the audio stays on the computer. The teacher’s screen says which one applies. The same is true for students who speak a question instead of typing it; the phone says so while it listens."),
-            row("Translation", "Either by a cloud service (Claude by Anthropic), which then receives the sentence and up to three sentences before it, or by Chrome on the teacher’s computer, where the text stays.", now),
-            row("Sign recordings", "If you record signs, the browser keeps points as numbers on your device, no pictures, until you delete them. Nothing is uploaded."),
-          ),
-        ),
-      ),
-    ),
+    { class: "site ld" },
+    h("main", {}, heroSection, signSection, unclearSection, questionSection, limits),
     h(
       "footer",
-      { class: "ld-foot on-ink" },
-      h("a", { class: "ld-foot-main", href: "/demo#play" }, "Watch the demo lesson"),
-      h("nav", { "aria-label": "More" }, h("a", { href: "/train" }, "Record and test signs"), h("a", { href: glossaryUrl }, "School glossary (JSON, CC BY 4.0)")),
+      { class: "site-foot paper" },
+      logo(),
+      h("a", { class: "site-link", href: "/privacy" }, "Privacy"),
+      h("a", { class: "site-link", href: "/train" }, "Record signs"),
+      h("a", { class: "site-link", href: glossaryUrl }, "School glossary"),
     ),
   );
 
@@ -151,14 +117,50 @@ export const landingPage: Page = (root) => {
   document.title = "ClassBridge: live captions for every student in class";
   document.documentElement.lang = "en";
 
-  void createCloud()
-    .configured()
-    .then((cloud) => {
-      if (!gone) now.textContent = cloud ? "On this website the cloud service is switched on and is asked first." : "On this website the cloud service is switched off, so Chrome does the work.";
-    });
+  /** Plays only what somebody can see. With reduced motion the finished picture stays as it is. */
+  function run(scene: Scene, where: Element) {
+    if (gone) return scene.close();
+    scenes.push(scene);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") return;
+    let seen = false;
+    const update = () => (seen && !document.hidden ? scene.play() : scene.pause());
+    const observer = new IntersectionObserver(([entry]) => {
+      seen = entry!.isIntersecting;
+      update();
+    }, { threshold: 0.2 });
+    observer.observe(where);
+    observers.push(observer);
+    document.addEventListener("visibilitychange", update);
+    cleanups.push(() => document.removeEventListener("visibilitychange", update));
+  }
+  const cleanups: (() => void)[] = [];
+
+  async function mount() {
+    const { heroScene, signScene, unclearScene, questionScene } = await import("./scenes");
+    const all: [Element, () => Promise<Scene>][] = [
+      [heroSection, () => heroScene(hero.laptop, hero.phones)],
+      [signSection, () => signScene(sign.phone, sign.teacher)],
+      [unclearSection, () => unclearScene(unclear.phone, unclear.radar, (n, of) => {
+        const text = `The teacher sees: ${n} of ${of} did not understand this sentence.`;
+        if (count.textContent !== text) count.textContent = text;
+      })],
+      [questionSection, () => questionScene(question.phone, question.teacher)],
+    ];
+    for (const [where, open] of all) {
+      if (gone) return;
+      run(await open(), where);
+    }
+  }
+  // The text is painted first; the places of the devices are already reserved.
+  const start = setTimeout(() => void mount().catch((err) => console.error(err)), 30);
 
   return () => {
+    if (gone) return;
     gone = true;
+    clearTimeout(start);
+    for (const observer of observers) observer.disconnect();
+    for (const fn of cleanups) fn();
+    for (const scene of scenes) scene.close();
     page.remove();
   };
 };

@@ -366,7 +366,10 @@ describe("teacher: feedback", () => {
     deliver({ type: "question", student: "a", id: "q1", lang: "uk", text: "Що?" });
     deliver({ type: "question", student: "b", id: "q2", lang: "de-simple", text: "Was heißt das?" });
     await wait(0);
-    expect(teacher.state.inbox).toMatchObject([{ de: null }, { de: "Was heißt das?" }]);
+    expect(teacher.state.inbox).toMatchObject([{ de: null, failed: true }, { de: "Was heißt das?" }]);
+    expect(teacher.state.inbox[1]).not.toHaveProperty("failed");
+    // That message is about the teacher's own sentences.
+    expect(teacher.state.translateError).toBeNull();
     expect(translate).toHaveBeenCalledTimes(1);
   });
 

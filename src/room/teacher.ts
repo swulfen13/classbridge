@@ -105,14 +105,11 @@ export function createTeacherRoom(opts: {
   // --- translation -------------------------------------------------------------------------------
 
   async function run(text: string, from: AnyLang, to: AnyLang[], context: string[]): Promise<TranslateResult> {
-    let result: TranslateResult;
     try {
-      result = await translate({ text, from, to, context });
+      return await translate({ text, from, to, context });
     } catch {
-      result = { ok: false, error: "failed" };
+      return { ok: false, error: "failed" };
     }
-    if (!closed) store.set({ translateError: result.ok ? null : result.error });
-    return result;
   }
 
   /** The sentences just before `index`, by default the latest ones. */
@@ -125,6 +122,7 @@ export function createTeacherRoom(opts: {
     const index = captions.findIndex((c) => c.id === id);
     if (index < 0) return false;
     const result = await run(captions[index]!.de, "de", to, contextBefore(index));
+    if (!closed) store.set({ translateError: result.ok ? null : result.error });
     if (!result.ok || closed) return false;
     const t: Caption["t"] = {};
     for (const [lang, text] of Object.entries(result.t)) {
@@ -254,9 +252,11 @@ export function createTeacherRoom(opts: {
     addToInbox({ kind: "question", id, at: now(), lang, original: text, de: isGerman ? text : null });
     if (isGerman) return;
     const result = await run(text, lang, ["de"], contextBefore());
-    const de = result.ok ? result.t.de : undefined;
-    if (!de || closed) return;
-    store.set({ inbox: store.get().inbox.map((i) => (i.kind === "question" && i.id === id ? { ...i, de } : i)) });
+    if (closed) return;
+    // A failure belongs to this question. `translateError` is about the teacher's own sentences.
+    const de = (result.ok && result.t.de) || null;
+    const change = de ? { de } : { failed: true };
+    store.set({ inbox: store.get().inbox.map((i) => (i.kind === "question" && i.id === id ? { ...i, ...change } : i)) });
   }
 
   bus.onMessage((message) => {

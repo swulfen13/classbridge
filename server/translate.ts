@@ -1,7 +1,8 @@
-/** Translates one classroom sentence into all requested languages with one Claude request. */
+/** Translates one classroom sentence into all requested languages with one request to the model. */
 import { z } from "zod";
 import type { AnyLang } from "../src/shared/langs.js";
 import { matchEntries, type GlossaryEntry } from "../src/translate/match.js";
+import { askModel, type CallOptions } from "./provider.js";
 
 const LANG_NAMES: Record<AnyLang, string> = {
   de: "German",
@@ -15,7 +16,6 @@ const LANG_NAMES: Record<AnyLang, string> = {
   "de-simple": "easy German",
 };
 export const MAX_CHARS = 600;
-const API_TIMEOUT_MS = 7_000;
 
 const AnyLangSchema = z.enum(Object.keys(LANG_NAMES) as [AnyLang, ...AnyLang[]]);
 const Input = z.object({
@@ -42,12 +42,8 @@ export type TranslateBody = { t: Partial<Record<AnyLang, string>> } | { error: "
 export type Result = { status: number; body: TranslateBody };
 const fail = (status: number, error: "failed" | "rate_limited" = "failed"): Result => ({ status, body: { error } });
 
-export interface Options {
-  apiKey: string;
-  model: string;
+export interface Options extends CallOptions {
   glossary: readonly GlossaryEntry[];
-  fetcher?: typeof fetch;
-  timeoutMs?: number;
 }
 
 export async function translateText(body: unknown, options: Options): Promise<Result> {
@@ -63,7 +59,7 @@ export async function translateText(body: unknown, options: Options): Promise<Re
     translations: Object.fromEntries(to.flatMap((lang) => (lang in entry.t ? [[lang, entry.t[lang as keyof typeof entry.t]]] : []))),
   }));
 
-  const answer = await askClaude(
+  const answer = await askModel(
     {
       system: SYSTEM,
       user: JSON.stringify({ from, to: to.map((lang) => `${lang}: ${LANG_NAMES[lang]}`), context, terms, text }),
@@ -86,41 +82,6 @@ export async function translateText(body: unknown, options: Options): Promise<Re
     return fail(502);
   }
   return { status: 200, body: { t: output.data as Partial<Record<AnyLang, string>> } };
-}
-
-type Answer = { ok: true; json: unknown } | { ok: false; rateLimited: boolean };
-
-/** One structured request to the Messages API. Logs the kind of error only, never any text. */
-export async function askClaude(
-  prompt: { system: string; user: string; schema: object },
-  { apiKey, model, fetcher = fetch, timeoutMs = API_TIMEOUT_MS }: Omit<Options, "glossary">,
-): Promise<Answer> {
-  const failed = (reason: string, rateLimited = false): Answer => {
-    console.error("translation failed:", reason);
-    return { ok: false, rateLimited };
-  };
-  try {
-    const res = await fetcher("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": apiKey, "anthropic-version": "2026-10-21" },
-      body: JSON.stringify({
-        model,
-        max_tokens: 8_000, // Thinking counts too. Low effort keeps it short.
-        system: prompt.system,
-        output_config: { effort: "low", format: { type: "json_schema", schema: prompt.schema } },
-        messages: [{ role: "user", content: prompt.user }],
-      }),
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-    if (!res.ok) return failed(`API ${res.status}`, res.status === 429);
-    const message = (await res.json()) as { stop_reason: string; content: { type: string; text?: string }[] };
-    // "refusal" and "max_tokens" also arrive as HTTP 200, but without a complete answer.
-    if (message.stop_reason !== "end_turn") return failed(message.stop_reason);
-    const text = message.content.flatMap((block) => (block.type === "text" ? [block.text ?? ""] : [])).join("");
-    return { ok: true, json: JSON.parse(text) };
-  } catch (err) {
-    return failed((err as Error).name);
-  }
 }
 
 /** Browsers set these headers themselves, so other websites cannot use our key through their visitors. */

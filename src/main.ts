@@ -9,6 +9,7 @@ const routes: [RegExp, () => Promise<Page>][] = [
   [/^\/join(?:\/(\d{4}))?$/, async () => (await import("./student/page")).studentPage],
   [/^\/train$/, async () => (await import("./signs/train-page")).trainPage],
   [/^\/demo$/, async () => (await import("./demo/page")).demoPage],
+  [/^\/privacy$/, async () => (await import("./privacy/page")).privacyPage],
 ];
 
 const root = document.querySelector<HTMLElement>("#app")!;

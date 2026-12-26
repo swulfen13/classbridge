@@ -72,7 +72,7 @@ export interface TeacherCaption extends Caption {
 }
 
 export type InboxItem =
-  | { kind: "question"; id: string; at: number; lang: Lang; original: string; de: string | null }
+  | { kind: "question"; id: string; at: number; lang: Lang; original: string; de: string | null; /** Translation was tried and did not work. */ failed?: boolean }
   | { kind: "sign"; id: string; at: number; gloss: string; de: string };
 
 export interface TeacherState {

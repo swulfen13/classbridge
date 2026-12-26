@@ -43,6 +43,17 @@
   --s7: 4rem;
   --radius: 6px;
   --tap: 48px;
+
+  /* The website around the app (src/landing/site.css): a German exercise book. Royal-blue fountain pen on squared paper. */
+  --pen: #1d3fc4;
+  --pen-deep: #14297f;
+  --pen-text: #1a2450;
+  --sheet: #ffffff;
+  --karo: #dde8f7;
+  --rule: #a9c3e8;
+  --margin-line: #f0616b;
+  --square: 24px;
+  --display: "Gabarito Variable", "Gabarito Fallback", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

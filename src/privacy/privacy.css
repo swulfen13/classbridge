@@ -1,0 +1,28 @@
+/* A vocabulary page: the word in the margin column, the red line, the explanation, blue ruled lines. */
+.pv { min-block-size: 100dvh; --col: clamp(11rem, 26vw, 21rem); }
+.pv-head { padding: 0 var(--end) calc(2 * var(--square)) var(--start); background-size: 0 0, var(--square) var(--square), var(--square) var(--square); border-block-end: 1px solid var(--rule); }
+.pv-head .site-logo { block-size: calc(3 * var(--square)); padding-block-start: var(--square); }
+.pv-head h1 { max-inline-size: 14em; margin-block-start: calc(2 * var(--square)); color: var(--pen); font: 800 clamp(2.5rem, 5.6vw, 5rem) / 1 var(--display); letter-spacing: -0.02em; }
+.pv-head p { margin-block-start: var(--square); font-size: 1.3125rem; }
+
+.pv-table { inline-size: 100%; border-collapse: collapse; }
+.pv-table caption { padding: calc(3 * var(--square)) var(--end) var(--square) var(--start); color: var(--pen); font: 800 2.25rem / 1.1 var(--display); letter-spacing: -0.01em; text-align: start; }
+.pv-table tr { border-block: 1px solid var(--rule); }
+.pv-table :is(th, td) { padding-block: 1.375rem 1.5rem; text-align: start; vertical-align: top; font-size: 1.125rem; line-height: 1.55; }
+.pv-table th { inline-size: calc(var(--start) + var(--col)); padding-inline: var(--start) var(--square); border-inline-end: 2px solid var(--margin-line); font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+.pv-table td { padding-inline: calc(1.5 * var(--square)) var(--end); }
+.pv-table td b { font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+.pv-table td p { max-inline-size: 68ch; margin-block-start: 0.25rem; text-wrap: pretty; }
+.pv-now { font-weight: 700; color: var(--pen); }
+.pv .site-foot { padding-block-start: calc(2 * var(--square)); }
+.pv-back { inline-size: 1.25em; block-size: 1.25em; margin-inline-end: 0.4em; }
+
+@media (max-width: 699px) {
+  .pv-table, .pv-table caption, .pv-table tbody, .pv-table tr, .pv-table :is(th, td) { display: block; inline-size: auto; }
+  .pv-table caption { padding-block-start: calc(2 * var(--square)); }
+  .pv-table tr { background: linear-gradient(var(--margin-line), var(--margin-line)) var(--line-x) 0 / 2px 100% no-repeat; padding: 1.125rem var(--end) 1.25rem var(--start); }
+  .pv-table :is(th, td) { padding: 0; border: 0; }
+  .pv-table th { color: var(--pen); }
+  .pv-table td { margin-block-start: 0.25rem; font-size: 1.0625rem; }
+  .pv-table td b { font-size: 1.125rem; }
+}

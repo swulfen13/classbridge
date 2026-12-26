@@ -55,6 +55,11 @@ const de = {
   speechInstall: "Lieber auf diesem Computer verarbeiten",
   speechInstalling: "Sprachpaket wird geladen …",
   speechInstallFailed: "Das Sprachpaket ließ sich nicht laden.",
+  translatedBy: {
+    gemini: "Übersetzung: Sätze und Fragen gehen an Google Gemini.",
+    claude: "Übersetzung: Sätze und Fragen gehen an Anthropic Claude.",
+    device: "Übersetzung: bleibt auf diesem Computer.",
+  },
   typeHere: "Satz tippen",
   send: "Senden",
 
@@ -75,7 +80,8 @@ const de = {
   inboxEmpty: "Gebärden und Fragen erscheinen hier.",
   sign: "Gebärde",
   question: (lang: string) => `Frage auf ${lang}`,
-  notTranslated: "Noch nicht übersetzt",
+  translating: "Wird übersetzt …",
+  notTranslated: "Konnte nicht übersetzt werden",
   done: "Erledigt",
   doneLabel: (text: string) => `Erledigt: ${text}`,
   newSign: (text: string) => `Neue Gebärde: ${text}`,
@@ -145,6 +151,11 @@ const en: Strings = {
   speechInstall: "Process it on this computer instead",
   speechInstalling: "Downloading the speech pack …",
   speechInstallFailed: "The speech pack could not be downloaded.",
+  translatedBy: {
+    gemini: "Translation: sentences and questions go to Google Gemini.",
+    claude: "Translation: sentences and questions go to Anthropic Claude.",
+    device: "Translation: stays on this computer.",
+  },
   typeHere: "Type a sentence in German",
   send: "Send",
 
@@ -165,7 +176,8 @@ const en: Strings = {
   inboxEmpty: "Signs and questions appear here.",
   sign: "Signed",
   question: (lang) => `Question in ${lang}`,
-  notTranslated: "Not translated yet",
+  translating: "Translating …",
+  notTranslated: "Could not be translated",
   done: "Done",
   doneLabel: (text) => `Done: ${text}`,
   newSign: (text) => `New sign: ${text}`,

@@ -5,7 +5,7 @@ function localApi(): Plugin {
   return {
     name: "local-api",
     configureServer(server) {
-      Object.assign(process.env, loadEnv("development", process.cwd(), ["ANTHROPIC_"]));
+      Object.assign(process.env, loadEnv("development", process.cwd(), ["GEMINI_", "ANTHROPIC_", "TRANSLATE_"]));
       server.middlewares.use("/api/translate", async (req, res) => {
         const send = (status: number, body: unknown) => {
           res.statusCode = status;

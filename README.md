@@ -44,7 +44,7 @@ Machine translations can be wrong. The glossary and the interface texts were dra
 ```
 Teacher's laptop (Chrome)                               Students' phones
  speech → German sentence                               caption in own language
-        → translation (on the device, or Claude)   →    + checked school terms
+        → translation (Gemini, Claude or on device) →   + checked school terms
         → realtime channel "down"
  radar, questions, signs   ←  realtime channel "up"  ←  tap / question / sign
                                                         camera → landmarks → nearest neighbour
@@ -58,7 +58,8 @@ Teacher's laptop (Chrome)                               Students' phones
 
 - Captions, questions and signs are never written to a database, a file or a log. They live in the open browser tabs and pass through Supabase's realtime servers.
 - The camera image never leaves the phone. Only the recognised phrase is sent. The recording tool `/train` keeps hand positions (no images) in the browser of the device until you export or delete them.
-- Translation runs in the teacher's Chrome when the language packs are installed. If the operator configures an API key, sentences go to Anthropic's Claude instead. Do not use names of students in either case.
+- Translation: if the operator sets an API key, each sentence or question goes to that company, with up to three sentences before it. That is Google Gemini, or Anthropic Claude if only that key is set. Without a key, or if the service fails, the teacher's Chrome translates on the computer, as far as its language packs are installed. The teacher page names the company. Do not use names of students in any case.
+- We send Gemini requests with `store: false`. Google still logs prompts for a limited time to detect abuse. For users in the EEA, Switzerland and the UK, and on paid plans, Google's terms say prompts are not used to improve its products. On the free plan elsewhere they are ([terms](https://ai.google.dev/gemini-api/terms), effective 23 March 2026).
 - Speech recognition uses Chrome's on-device model when it is installed. Otherwise Chrome sends the audio to Google. The teacher page shows which one is active.
 - MediaPipe reports usage metrics to Google by default. We block that request.
 
@@ -78,8 +79,10 @@ Without any configuration the app syncs tabs of one browser, which is enough to 
 | Variable | Needed for |
 |---|---|
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY` | Connecting phones. Free Supabase project with public Realtime channels, publishable key. |
-| `ANTHROPIC_API_KEY` | Optional. Better translations and easy German. Server side only. Set a spending limit. |
-| `ANTHROPIC_MODEL` | Optional model override. |
+| `GEMINI_API_KEY` | Optional. Better translations and easy German with Google Gemini. Server side only. Set a spending limit. |
+| `ANTHROPIC_API_KEY` | Optional. The same with Anthropic Claude. Used if there is no Gemini key. |
+| `TRANSLATE_PROVIDER` | Optional. `gemini` or `claude` uses only that one, even if both keys are set. |
+| `GEMINI_MODEL`, `ANTHROPIC_MODEL` | Optional model overrides. Defaults: `gemini-3.5-flash-lite`, `claude-haiku-5-5`. |
 
 Copy `.env.example` to `.env.local`. For Vercel, set the same variables in the project settings.
 

@@ -6,6 +6,7 @@ import { DURATION, PHONES, QUESTION, SENTENCES, SIGN, STEPS, TIMELINE, type Sent
 import { demoPage } from "../src/demo/page";
 import { createPlayer } from "../src/demo/player";
 import { landingPage } from "../src/landing/page";
+import { privacyPage } from "../src/privacy/page";
 import { LANGS } from "../src/shared/langs";
 import { signByGloss } from "../src/signs/vocab";
 import { matchEntries, type GlossaryEntry } from "../src/translate/match";
@@ -180,11 +181,35 @@ describe("pages", () => {
     expect(document.querySelector(".sv")).toBeNull();
   });
 
-  it("landing offers the three ways in and says what the server does", async () => {
+  it("landing offers the three ways in and shows the real screens", async () => {
     leave = landingPage(document.body);
     const hrefs = [...document.querySelectorAll<HTMLAnchorElement>(".ld-actions a")].map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(["/demo#play", "/teacher", "/join"]);
-    await vi.waitFor(() => expect(document.querySelector(".ld-now")!.textContent).toContain("switched off"));
+    expect(document.body.textContent).not.toMatch(/—/);
+    await vi.advanceTimersByTimeAsync(50);
+    await vi.waitFor(() => expect(document.querySelectorAll(".ld-stage .sv")).toHaveLength(3));
+    await vi.waitFor(() => expect(document.querySelector(".ld-asked .tv-item-question .tv-item-text")!.textContent).toBe(QUESTION.de));
+    expect(document.querySelector(".ld-sign-screen .tv-item-sign .tv-item-text")!.textContent).toBe(SIGN.de);
+
+    leave!();
+    leave = undefined;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(vi.getTimerCount()).toBe(0);
+    expect(document.body.childElementCount).toBe(0);
+  });
+
+  it("landing can be left before its screens are there", async () => {
+    leave = landingPage(document.body);
+    leave!();
+    leave = undefined;
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(vi.getTimerCount()).toBe(0);
+    expect(document.querySelector(".sv")).toBeNull();
+  });
+
+  it("privacy says what the server does with a sentence", async () => {
+    leave = privacyPage(document.body);
+    await vi.waitFor(() => expect(document.querySelector(".pv-now")!.textContent).toContain("no cloud service"));
     expect(document.body.textContent).not.toMatch(/—/);
   });
 });
