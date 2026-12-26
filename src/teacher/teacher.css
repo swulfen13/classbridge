@@ -149,7 +149,9 @@
 .tv-lobby-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s3) var(--s6); }
 .tv-lobby-head h1 { font-size: var(--step-1); font-weight: 800; }
 .tv-lobby .tv-notice { padding-inline: var(--s6); }
-.tv-student { margin: var(--s3) var(--s6); background: var(--ink); color: var(--on-ink); }
+/* Demo site without a server: scanning would lead nowhere, so the student window takes its place. */
+.is-local :is(.tv-qr, .tv-scan, .tv-join-how, .tv-join-url) { display: none; }
+.tv-student { justify-self: start; align-self: flex-start; min-block-size: 4rem; margin: 0 var(--s6) var(--s6); padding-inline: var(--s6); background: var(--ink); color: var(--on-ink); font-size: var(--step-1); }
 .tv-student:hover { background: var(--ink-3); }
 .tv-lobby .tv-join { padding: var(--s4) var(--s6); }
 .tv-lobby-foot { position: sticky; inset-block-end: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: var(--s4) var(--s6); background: var(--ink); color: var(--on-ink); }

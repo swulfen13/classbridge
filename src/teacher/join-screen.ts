@@ -47,13 +47,14 @@ export function mountJoinScreen(root: HTMLElement, room: TeacherRoom, opts: Join
   });
   const container = h(
     "div",
-    { class: "tv tv-full" },
+    { class: opts.phonesCanJoin ? "tv tv-full" : "tv tv-full is-local" },
     h(
       "div",
       { class: "tv-lobby" },
       h("header", { class: "tv-lobby-head" }, h("h1", {}, "ClassBridge"), uiButton),
-      h("div", { class: "tv-notice-area" }, status, student, notices.el),
+      h("div", { class: "tv-notice-area" }, status, notices.el),
       panel.el,
+      student,
       h("div", { class: "tv-lobby-foot on-ink" }, count, langs.el, start),
     ),
   );
