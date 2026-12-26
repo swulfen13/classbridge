@@ -1,15 +1,17 @@
+import "../landing/site.css";
 import "./teacher.css";
 import { newRoomCode, openTeacherBus, realtimeMode } from "../bus/index";
 import type { Page } from "../main";
 import { createTeacherRoom } from "../room/teacher";
 import { h } from "../shared/dom";
 import type { TeacherRoom, Translator } from "../shared/types";
+import { joinUrl as joinPath } from "../shared/url";
 import { createCloud, type Cloud } from "../translate/cloud";
 import { createTranslator } from "../translate/index";
+import { logo } from "../landing/site";
 import { mountJoinScreen } from "./join-screen";
 import { STRINGS, type Ui } from "./strings";
 import { mountTeacherView } from "./view";
-import { appUrl } from "../shared/url";
 
 export const teacherPage: Page = (root) => {
   let ui: Ui = navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
@@ -26,7 +28,7 @@ export const teacherPage: Page = (root) => {
 
   async function open() {
     const t = STRINGS[ui];
-    const host = h("div", { class: "tv-message", role: "status" }, h("p", {}, t.opening));
+    const host = h("div", { class: "tv-message site paper", role: "status" }, logo(), h("p", {}, t.opening));
     root.replaceChildren(host);
     try {
       const cloud = createCloud();
@@ -37,20 +39,21 @@ export const teacherPage: Page = (root) => {
       showJoin(room, translator, cloud);
     } catch (err) {
       console.error(err);
-      host.replaceChildren(h("p", {}, t.roomFailed), h("button", { class: "btn btn-primary", type: "button", onclick: () => void open() }, t.retry));
+      host.replaceChildren(logo(), h("p", {}, t.roomFailed), h("button", { class: "site-btn site-btn-main", type: "button", onclick: () => void open() }, t.retry));
     }
   }
 
   function showJoin(current: TeacherRoom, translator: Translator, cloud: Cloud) {
-    const joinUrl = location.origin + appUrl(`join/${current.state.code}`);
+    const joinUrl = location.origin + joinPath(current.state.code);
+    const phonesCanJoin = realtimeMode() !== "this-browser";
     const onStart = () => {
       unmount();
       teaching = true;
-      unmount = mountTeacherView(root, current, { ui, joinUrl, translator, cloud, onUi });
+      unmount = mountTeacherView(root, current, { ui, joinUrl, translator, cloud, onUi, phonesCanJoin });
       root.querySelector<HTMLElement>(".tv-mic:enabled, .tv-input")?.focus();
     };
     root.replaceChildren();
-    unmount = mountJoinScreen(root, current, { ui, joinUrl, translator, onUi, onStart, phonesCanJoin: realtimeMode() !== "this-browser" });
+    unmount = mountJoinScreen(root, current, { ui, joinUrl, translator, onUi, onStart, phonesCanJoin });
   }
 
   const askBeforeLeaving = (e: BeforeUnloadEvent) => {

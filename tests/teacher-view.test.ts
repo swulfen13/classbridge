@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { InboxItem, TeacherCaption, TeacherRoom, TeacherState, Translator } from "../src/shared/types";
 import { hottest, markOf } from "../src/teacher/radar";
+import { mountJoinScreen } from "../src/teacher/join-screen";
 import { mountTeacherView } from "../src/teacher/view";
 
 const caption = (id: string, unclear = 0, de = `Satz ${id}.`): TeacherCaption => ({ id, de, t: {}, at: 1, unclear });
@@ -36,7 +37,7 @@ function fakeRoom(initial: Partial<TeacherState> = {}) {
 
 let unmount = () => {};
 const mount = (room: TeacherRoom, opts: Partial<Parameters<typeof mountTeacherView>[2]> = {}) => {
-  unmount = mountTeacherView(document.body, room, { ui: "de", joinUrl: "http://x.test/join/4821", ...opts });
+  unmount = mountTeacherView(document.body, room, { ui: "de", joinUrl: "http://x.test/join/?code=4821", ...opts });
 };
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
@@ -210,5 +211,40 @@ describe("content", () => {
     room.end();
     expect($(".tv-ended").hidden).toBe(false);
     expect($(".tv-view").hidden).toBe(true);
+  });
+});
+
+describe("start screen", () => {
+  const ready = { translate: vi.fn(), support: vi.fn(async () => "ready" as const), download: vi.fn(async () => "ready" as const) } satisfies Translator;
+  const open = (room: TeacherRoom, phonesCanJoin: boolean, onStart = () => {}) => {
+    unmount = mountJoinScreen(document.body, room, { ui: "en", joinUrl: "http://x.test/app/join/?code=4821", translator: ready, phonesCanJoin, onUi: () => {}, onStart });
+  };
+
+  it("shows code, QR code and an address without the code when phones can join", () => {
+    const onStart = vi.fn();
+    open(fakeRoom().room, true, onStart);
+    expect($(".tv-join-code").textContent).toBe("4821");
+    expect($(".tv-qr svg")).not.toBeNull();
+    expect($(".tv-join-url").textContent).toBe("x.test/app/join");
+    expect($(".tv-student")).toBeNull();
+    $(".tv-start").click();
+    expect(onStart).toHaveBeenCalledOnce();
+  });
+
+  it("without a server offers a student window first and the lesson once somebody is in", () => {
+    const popup = vi.spyOn(window, "open").mockReturnValue(null);
+    const { room, set } = fakeRoom({ students: 0, langs: {} });
+    open(room, false);
+    const main = () => [...document.querySelectorAll(".site-btn-main")].map((b) => b.classList.contains("tv-start") ? "start" : "student");
+    expect($(".tv-qr")).toBeNull();
+    expect(main()).toEqual(["student"]);
+    $(".tv-student").click();
+    expect(popup.mock.calls[0]![0]).toBe("http://x.test/app/join/?code=4821");
+    set({ students: 2, langs: { ar: 1, uk: 1 } });
+    expect(main()).toEqual(["start"]);
+    expect([...document.querySelectorAll<HTMLElement>(".tv-seat")].map((s) => s.dataset.lang)).toEqual(["ar", "uk", undefined]);
+    set({ students: 1, langs: { uk: 1 } });
+    expect([...document.querySelectorAll<HTMLElement>(".tv-seat")].map((s) => s.dataset.lang)).toEqual(["uk", undefined, undefined]);
+    popup.mockRestore();
   });
 });

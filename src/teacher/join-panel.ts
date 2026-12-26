@@ -1,6 +1,7 @@
 import QRCode from "qrcode";
 import { h } from "../shared/dom";
 import { LANG_INFO, LANGS, type Lang } from "../shared/langs";
+import { icon } from "./icons";
 import type { Strings } from "./strings";
 
 /** The students reading this do not know German yet, so the instruction comes in every language. */
@@ -56,12 +57,48 @@ export function createLangList() {
   };
 }
 
-/** Code, address and QR, used on the join screen and again as an overlay during the lesson. */
-export function createJoinPanel(code: string, joinUrl: string) {
-  const label = h("p", { class: "tv-join-label" });
+/** Without a server only windows of this browser can join. They open phone-sized and side by side, so the teacher's window stays visible. */
+function createStudentButton(joinUrl: string) {
+  const text = h("span");
+  let opened = 0;
+  const el = h(
+    "button",
+    {
+      class: "site-btn site-btn-main tv-student",
+      type: "button",
+      onclick: () => {
+        const left = Math.max(0, screen.availWidth - 410 * ((opened++ % 3) + 1));
+        window.open(joinUrl, "_blank", `popup,width=400,height=800,top=40,left=${left}`);
+      },
+    },
+    icon("phone"),
+    text,
+  );
+  return { el, text };
+}
+
+/** Code plus the way in (QR code and address, or student windows). Used on the start screen and again during the lesson. */
+export function createJoinPanel(code: string, joinUrl: string, phonesCanJoin: boolean) {
+  const label = h("h1", { class: "tv-join-label" });
+  // One digit per square, the way pupils write numbers in a maths exercise book.
+  const digits = h("p", { class: "tv-join-code", role: "img", "aria-label": code.split("").join(" ") }, ...code.split("").map((digit) => h("span", {}, digit)));
   const how = h("p", { class: "tv-join-how" });
+  if (!phonesCanJoin) {
+    const student = createStudentButton(joinUrl);
+    const el = h("div", { class: "tv-join is-local" }, h("div", { class: "tv-join-text" }, label, digits, how, student.el));
+    return {
+      el,
+      paint(t: Strings, students = 0) {
+        label.textContent = t.roomCode;
+        how.textContent = t.thisBrowserOnly;
+        student.text.textContent = students ? t.openAnother : t.openStudent;
+        // Once somebody is in, starting the lesson is the next step.
+        student.el.classList.toggle("site-btn-main", students === 0);
+      },
+    };
+  }
   const qr = qrSvg(joinUrl);
-  const address = joinUrl.replace(/^https?:\/\//, "").replace(/\/\d{4}$/, "");
+  const address = joinUrl.replace(/^https?:\/\//, "").replace(/\/?(\?code=)?\d{4}$/, "");
   const el = h(
     "div",
     { class: "tv-join" },
@@ -69,7 +106,7 @@ export function createJoinPanel(code: string, joinUrl: string) {
       "div",
       { class: "tv-join-text" },
       label,
-      h("p", { class: "tv-join-code", "aria-label": code.split("").join(" ") }, code),
+      digits,
       how,
       h("p", { class: "tv-join-url", dir: "ltr" }, address),
       h("ul", { class: "tv-scan" }, ...LANGS.map((l) => h("li", { lang: LANG_INFO[l].bcp47, dir: LANG_INFO[l].dir }, SCAN[l]))),
@@ -79,7 +116,7 @@ export function createJoinPanel(code: string, joinUrl: string) {
   el.querySelector(".tv-qr")!.append(qr);
   return {
     el,
-    paint(t: Strings) {
+    paint(t: Strings, _students = 0) {
       label.textContent = t.roomCode;
       how.textContent = t.joinHow;
       qr.setAttribute("aria-label", t.qrAlt);

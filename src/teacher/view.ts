@@ -1,3 +1,4 @@
+import "../landing/site.css";
 import "./teacher.css";
 import { h } from "../shared/dom";
 import { LANG_INFO } from "../shared/langs";
@@ -22,6 +23,8 @@ export interface TeacherViewOptions {
   joinUrl: string;
   /** Embedded next to phones on the demo page: captions, radar and inbox only. */
   compact?: boolean;
+  /** false = only windows of this browser can join, so the code comes with a button instead of a QR code. Default true. */
+  phonesCanJoin?: boolean;
   /** Enables the "download language" notices. */
   translator?: Translator;
   /** Lets the view say which company the sentences go to. */
@@ -523,12 +526,14 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
   };
 
   function createHeader() {
-    const panel = createJoinPanel(room.state.code, opts.joinUrl);
+    const phonesCanJoin = opts.phonesCanJoin ?? true;
+    const panel = createJoinPanel(room.state.code, opts.joinUrl, phonesCanJoin);
+    const showJoin = () => (phonesCanJoin ? t().showQr : t().openStudent);
     staticTexts.push(() => panel.paint(t()));
     const close = iconButton("btn", "close", () => qrDialog.close());
     label(close.label, () => t().close);
     const qrDialog = dialog("tv-dialog-qr", close.el, panel.el);
-    ariaLabel(qrDialog, () => t().showQr);
+    ariaLabel(qrDialog, showJoin);
 
     const endTitle = h("h2");
     const endText = h("p");
@@ -548,8 +553,8 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
     label(keep, () => t().keepTeaching);
     label(end, () => t().endLesson);
 
-    const codeButton = h("button", { class: "tv-code", type: "button", onclick: () => qrDialog.showModal() }, h("span", {}, room.state.code), icon("qr"));
-    ariaLabel(codeButton, () => `${t().roomCode} ${room.state.code.split("").join(" ")}. ${t().showQr}`);
+    const codeButton = h("button", { class: "tv-code", type: "button", onclick: () => qrDialog.showModal() }, h("span", {}, room.state.code), icon(phonesCanJoin ? "qr" : "phone"));
+    ariaLabel(codeButton, () => `${t().roomCode} ${room.state.code.split("").join(" ")}. ${showJoin()}`);
     const uiButton = h("button", { class: "btn", type: "button", onclick: () => setUi(ui === "de" ? "en" : "de") });
     label(uiButton, () => t().otherUi);
     staticTexts.push(() => (uiButton.lang = ui === "de" ? "en" : "de"));
@@ -558,7 +563,7 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
 
     return h(
       "header",
-      { class: "tv-head on-ink" },
+      { class: "tv-head" },
       codeButton,
       h("p", { class: "tv-students" }, studentCount, " ", studentWord),
       langList.el,
@@ -572,7 +577,7 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
   label(endedTitle, () => t().endedTitle);
   label(endedText, () => t().endedText);
   label(newRoom, () => t().newRoom);
-  const ended = h("section", { class: "tv-ended", hidden: true }, endedTitle, endedText, full && newRoom);
+  const ended = h("section", { class: "tv-ended paper", hidden: true }, endedTitle, endedText, full && newRoom);
 
   function setUi(next: Ui) {
     ui = next;
@@ -623,7 +628,7 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
 
   const composer = full && createComposer();
   const header = full && createHeader();
-  const view = h("div", { class: "tv-view" }, header, h("div", { class: "tv-notice-area" }, statusNotice, translateNotice, notices?.el), stage, radar, inbox, composer);
+  const view = h("div", { class: "tv-view paper" }, header, h("div", { class: "tv-notice-area" }, statusNotice, translateNotice, notices?.el), stage, radar, inbox, composer);
   const container = h("div", { class: full ? "tv tv-full" : "tv tv-compact" }, view, ended, ...dialogs, frame);
   root.append(container);
   paintAll();

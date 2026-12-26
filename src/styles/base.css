@@ -48,6 +48,9 @@
   --pen: #1d3fc4;
   --pen-deep: #14297f;
   --pen-text: #1a2450;
+  /* Quiet text on paper, and the tint of a pressed or hovered blue control. */
+  --pen-quiet: #4a5580;
+  --pen-wash: #e8eefc;
   --sheet: #ffffff;
   --karo: #dde8f7;
   --rule: #a9c3e8;

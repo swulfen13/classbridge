@@ -1,4 +1,6 @@
+import "../landing/site.css";
 import "./train.css";
+import { logo } from "../landing/site";
 import type { Page } from "../main";
 import { h } from "../shared/dom";
 import { startCapture, type Capture, type CaptureError } from "./capture";
@@ -11,7 +13,6 @@ import { drawFrame, playFeatures } from "./skeleton";
 import { clearLocal, loadLocal, removeLocal, saveLocal } from "./store";
 import { put, TRAIN_STRINGS, type TrainLang } from "./train-strings";
 import { letterByGloss, LETTERS, signByGloss, SIGNS, type SignKind } from "./vocab";
-import { appUrl } from "../shared/url";
 
 const SERIES = 10;
 const GOAL = 30;
@@ -22,7 +23,7 @@ type Tab = (typeof TABS)[number];
 
 /** /train: record signs, check the recordings, try them live, measure how good they are, export them. */
 export const trainPage: Page = (root) => {
-  let lang: TrainLang = "de";
+  let lang: TrainLang = navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
   let t = TRAIN_STRINGS[lang];
   let tab: Tab = "record";
   let kind: SignKind = "sign";
@@ -57,18 +58,24 @@ export const trainPage: Page = (root) => {
   const view = h("div", { class: "tr-view" }, video, overlay, count, status);
   const cameraButtons = h("div", { class: "tr-row" });
   const cameraBox = h("div", { class: "tr-camera on-ink" }, view, cameraButtons);
-  const head = h("header", { class: "tr-head on-ink" });
+  const head = h("header", { class: "tr-head" });
   const intro = h("div", { class: "tr-intro" });
   const tabs = h("nav", { class: "tr-tabs" });
-  const above = h("div", { class: "tr-stack" });
-  const below = h("div", { class: "tr-stack" });
+  /** Who and what, or the text of a tab without a camera. */
+  const above = h("div", { class: "tr-above" });
+  /** Left of the camera: the sign to record, or what the recognition saw. */
+  const card = h("div", { class: "tr-card" });
+  /** How to record it. After the camera, so that a phone shows sign and camera together. */
+  const notes = h("div", { class: "tr-card tr-notes" });
+  const cover = h("section", { class: "tr-cover" }, card, cameraBox, notes);
+  const below = h("div", { class: "tr-below" });
   const side = h("aside", { class: "tr-side" });
-  const work = h("div", { class: "tr-stack" }, above, cameraBox, below);
-  const page = h("div", { class: "tr" }, head, h("main", { class: "tr-main" }, intro, tabs, h("div", { class: "tr-cols" }, work, side)));
+  const page = h("div", { class: "tr site paper" }, head, h("main", {}, intro, tabs, above, cover, below, side));
 
   const entries = () => (kind === "sign" ? SIGNS : LETTERS);
   const isMoving = () => kind === "letter" && letterByGloss.get(chosen.letter)!.moves;
   const wantedSegment = (): SegmentKind => (kind === "sign" ? "sign" : isMoving() ? "move" : "hold");
+  const recorded = (gloss: string) => all.samples.filter((s) => s.kind === kind && s.gloss === gloss);
   const button = (label: string, onClick: () => void, props: Record<string, unknown> = {}) =>
     h("button", { type: "button", class: "btn", onClick, ...props }, label);
 
@@ -126,7 +133,7 @@ export const trainPage: Page = (root) => {
         const result = recognize(segment, all);
         if (!result) continue;
         lastTest = result;
-        renderBelow();
+        renderCard();
         // The hold after a matched movement belongs to the same letter.
         if (result.match) break;
       }
@@ -175,6 +182,7 @@ export const trainPage: Page = (root) => {
       message = t.done;
       renderAll();
     } else {
+      renderCard();
       renderBelow();
       renderSide();
     }
@@ -183,6 +191,7 @@ export const trainPage: Page = (root) => {
   function removeTake(sample: Sample): void {
     setLocal({ version: 1, samples: local.samples.filter((s) => s.id !== sample.id) });
     watchStore(removeLocal(sample.id));
+    renderCard();
     renderBelow();
     renderSide();
   }
@@ -274,8 +283,7 @@ export const trainPage: Page = (root) => {
     document.title = `${t.title} – ClassBridge`;
     document.documentElement.lang = lang;
     head.replaceChildren(
-      h("a", { class: "tr-home", href: appUrl(), title: t.home }, "ClassBridge"),
-      h("h1", {}, t.title),
+      logo(),
       h(
         "div",
         { class: "tr-lang", role: "group", "aria-label": "Sprache / Language" },
@@ -291,7 +299,7 @@ export const trainPage: Page = (root) => {
   }
 
   function renderIntro(): void {
-    intro.replaceChildren(h("p", {}, t.intro), ...[...warnings].map((w) => h("p", { class: "tr-warning", role: "alert" }, t[w])));
+    intro.replaceChildren(h("h1", {}, t.title), h("p", {}, t.intro), ...[...warnings].map((w) => h("p", { class: "tr-warning", role: "alert" }, t[w])));
   }
 
   function renderTabs(): void {
@@ -331,28 +339,48 @@ export const trainPage: Page = (root) => {
       above.replaceChildren(kindToggle(), h("p", {}, text));
       return;
     }
-    const entry = (kind === "sign" ? signByGloss : letterByGloss).get(chosen[kind])!;
     above.replaceChildren(
-      h(
-        "div",
-        { class: "tr-row" },
-        kindToggle(),
-        select(t.person, SIGNERS, signer, (v) => {
-          signer = v;
-          renderBelow();
-        }),
-        select(t.what[kind], entries().map((e) => e.gloss), chosen[kind], pick),
-      ),
+      kindToggle(),
+      select(t.person, SIGNERS, signer, (v) => {
+        signer = v;
+        renderBelow();
+      }),
+      select(t.what[kind], entries().map((e) => e.gloss), chosen[kind], pick),
       h("p", { class: "tr-hint" }, t.personHint),
-      h(
-        "div",
-        { class: "tr-current" },
-        h("h2", { lang: "de" }, entry.gloss),
-        kind === "sign" && h("p", {}, `${t.teacherReads} `, h("strong", { lang: "de" }, entry.de)),
-        h("p", {}, h("a", { class: "tr-link", href: entry.lookup, target: "_blank", rel: "noreferrer" }, t.lookup[kind])),
-        h("p", { class: "tr-hint" }, t.learnFirst),
-      ),
+    );
+  }
+
+  /** Thirty squares in rows of ten: one series fills one row. */
+  function goalSquares(gloss: string): HTMLElement {
+    const samples = recorded(gloss);
+    const people = new Set(samples.map((s) => s.signer)).size;
+    return h(
+      "div",
+      { class: "tr-goal" },
+      h("div", { class: "tr-squares", "aria-hidden": "true" }, ...Array.from({ length: GOAL }, (_, i) => h("i", { class: i < samples.length && "is-full" }))),
+      h("p", {}, h("b", {}, `${samples.length}/${GOAL}`), samples.length > 0 && ` · ${persons(people)}`),
+    );
+  }
+  const persons = (n: number) => put(n === 1 ? t.person1 : t.persons, { n });
+
+  function renderCard(): void {
+    cover.hidden = tab !== "record" && tab !== "test";
+    notes.hidden = tab !== "record";
+    if (tab === "test") return renderTest();
+    if (tab !== "record") return;
+    const entry = (kind === "sign" ? signByGloss : letterByGloss).get(chosen[kind])!;
+    const list = entries();
+    const next = list[(list.findIndex((e) => e.gloss === entry.gloss) + 1) % list.length]!;
+    card.replaceChildren(
+      h("h2", { class: "tr-word", lang: "de" }, entry.gloss),
+      kind === "sign" ? h("p", { class: "tr-reads" }, `${t.teacherReads} `, h("strong", { lang: "de" }, entry.de)) : "",
+      goalSquares(entry.gloss),
+    );
+    notes.replaceChildren(
+      h("a", { class: "site-link tr-link", href: entry.lookup, target: "_blank", rel: "noreferrer" }, t.lookup[kind]),
+      h("p", {}, t.learnFirst),
       h("p", {}, kind === "sign" ? t.howSign : isMoving() ? t.howMove : t.howHold),
+      button(put(t.next, { gloss: next.gloss }), () => pick(next.gloss), { class: "site-btn tr-next", disabled: series !== null }),
     );
   }
 
@@ -378,8 +406,6 @@ export const trainPage: Page = (root) => {
 
   function renderCamera(): void {
     if (gone) return;
-    work.classList.toggle("is-test", tab === "test");
-    cameraBox.hidden = tab !== "record" && tab !== "test";
     view.classList.toggle("is-off", !camera);
     const buttons: HTMLElement[] = [];
     if (!camera) buttons.push(button(t.startCamera, startCamera, { class: "btn tr-go" }));
@@ -424,12 +450,12 @@ export const trainPage: Page = (root) => {
 
   function renderTest(): void {
     if (!lastTest) {
-      below.replaceChildren(h("p", { class: "tr-hint" }, t.nothingYet));
+      card.replaceChildren(h("p", { class: "tr-word tr-waiting" }, t.nothingYet));
       return;
     }
     const { match, ranked } = lastTest;
     const entry = match && (kind === "sign" ? signByGloss : letterByGloss).get(match.gloss);
-    below.replaceChildren(
+    card.replaceChildren(
       entry
         ? h("div", { class: "tr-result", lang: "de" }, h("strong", {}, entry.de), kind === "sign" && h("span", {}, entry.gloss))
         : h("p", { class: "tr-rejected" }, t.rejected),
@@ -446,7 +472,7 @@ export const trainPage: Page = (root) => {
 
   function renderEvaluation(): void {
     const running = evaluation === "running";
-    const parts: HTMLElement[] = [button(running ? t.checking : t.check, runEvaluation, { class: "btn btn-primary tr-start", disabled: running })];
+    const parts: HTMLElement[] = [button(running ? t.checking : t.check, runEvaluation, { class: "site-btn site-btn-main tr-start", disabled: running })];
     if (evaluation && evaluation !== "running") {
       const e = evaluation;
       if (e.accuracy !== null) {
@@ -486,7 +512,7 @@ export const trainPage: Page = (root) => {
       h(
         "div",
         { class: "tr-row" },
-        button(t.export, download, { class: "btn btn-primary", disabled: all.samples.length === 0 }),
+        button(t.export, download, { class: "site-btn site-btn-main tr-export", disabled: all.samples.length === 0 }),
         button(t.import, () => file.click()),
         file,
       ),
@@ -502,7 +528,7 @@ export const trainPage: Page = (root) => {
     for (const stop of stopPlaying) stop();
     stopPlaying = [];
     if (tab === "record") renderTakes();
-    else if (tab === "test") renderTest();
+    else if (tab === "test") below.replaceChildren();
     else if (tab === "check") renderEvaluation();
     else renderData();
   }
@@ -532,7 +558,7 @@ export const trainPage: Page = (root) => {
           },
         },
         h("span", { class: "tr-gloss", lang: "de" }, gloss),
-        h("span", { class: "tr-n" }, c ? `${n}/${GOAL} · ${put(t.persons, { n: c.people.size })}` : `0/${GOAL}`),
+        h("span", { class: "tr-n" }, c ? `${n}/${GOAL} · ${persons(c.people.size)}` : `0/${GOAL}`),
         h("span", { class: "tr-bar", "aria-hidden": "true" }, h("i", { style: `inline-size: ${Math.min(100, (n / GOAL) * 100)}%` })),
       );
     };
@@ -548,12 +574,13 @@ export const trainPage: Page = (root) => {
   function renderAll(): void {
     if (gone) return;
     const controls = (area: Element) => [...area.querySelectorAll<HTMLElement>("a, button, select")];
-    const area = [head, tabs, above, cameraButtons, below, side].find((x) => x.contains(document.activeElement));
+    const area = [head, tabs, above, card, cameraButtons, notes, below, side].find((x) => x.contains(document.activeElement));
     const index = area ? controls(area).indexOf(document.activeElement as HTMLElement) : -1;
     renderHead();
     renderIntro();
     renderTabs();
     renderAbove();
+    renderCard();
     renderCamera();
     renderBelow();
     renderSide();

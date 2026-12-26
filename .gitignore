@@ -14,3 +14,9 @@ recordings
 # private working notes, not for the public repo
 CLAUDE.md
 docs/internal
+
+# video: generated voice, frames and the finished film
+video/vo
+video/frames
+video/out
+submission

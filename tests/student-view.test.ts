@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LANGS, type Lang } from "../src/shared/langs";
 import type { Caption, StudentRoom, StudentState, TermHit } from "../src/shared/types";
 import type { StudentDeps } from "../src/student/deps";
-import { guessLang, parseCode } from "../src/student/page";
+import { guessLang, parseCode, studentPage } from "../src/student/page";
 import { STRINGS } from "../src/student/strings";
 import { highlightTerms, isolateLtr } from "../src/student/text";
 import { mountStudentView, type StudentViewOptions } from "../src/student/view";
@@ -304,6 +304,35 @@ describe("texts", () => {
 describe("join page", () => {
   it("reads codes from typing, pasting, links and Arabic digits", () => {
     expect(["12 34", "٤٨٢٧", "https://x.app/join/9051?a=1", "12a", "123456"].map(parseCode)).toEqual(["1234", "4827", "9051", "12", "1234"]);
+    expect(["https://x.app/class2026/join/?code=9051", "x.app/join?a=1&code=9051"].map(parseCode)).toEqual(["9051", "9051"]);
+  });
+
+  it("opens the language list from both kinds of link and keeps an address that a static host can serve", () => {
+    const root = document.createElement("div");
+    document.body.append(root);
+    for (const [path, param] of [["/join/?code=9051", undefined], ["/join/9051", "9051"]] as const) {
+      history.replaceState(null, "", path);
+      const leave = studentPage(root, param);
+      expect(root.querySelectorAll(".sv-lang")).toHaveLength(LANGS.length);
+      expect(location.pathname + location.search).toBe("/join/?code=9051");
+      leave?.();
+    }
+  });
+
+  it("asks for the code when the link has none, then shows the languages", () => {
+    history.replaceState(null, "", "/join/?code=12");
+    const root = document.createElement("div");
+    document.body.append(root);
+    const leave = studentPage(root, undefined);
+    const input = root.querySelector<HTMLInputElement>(".sv-code input")!;
+    expect(location.search).toBe("");
+    input.value = "4821";
+    input.dispatchEvent(new Event("input"));
+    expect(root.querySelector(".sv-code")).toBeNull();
+    expect(location.search).toBe("?code=4821");
+    root.querySelector<HTMLElement>(".sv-back")!.click();
+    expect(root.querySelector(".sv-code")).not.toBeNull();
+    leave?.();
   });
 
   it("guesses the language of the phone", () => {

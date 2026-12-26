@@ -4,7 +4,6 @@ export type TrainLang = "de" | "en";
 
 const de = {
   title: "Gebärden aufnehmen",
-  home: "Zur Startseite",
   intro: "Hier lernt ClassBridge einzelne Gebärden für den Unterricht. Dafür braucht es Aufnahmen von mehreren Personen. Gespeichert werden nur Punkte von Händen, Schultern und Nase, niemals Bilder.",
   tabs: { record: "Aufnehmen", test: "Live testen", check: "Auswerten", data: "Daten" },
   kinds: { sign: "Gebärden", letter: "Fingeralphabet" },
@@ -36,7 +35,9 @@ const de = {
   published: "veröffentlicht",
   progress: "Fortschritt",
   progressHint: "Ziel: 30 Aufnahmen je Gebärde, von mindestens 2 Personen.",
-  persons: "{n} Pers.",
+  persons: "{n} Personen",
+  person1: "1 Person",
+  next: "Weiter mit {gloss}",
   testHint: "Gebärde etwas. Hier siehst du, was die Erkennung denkt, auch wenn sie nichts ausgeben würde.",
   nothingYet: "Noch nichts erkannt.",
   rejected: "Nichts ausgegeben: zu unsicher.",
@@ -87,7 +88,6 @@ const de = {
 
 const en: typeof de = {
   title: "Record signs",
-  home: "Back to start",
   intro: "This is where ClassBridge learns single classroom signs. It needs recordings from several people. Only points of the hands, shoulders and nose are saved, never images.",
   tabs: { record: "Record", test: "Live test", check: "Evaluate", data: "Data" },
   kinds: { sign: "Signs", letter: "Finger alphabet" },
@@ -120,6 +120,8 @@ const en: typeof de = {
   progress: "Progress",
   progressHint: "Goal: 30 recordings per sign, from at least 2 people.",
   persons: "{n} people",
+  person1: "1 person",
+  next: "Next: {gloss}",
   testHint: "Sign something. You see what the recognition thinks, even when it would not output anything.",
   nothingYet: "Nothing recognised yet.",
   rejected: "No output: too uncertain.",

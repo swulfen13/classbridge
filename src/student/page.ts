@@ -1,11 +1,13 @@
 import type { Page } from "../main";
+import "../landing/site.css";
 import "./student.css";
+import { logo } from "../landing/site";
 import { h } from "../shared/dom";
 import { LANG_INFO, LANGS, type Lang } from "../shared/langs";
+import { joinUrl } from "../shared/url";
 import { languageList } from "./picker";
 import { STRINGS } from "./strings";
 import { mountStudentView } from "./view";
-import { appUrl } from "../shared/url";
 
 /** Best guess for the texts before the student has chosen. A German phone gets easy German. */
 export function guessLang(preferred: readonly string[]): Lang {
@@ -20,7 +22,7 @@ export function guessLang(preferred: readonly string[]): Lang {
 
 /** Digits out of whatever was typed or pasted: "12 34", "٤٨٢٧" or the whole join link. */
 export function parseCode(raw: string): string {
-  const link = /\/join\/(\d{4})(?!\d)/.exec(raw);
+  const link = /\/join\/?(?:\?(?:[^#\s]*&)?code=)?(\d{4})(?!\d)/.exec(raw);
   if (link) return link[1];
   return raw
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
@@ -70,9 +72,15 @@ export const studentPage: Page = (root, param) => {
   let leaveScreen = () => {};
   let gone = false;
 
-  const page = h("div", { class: "sv-page" });
+  const page = h("div", { class: "sv-page site paper" });
   root.replaceChildren(page);
-  document.body.style.background = "var(--ink)";
+  /** Joining happens on paper, the lesson on a dark subtitle screen. The phone's own bars follow. */
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const setDark = (dark: boolean) => {
+    page.classList.toggle("is-lesson", dark);
+    document.body.style.background = dark ? "var(--ink)" : "var(--sheet)";
+    if (themeColor) themeColor.content = dark ? "#101418" : "#ffffff";
+  };
   document.title = "ClassBridge";
   const unfit = fitKeyboard(page);
 
@@ -81,12 +89,14 @@ export const studentPage: Page = (root, param) => {
     leaveScreen = () => {};
     const { bcp47, dir } = LANG_INFO[lang];
     document.documentElement.lang = bcp47;
-    page.replaceChildren(h("main", { class: "sv" }, h("div", { class: "sv-in sv-join on-ink", lang: bcp47, dir }, h("div", { class: "sv-join-in" }, ...children))));
+    setDark(false);
+    page.dataset.dir = dir;
+    page.replaceChildren(h("main", { class: "sv-join", lang: bcp47, dir }, h("div", { class: "sv-join-in" }, logo(), ...children)));
   }
 
   function askCode(): void {
     const s = STRINGS[guess];
-    history.replaceState(null, "", appUrl("join"));
+    history.replaceState(null, "", joinUrl());
     const cells = [0, 1, 2, 3].map(() => h("span", { "aria-hidden": "true" }));
     const input = h("input", { inputmode: "numeric", autocomplete: "off", "aria-label": s.codeTitle, "aria-describedby": "sv-code-hint", dir: "ltr" });
     const draw = () =>
@@ -108,14 +118,14 @@ export const studentPage: Page = (root, param) => {
   function chooseLang(code: string, failed = false): void {
     const s = STRINGS[guess];
     // A reload must not ask for the code again.
-    history.replaceState(null, "", appUrl(`join/${code}`));
+    history.replaceState(null, "", joinUrl(code));
     const title = h("h1", { tabindex: "-1" }, s.langTitle);
     screen(
       guess,
       title,
       failed && h("p", { role: "alert" }, s.roomFailed),
       languageList({ first: guess, onPick: (lang) => void openLesson(code, lang) }),
-      h("button", { type: "button", class: "sv-btn sv-back", onclick: askCode }, s.changeCode),
+      h("button", { type: "button", class: "site-link sv-back", onclick: askCode }, s.changeCode),
     );
     title.focus({ preventScroll: true });
   }
@@ -131,6 +141,7 @@ export const studentPage: Page = (root, param) => {
       leaveScreen();
       const host = h("main", { class: "sv-lesson" });
       const local = realtimeMode() === "this-browser" && h("p", { class: "sv-test", lang: LANG_INFO[lang].bcp47, dir: LANG_INFO[lang].dir }, STRINGS[lang].testMode);
+      setDark(true);
       page.replaceChildren(...(local ? [local, host] : [host]));
       const unmount = mountStudentView(host, room, { onLeave: askCode });
       const setDocLang = room.subscribe((state) => (document.documentElement.lang = LANG_INFO[state.lang].bcp47));
@@ -149,7 +160,8 @@ export const studentPage: Page = (root, param) => {
     }
   }
 
-  if (param) chooseLang(param);
+  const code = param ?? new URLSearchParams(location.search).get("code") ?? "";
+  if (/^\d{4}$/.test(code)) chooseLang(code);
   else askCode();
 
   return () => {

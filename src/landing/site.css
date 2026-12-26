@@ -25,16 +25,16 @@
 }
 
 .site-logo { display: inline-flex; align-items: center; gap: 0.4em; min-block-size: var(--tap); color: var(--pen); font: 800 1.625rem/1 var(--display); letter-spacing: -0.01em; text-decoration: none; }
-.site-logo svg { inline-size: 1.25em; block-size: 1.25em; }
+.site-logo svg { flex: none; inline-size: 1.25em; block-size: 1.25em; }
 
 .site-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-block-size: 3.5rem; padding: 0.5rem 1.5rem;
   border: 2px solid var(--pen); border-radius: 10px; background: var(--sheet); color: var(--pen); font-size: 1.1875rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
 }
-.site-btn:hover { background: #e8eefc; }
+.site-btn:hover { background: var(--pen-wash); }
 .site-btn:active { transform: translateY(1px); }
 .site-btn-main { background: var(--pen); color: #fff; }
-.site-btn-main:hover { background: var(--pen-deep); border-color: var(--pen-deep); }
+.site-btn.site-btn-main:hover { background: var(--pen-deep); border-color: var(--pen-deep); }
 .site-link { display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--pen); font-weight: 650; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
 .site-link:hover { color: var(--pen-deep); text-decoration-thickness: 3px; }
 
