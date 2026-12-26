@@ -3,6 +3,8 @@ import type { AnyLang } from "../shared/langs";
 import type { Translate, TranslateError, TranslateResult } from "../shared/types";
 
 const URL = "/api/translate";
+/** Set for GitHub Pages: there is no server to ask, so do not cause a 404 on every visit. */
+const STATIC_SITE = import.meta.env.VITE_STATIC_SITE === "1";
 /** Same limits as in server/translate.ts. */
 const MAX_CHARS = 600;
 const MAX_CONTEXT = 3;
@@ -20,7 +22,7 @@ export interface Cloud {
 }
 
 export function createCloud(fetcher: typeof fetch = (...args) => fetch(...args), timeoutMs = 8_000): Cloud {
-  let known: CloudProvider | null | undefined;
+  let known: CloudProvider | null | undefined = STATIC_SITE ? null : undefined;
   let checking: Promise<CloudProvider | null | undefined> | undefined;
   let failures = 0;
   let pausedUntil = 0;

@@ -16,6 +16,7 @@ import { SIGNS } from "../signs/vocab";
 import { defaultDeps, type MountSignCamera } from "../student/deps";
 import { mountStudentView } from "../student/view";
 import { mountTeacherView } from "../teacher/view";
+import { appUrl } from "../shared/url";
 
 /** The memory bus delivers after 5 ms. */
 const DELIVERED_MS = 12;
@@ -76,7 +77,7 @@ async function openRoom(langs: Lang[], said: SentenceId[], pace: { translate: nu
   };
 }
 
-const teacherView = (root: HTMLElement, room: Room, compact: boolean) => mountTeacherView(root, room.teacher, { ui: "en", joinUrl: `${location.origin}/join`, compact, speech: false });
+const teacherView = (root: HTMLElement, room: Room, compact: boolean) => mountTeacherView(root, room.teacher, { ui: "en", joinUrl: location.origin + appUrl("join"), compact, speech: false });
 const studentView = (root: HTMLElement, student: StudentRoom, signCamera?: MountSignCamera) =>
   mountStudentView(root, student, {
     compact: true,

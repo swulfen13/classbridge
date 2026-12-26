@@ -1,5 +1,6 @@
 import "./site.css";
 import { h } from "../shared/dom";
+import { appUrl } from "../shared/url";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -20,5 +21,5 @@ export function drawing(viewBox: string, className: string, ...paths: string[]):
 export function logo(): HTMLElement {
   const mark = drawing("2 6 28 22", "", "M4 10h24M7 26v-5a9 9 0 0 1 18 0v5");
   mark.setAttribute("stroke-width", "4");
-  return h("a", { class: "site-logo", href: "/" }, mark, "ClassBridge");
+  return h("a", { class: "site-logo", href: appUrl() }, mark, "ClassBridge");
 }

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { DATA_SIZE, FRAMES, HAND_SIZE, type Features } from "./features";
 import { letterByGloss, signByGloss, type SignKind } from "./vocab";
+import { appUrl } from "../shared/url";
 
 /**
  * Recordings as numbers only: hand landmarks relative to the body, never an image.
@@ -20,7 +21,7 @@ export interface Dataset {
 }
 
 export const EMPTY: Dataset = { version: 1, samples: [] };
-export const DATASET_URL = "/signs/dataset.json";
+export const DATASET_URL = appUrl("signs/dataset.json");
 const MAX_SAMPLES = 20_000;
 
 export const isKnownGloss = (kind: SignKind, gloss: string) => (kind === "sign" ? signByGloss : letterByGloss).has(gloss);

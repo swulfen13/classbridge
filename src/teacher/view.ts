@@ -10,6 +10,7 @@ import { createJoinPanel, createLangList } from "./join-panel";
 import { createLangNotices } from "./lang-notices";
 import { fillOf, hottest, markOf, MIN_STUDENTS_FOR_NUMBERS, type Mark } from "./radar";
 import { STRINGS, type Ui } from "./strings";
+import { appUrl } from "../shared/url";
 
 const TEACHER_SPEECH = "de-DE";
 /** A click this soon after a new item moved the list was aimed at the item that used to be there. */
@@ -567,7 +568,7 @@ export function mountTeacherView(root: HTMLElement, room: TeacherRoom, opts: Tea
 
   const endedTitle = h("h1", { tabindex: "-1" });
   const endedText = h("p");
-  const newRoom = h("a", { class: "btn btn-primary", href: "/teacher" });
+  const newRoom = h("a", { class: "btn btn-primary", href: appUrl("teacher") });
   label(endedTitle, () => t().endedTitle);
   label(endedText, () => t().endedText);
   label(newRoom, () => t().newRoom);

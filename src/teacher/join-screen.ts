@@ -23,6 +23,17 @@ export function mountJoinScreen(root: HTMLElement, room: TeacherRoom, opts: Join
   const langs = createLangList();
   const notices = createLangNotices(opts.translator, t);
   const status = h("p", { class: "tv-notice", role: "status" });
+  let windows = 0;
+  const student = h("button", {
+    class: "btn tv-student",
+    type: "button",
+    hidden: opts.phonesCanJoin,
+    onclick: () => {
+      // Phone-sized and side by side, so the teacher's window stays visible.
+      const left = Math.max(0, screen.availWidth - 410 * ((windows++ % 3) + 1));
+      window.open(opts.joinUrl, "_blank", `popup,width=400,height=800,top=40,left=${left}`);
+    },
+  });
   const count = h("p", { class: "tv-lobby-count", role: "status" });
   const start = h("button", { class: "btn tv-start", type: "button", onclick: () => opts.onStart() });
   const uiButton = h("button", {
@@ -41,7 +52,7 @@ export function mountJoinScreen(root: HTMLElement, room: TeacherRoom, opts: Join
       "div",
       { class: "tv-lobby" },
       h("header", { class: "tv-lobby-head" }, h("h1", {}, "ClassBridge"), uiButton),
-      h("div", { class: "tv-notice-area" }, status, notices.el),
+      h("div", { class: "tv-notice-area" }, status, student, notices.el),
       panel.el,
       h("div", { class: "tv-lobby-foot on-ink" }, count, langs.el, start),
     ),
@@ -60,6 +71,7 @@ export function mountJoinScreen(root: HTMLElement, room: TeacherRoom, opts: Join
     panel.paint(t());
     langs.update(state.langs);
     notices.update(state.langs);
+    student.textContent = t().openStudent;
     start.textContent = t().startLesson;
     uiButton.textContent = t().otherUi;
     uiButton.lang = ui === "de" ? "en" : "de";

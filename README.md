@@ -6,7 +6,7 @@ The teacher speaks German. Every student reads live captions in their own langua
 
 Built for SyntaxHacks 2026.
 
-> Live link: _added at deployment_ · Demo without login, key or microphone: `/demo`
+> **Live:** https://swulfen13.github.io/classbridge/ · **90-second demo, no login, key or microphone:** https://swulfen13.github.io/classbridge/demo/
 
 ## Who it is for
 
@@ -19,9 +19,11 @@ Built for SyntaxHacks 2026.
 | Page | What happens |
 |---|---|
 | `/demo` | A sample maths lesson plays through the real app. The input is scripted, the app is not. |
-| `/teacher` | Opens a room with a QR code and a 4-digit code. Use Chrome on a computer. |
+| `/teacher` | Opens a room. Use Chrome on a computer. On the live site click "Open a student window" (see below). |
 | `/join` | Student phone: enter the code, pick a language. No login, no name. |
 | `/train` | Record signs and test the recognition. |
+
+**The live site is static (GitHub Pages) and has no server.** The demo lesson uses translations written in advance. In a room you open yourself, Chrome translates on your computer, and teacher and students are windows of the same browser. Connecting real phones and translating with Gemini or Claude are built and tested, but need the setup below.
 
 ## What it does
 
@@ -56,7 +58,7 @@ Teacher's laptop (Chrome)                               Students' phones
 
 ## Privacy
 
-- Captions, questions and signs are never written to a database, a file or a log. They live in the open browser tabs and pass through Supabase's realtime servers.
+- Captions, questions and signs are never written to a database, a file or a log. They live in the open browser tabs. With phones connected they pass through Supabase's realtime servers; on the live site they never leave the browser.
 - The camera image never leaves the phone. Only the recognised phrase is sent. The recording tool `/train` keeps hand positions (no images) in the browser of the device until you export or delete them.
 - Translation: if the operator sets an API key, each sentence or question goes to that company, with up to three sentences before it. That is Google Gemini, or Anthropic Claude if only that key is set. Without a key, or if the service fails, the teacher's Chrome translates on the computer, as far as its language packs are installed. The teacher page names the company. Do not use names of students in any case.
 - We send Gemini requests with `store: false`. Google still logs prompts for a limited time to detect abuse. For users in the EEA, Switzerland and the UK, and on paid plans, Google's terms say prompts are not used to improve its products. On the free plan elsewhere they are ([terms](https://ai.google.dev/gemini-api/terms), effective 23 March 2026).
@@ -84,7 +86,9 @@ Without any configuration the app syncs tabs of one browser, which is enough to 
 | `TRANSLATE_PROVIDER` | Optional. `gemini` or `claude` uses only that one, even if both keys are set. |
 | `GEMINI_MODEL`, `ANTHROPIC_MODEL` | Optional model overrides. Defaults: `gemini-3.5-flash-lite`, `claude-haiku-5-5`. |
 
-Copy `.env.example` to `.env.local`. For Vercel, set the same variables in the project settings.
+Copy `.env.example` to `.env.local`. The function in `api/` also runs on Vercel with the same variables.
+
+The live site is built by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main`.
 
 ## Open data
 

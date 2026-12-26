@@ -11,6 +11,7 @@ import { classroomAt, createClassroom, scriptedTranslate, type Classroom } from 
 import { DURATION, PHONES, QUESTION, SENTENCES, SIGN, STEPS, TIMELINE, type Event, type Focus, type Note } from "./lesson";
 import { createPlayer } from "./player";
 import { signPanel } from "./sign-panel";
+import { appUrl } from "../shared/url";
 
 const START: Note = {
   title: "Watch a maths lesson in four languages",
@@ -87,8 +88,8 @@ export const demoPage: Page = (root) => {
   const nextSteps = h(
     "div",
     { class: "dm-next" },
-    h("a", { class: "site-btn site-btn-main", href: "/teacher" }, "Open your own room"),
-    h("a", { class: "site-btn", href: "/train" }, "Try the sign camera"),
+    h("a", { class: "site-btn site-btn-main", href: appUrl("teacher") }, "Open your own room"),
+    h("a", { class: "site-btn", href: appUrl("train") }, "Try the sign camera"),
     h("button", { type: "button", class: "site-btn", onclick: () => restart() }, "Watch again"),
   );
   const story = h("section", { class: "dm-story", "aria-label": "What is happening" }, noteBox, gloss, start, nextSteps);
@@ -153,7 +154,7 @@ export const demoPage: Page = (root) => {
 
   function mountViews(next: Classroom) {
     unmountViews();
-    const cleanups = [mountTeacherView(teacherHost, next.teacher, { ui: "en", joinUrl: `${location.origin}/join`, compact: true, speech: false })];
+    const cleanups = [mountTeacherView(teacherHost, next.teacher, { ui: "en", joinUrl: location.origin + appUrl("join"), compact: true, speech: false })];
     next.students.forEach((student, i) => {
       const phone = phones[i]!;
       phone.scriptedSign = false;

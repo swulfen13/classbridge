@@ -11,6 +11,7 @@ import { drawFrame, playFeatures } from "./skeleton";
 import { clearLocal, loadLocal, removeLocal, saveLocal } from "./store";
 import { put, TRAIN_STRINGS, type TrainLang } from "./train-strings";
 import { letterByGloss, LETTERS, signByGloss, SIGNS, type SignKind } from "./vocab";
+import { appUrl } from "../shared/url";
 
 const SERIES = 10;
 const GOAL = 30;
@@ -273,7 +274,7 @@ export const trainPage: Page = (root) => {
     document.title = `${t.title} – ClassBridge`;
     document.documentElement.lang = lang;
     head.replaceChildren(
-      h("a", { class: "tr-home", href: "/", title: t.home }, "ClassBridge"),
+      h("a", { class: "tr-home", href: appUrl(), title: t.home }, "ClassBridge"),
       h("h1", {}, t.title),
       h(
         "div",

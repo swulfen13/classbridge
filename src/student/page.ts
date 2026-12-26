@@ -5,6 +5,7 @@ import { LANG_INFO, LANGS, type Lang } from "../shared/langs";
 import { languageList } from "./picker";
 import { STRINGS } from "./strings";
 import { mountStudentView } from "./view";
+import { appUrl } from "../shared/url";
 
 /** Best guess for the texts before the student has chosen. A German phone gets easy German. */
 export function guessLang(preferred: readonly string[]): Lang {
@@ -85,7 +86,7 @@ export const studentPage: Page = (root, param) => {
 
   function askCode(): void {
     const s = STRINGS[guess];
-    history.replaceState(null, "", "/join");
+    history.replaceState(null, "", appUrl("join"));
     const cells = [0, 1, 2, 3].map(() => h("span", { "aria-hidden": "true" }));
     const input = h("input", { inputmode: "numeric", autocomplete: "off", "aria-label": s.codeTitle, "aria-describedby": "sv-code-hint", dir: "ltr" });
     const draw = () =>
@@ -107,7 +108,7 @@ export const studentPage: Page = (root, param) => {
   function chooseLang(code: string, failed = false): void {
     const s = STRINGS[guess];
     // A reload must not ask for the code again.
-    history.replaceState(null, "", `/join/${code}`);
+    history.replaceState(null, "", appUrl(`join/${code}`));
     const title = h("h1", { tabindex: "-1" }, s.langTitle);
     screen(
       guess,

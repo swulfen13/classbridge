@@ -1,8 +1,10 @@
 import "./privacy.css";
+import { realtimeMode } from "../bus/index";
 import { drawing, logo } from "../landing/site";
 import type { Page } from "../main";
 import { h } from "../shared/dom";
 import { createCloud, type CloudProvider } from "../translate/cloud";
+import { appUrl } from "../shared/url";
 
 /** What this very website does with a sentence, asked from its own server. */
 const NOW: Record<CloudProvider | "none", string> = {
@@ -29,7 +31,7 @@ export const privacyPage: Page = (root) => {
       {},
       rows(
         "In the lesson",
-        row("Captions and questions", "Not stored.", "They pass through a realtime service (Supabase) to the phones in the room. When the pages are closed, they are gone."),
+        row("Captions and questions", "Not stored.", realtimeMode() === "supabase" ? "They pass through a realtime service (Supabase) to the phones in the room. When the pages are closed, they are gone." : "This website has no server. The words only pass between windows of your own browser. When the pages are closed, they are gone."),
         row("“I did not understand”", "Anonymous for the teacher.", "The teacher sees which sentence was hard, never who tapped. In a class of one or two, no number is shown."),
         row("Camera picture", "Never leaves the device.", "The phone turns the picture into points of the hands and body. Only the recognised sentence is sent. The hand tracking (Google MediaPipe) runs in the browser, and its usage statistics are blocked."),
         row("Voice", "May go to Google.", "Chrome turns speech into text and may send the audio to Google. If Chrome’s on-device speech pack is installed, the audio stays on the computer. The teacher’s screen says which one applies. The same is true for students who speak a question instead of typing it."),
@@ -47,7 +49,7 @@ export const privacyPage: Page = (root) => {
     h(
       "footer",
       { class: "site-foot" },
-      h("a", { class: "site-link", href: "/" }, backArrow(), "Back to the start page"),
+      h("a", { class: "site-link", href: appUrl() }, backArrow(), "Back to the start page"),
     ),
   );
 

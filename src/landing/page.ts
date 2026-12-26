@@ -1,9 +1,11 @@
 import "./landing.css";
+import { realtimeMode } from "../bus/index";
 import glossaryUrl from "../../data/glossary/glossary.json?url";
 import type { Page } from "../main";
 import { h } from "../shared/dom";
 import type { Scene } from "./scenes";
 import { drawing, logo } from "./site";
+import { appUrl } from "../shared/url";
 
 const screen = () => h("div", { class: "dev-screen" });
 const device = (kind: "laptop" | "phone", className: string, on: HTMLElement) => h("div", { class: `dev-${kind} ${className}` }, on);
@@ -13,7 +15,7 @@ const picture = (className: string, alt: string, ...devices: Node[]) =>
 
 /** One sentence per line, where there is room. */
 const title = (...lines: string[]) => h("h2", {}, ...lines.map((line) => h("span", {}, line)));
-const demoButton = () => h("a", { class: "site-btn site-btn-main", href: "/demo#play" }, "Watch the demo lesson");
+const demoButton = () => h("a", { class: "site-btn site-btn-main", href: appUrl("demo#play") }, "Watch the demo lesson");
 
 function ruled() {
   const lines = drawing("0 0 1000 14", "ld-ruled", "M2 4.5 997 2.5", "M5 12 992 10.5");
@@ -47,7 +49,7 @@ export const landingPage: Page = (root) => {
       "div",
       { class: "ld-pitch" },
       h("p", {}, "Live captions on every phone, in the student’s own language, and deaf students can answer in signs."),
-      h("div", { class: "ld-actions" }, demoButton(), h("a", { class: "site-btn", href: "/teacher" }, "Start a room"), h("a", { class: "site-link", href: "/join" }, "Join with a code")),
+      h("div", { class: "ld-actions" }, demoButton(), h("a", { class: "site-btn", href: appUrl("teacher") }, "Start a room"), h("a", { class: "site-link", href: appUrl("join") }, "Join with a code")),
     ),
     picture(
       "ld-stage",
@@ -97,6 +99,7 @@ export const landingPage: Page = (root) => {
       h("li", {}, "It does not translate German Sign Language, only a fixed list of classroom signs and the finger alphabet."),
       h("li", {}, "Sign recognition still waits for its first recordings."),
       h("li", {}, "Translations are made by AI and can be wrong."),
+      realtimeMode() === "this-browser" && h("li", {}, "This demo website has no server, so a room connects windows of one browser, not phones."),
     ), demoButton()),
   );
   const page = h(
@@ -107,8 +110,8 @@ export const landingPage: Page = (root) => {
       "footer",
       { class: "site-foot paper" },
       logo(),
-      h("a", { class: "site-link", href: "/privacy" }, "Privacy"),
-      h("a", { class: "site-link", href: "/train" }, "Record signs"),
+      h("a", { class: "site-link", href: appUrl("privacy") }, "Privacy"),
+      h("a", { class: "site-link", href: appUrl("train") }, "Record signs"),
       h("a", { class: "site-link", href: glossaryUrl }, "School glossary"),
     ),
   );

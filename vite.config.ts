@@ -1,3 +1,4 @@
+import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
 /** Serves api/*.ts inside `npm run dev`, so no Vercel account is needed locally. */
@@ -31,4 +32,24 @@ function localApi(): Plugin {
   };
 }
 
-export default defineConfig({ plugins: [localApi()] });
+
+/** GitHub Pages has no rewrites: give every page its own index.html, and 404.html for /join/1234. */
+function staticPages(): Plugin {
+  return {
+    name: "static-pages",
+    apply: "build",
+    async closeBundle() {
+      for (const page of ["teacher", "join", "train", "demo", "privacy"]) {
+        await mkdir(`dist/${page}`, { recursive: true });
+        await copyFile("dist/index.html", `dist/${page}/index.html`);
+      }
+      await copyFile("dist/index.html", "dist/404.html");
+      await writeFile("dist/.nojekyll", "");
+    },
+  };
+}
+
+export default defineConfig({
+  base: process.env.BASE_PATH ?? "/",
+  plugins: [localApi(), process.env.VITE_STATIC_SITE === "1" && staticPages()],
+});

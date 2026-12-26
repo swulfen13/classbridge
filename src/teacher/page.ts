@@ -9,6 +9,7 @@ import { createTranslator } from "../translate/index";
 import { mountJoinScreen } from "./join-screen";
 import { STRINGS, type Ui } from "./strings";
 import { mountTeacherView } from "./view";
+import { appUrl } from "../shared/url";
 
 export const teacherPage: Page = (root) => {
   let ui: Ui = navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
@@ -41,7 +42,7 @@ export const teacherPage: Page = (root) => {
   }
 
   function showJoin(current: TeacherRoom, translator: Translator, cloud: Cloud) {
-    const joinUrl = `${location.origin}/join/${current.state.code}`;
+    const joinUrl = location.origin + appUrl(`join/${current.state.code}`);
     const onStart = () => {
       unmount();
       teaching = true;

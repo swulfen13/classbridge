@@ -1,5 +1,6 @@
 import type { HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import type { Frame, HandFrame, Point, PoseFrame } from "./features";
+import { appUrl } from "../shared/url";
 
 /**
  * Camera → landmarks. The picture is read from the video element, turned into points, and forgotten.
@@ -38,7 +39,7 @@ interface Models {
   delegate: Delegate;
 }
 
-const BASE = "/mediapipe";
+const BASE = appUrl("mediapipe");
 /** Shoulders and nose hardly move, so they are looked up less often than the hands. */
 const POSE_EVERY = 3;
 const POSE_MAX_AGE_MS = 600;
