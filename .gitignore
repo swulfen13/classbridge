@@ -1,0 +1,16 @@
+node_modules
+dist
+.env*
+!.env.example
+.vercel
+.superpowers
+*.mp4
+video/raw
+# fetched/copied by scripts/fetch-models.mjs
+public/mediapipe
+# raw sign recordings may show who signed; only the reviewed export is committed
+recordings
+
+# private working notes, not for the public repo
+CLAUDE.md
+docs/internal
