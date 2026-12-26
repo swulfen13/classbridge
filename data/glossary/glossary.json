@@ -1,0 +1,910 @@
+{
+  "name": "ClassBridge school glossary",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "entries": [
+    {
+      "id": "bruch",
+      "subject": "math",
+      "de": "der Bruch",
+      "forms": [ "Bruch", "Bruchs", "Bruches", "Brüche", "Brüchen" ],
+      "simple": "Ein Bruch zeigt einen Teil vom Ganzen, zum Beispiel ½.",
+      "example": "Wir addieren zwei Brüche.",
+      "t": { "ar": "كسر", "uk": "дріб", "tr": "kesir", "ru": "дробь", "pl": "ułamek", "ro": "fracție", "en": "fraction" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "zaehler",
+      "subject": "math",
+      "de": "der Zähler",
+      "forms": [ "Zähler", "Zählers", "Zählern" ],
+      "simple": "Der Zähler ist die Zahl oben im Bruch.",
+      "example": "Der Zähler steht über dem Bruchstrich.",
+      "t": { "ar": "بسط", "uk": "чисельник", "tr": "pay", "ru": "числитель", "pl": "licznik", "ro": "numărător", "en": "numerator" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "nenner",
+      "subject": "math",
+      "de": "der Nenner",
+      "forms": [ "Nenner", "Nenners", "Nennern" ],
+      "simple": "Der Nenner ist die Zahl unten im Bruch.",
+      "example": "Der Nenner darf nicht null sein.",
+      "t": { "ar": "مقام", "uk": "знаменник", "tr": "payda", "ru": "знаменатель", "pl": "mianownik", "ro": "numitor", "en": "denominator" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "gemeinsamer-nenner",
+      "subject": "math",
+      "de": "der gemeinsame Nenner",
+      "forms": [ "gemeinsame Nenner", "gemeinsamen Nenner", "gemeinsamer Nenner", "gemeinsamen Nenners", "Hauptnenner", "Hauptnenners" ],
+      "simple": "Zwei Brüche haben unten die gleiche Zahl.",
+      "example": "Sucht zuerst den gemeinsamen Nenner.",
+      "t": { "ar": "مقام مشترك", "uk": "спільний знаменник", "tr": "ortak payda", "ru": "общий знаменатель", "pl": "wspólny mianownik", "ro": "numitor comun", "en": "common denominator" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "gleichung",
+      "subject": "math",
+      "de": "die Gleichung",
+      "forms": [ "Gleichung", "Gleichungen" ],
+      "simple": "Eine Gleichung hat ein Gleichheitszeichen. Beide Seiten sind gleich viel.",
+      "example": "Löst die Gleichung nach x auf.",
+      "t": { "ar": "معادلة", "uk": "рівняння", "tr": "denklem", "ru": "уравнение", "pl": "równanie", "ro": "ecuație", "en": "equation" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "variable",
+      "subject": "math",
+      "de": "die Variable",
+      "forms": [ "Variable", "Variablen" ],
+      "simple": "Eine Variable ist ein Buchstabe für eine Zahl, zum Beispiel x.",
+      "example": "Wir setzen für die Variable eine Zahl ein.",
+      "t": { "ar": "متغير", "uk": "змінна", "tr": "değişken", "ru": "переменная", "pl": "zmienna", "ro": "variabilă", "en": "variable" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "term",
+      "subject": "math",
+      "de": "der Term",
+      "forms": [ "Term", "Terms", "Terme", "Termen" ],
+      "simple": "Ein Term ist eine Rechnung ohne Gleichheitszeichen, zum Beispiel 3x + 2.",
+      "example": "Vereinfacht den Term.",
+      "t": { "ar": "عبارة جبرية", "uk": "вираз", "tr": "cebirsel ifade", "ru": "выражение", "pl": "wyrażenie algebraiczne", "ro": "expresie algebrică", "en": "expression" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "flaecheninhalt",
+      "subject": "math",
+      "de": "der Flächeninhalt",
+      "forms": [ "Flächeninhalt", "Flächeninhalts", "Flächeninhaltes", "Flächeninhalte", "Flächeninhalten" ],
+      "simple": "Der Flächeninhalt sagt, wie groß eine Fläche ist.",
+      "example": "Berechnet den Flächeninhalt des Rechtecks.",
+      "t": { "ar": "مساحة", "uk": "площа", "tr": "alan", "ru": "площадь", "pl": "pole powierzchni", "ro": "arie", "en": "area" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "umfang",
+      "subject": "math",
+      "de": "der Umfang",
+      "forms": [ "Umfang", "Umfangs", "Umfanges" ],
+      "simple": "Der Umfang ist die Länge einmal außen herum.",
+      "example": "Der Umfang des Quadrats ist 20 Zentimeter.",
+      "t": { "ar": "محيط", "uk": "периметр", "tr": "çevre", "ru": "периметр", "pl": "obwód", "ro": "perimetru", "en": "perimeter" },
+      "alt": { "en": [ "circumference" ], "uk": [ "довжина кола" ], "ru": [ "длина окружности" ], "ro": [ "circumferință", "lungimea cercului" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "volumen",
+      "subject": "math",
+      "de": "das Volumen",
+      "forms": [ "Volumen", "Volumens", "Volumina" ],
+      "simple": "Das Volumen sagt, wie viel in einen Körper passt.",
+      "example": "Wie groß ist das Volumen des Würfels?",
+      "t": { "ar": "حجم", "uk": "об'єм", "tr": "hacim", "ru": "объём", "pl": "objętość", "ro": "volum", "en": "volume" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "winkel",
+      "subject": "math",
+      "de": "der Winkel",
+      "forms": [ "Winkel", "Winkels", "Winkeln" ],
+      "simple": "Ein Winkel ist zwischen zwei Linien, die sich treffen.",
+      "example": "Messt den Winkel mit dem Geodreieck.",
+      "t": { "ar": "زاوية", "uk": "кут", "tr": "açı", "ru": "угол", "pl": "kąt", "ro": "unghi", "en": "angle" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "rechter-winkel",
+      "subject": "math",
+      "de": "der rechte Winkel",
+      "forms": [ "rechte Winkel", "rechten Winkel", "rechter Winkel", "rechten Winkels", "rechten Winkeln" ],
+      "simple": "Ein rechter Winkel hat genau 90 Grad.",
+      "example": "Das Dreieck hat einen rechten Winkel.",
+      "t": { "ar": "زاوية قائمة", "uk": "прямий кут", "tr": "dik açı", "ru": "прямой угол", "pl": "kąt prosty", "ro": "unghi drept", "en": "right angle" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "dreieck",
+      "subject": "math",
+      "de": "das Dreieck",
+      "forms": [ "Dreieck", "Dreiecks", "Dreieckes", "Dreiecke", "Dreiecken" ],
+      "simple": "Ein Dreieck hat drei Ecken und drei Seiten.",
+      "example": "Zeichnet ein Dreieck.",
+      "t": { "ar": "مثلث", "uk": "трикутник", "tr": "üçgen", "ru": "треугольник", "pl": "trójkąt", "ro": "triunghi", "en": "triangle" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "durchmesser",
+      "subject": "math",
+      "de": "der Durchmesser",
+      "forms": [ "Durchmesser", "Durchmessers", "Durchmessern" ],
+      "simple": "Der Durchmesser geht durch die Mitte von einem Kreis.",
+      "example": "Der Durchmesser ist doppelt so lang wie der Radius.",
+      "t": { "ar": "قطر", "uk": "діаметр", "tr": "çap", "ru": "диаметр", "pl": "średnica", "ro": "diametru", "en": "diameter" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "radius",
+      "subject": "math",
+      "de": "der Radius",
+      "forms": [ "Radius", "Radien" ],
+      "simple": "Der Radius geht von der Mitte bis zum Rand von einem Kreis.",
+      "example": "Der Radius ist 5 Zentimeter lang.",
+      "t": { "ar": "نصف قطر", "uk": "радіус", "tr": "yarıçap", "ru": "радиус", "pl": "promień", "ro": "rază", "en": "radius" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "quadratwurzel",
+      "subject": "math",
+      "de": "die Quadratwurzel",
+      "forms": [ "Quadratwurzel", "Quadratwurzeln" ],
+      "simple": "Die Quadratwurzel aus 9 ist 3, weil 3 mal 3 gleich 9 ist.",
+      "example": "Berechnet die Quadratwurzel aus 49.",
+      "t": { "ar": "جذر تربيعي", "uk": "квадратний корінь", "tr": "karekök", "ru": "квадратный корень", "pl": "pierwiastek kwadratowy", "ro": "rădăcină pătrată", "en": "square root" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "potenz",
+      "subject": "math",
+      "de": "die Potenz",
+      "forms": [ "Potenz", "Potenzen" ],
+      "simple": "Eine Potenz ist eine kurze Schreibweise für mehrmals mal, zum Beispiel 2³.",
+      "example": "Schreibt das Produkt als Potenz.",
+      "t": { "ar": "قوة", "uk": "степінь", "tr": "üslü sayı", "ru": "степень", "pl": "potęga", "ro": "putere", "en": "power" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "prozentsatz",
+      "subject": "math",
+      "de": "der Prozentsatz",
+      "forms": [ "Prozentsatz", "Prozentsatzes", "Prozentsätze", "Prozentsätzen" ],
+      "simple": "Der Prozentsatz ist der Teil von hundert, zum Beispiel 20 %.",
+      "example": "Berechnet den Prozentsatz.",
+      "t": { "ar": "نسبة مئوية", "uk": "відсоток", "tr": "yüzde oranı", "ru": "процент", "pl": "procent", "ro": "procent", "en": "percentage" },
+      "alt": { "uk": [ "процент", "відсоткова частка" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "lineare-funktion",
+      "subject": "math",
+      "de": "die lineare Funktion",
+      "forms": [ "lineare Funktion", "linearen Funktion", "linearer Funktion", "lineare Funktionen", "linearen Funktionen", "linearer Funktionen" ],
+      "simple": "Eine lineare Funktion ist im Bild eine gerade Linie.",
+      "example": "Zeichnet die lineare Funktion in das Heft.",
+      "t": { "ar": "دالة خطية", "uk": "лінійна функція", "tr": "doğrusal fonksiyon", "ru": "линейная функция", "pl": "funkcja liniowa", "ro": "funcție liniară", "en": "linear function" },
+      "alt": { "ar": [ "تابع خطي" ], "ro": [ "funcție de gradul I" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "koordinatensystem",
+      "subject": "math",
+      "de": "das Koordinatensystem",
+      "forms": [ "Koordinatensystem", "Koordinatensystems", "Koordinatensysteme", "Koordinatensystemen" ],
+      "simple": "Ein Koordinatensystem hat eine x-Achse und eine y-Achse.",
+      "example": "Tragt die Punkte in das Koordinatensystem ein.",
+      "t": { "ar": "نظام الإحداثيات", "uk": "система координат", "tr": "koordinat sistemi", "ru": "система координат", "pl": "układ współrzędnych", "ro": "sistem de coordonate", "en": "coordinate system" },
+      "alt": { "ar": [ "جملة الإحداثيات" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "wahrscheinlichkeit",
+      "subject": "math",
+      "de": "die Wahrscheinlichkeit",
+      "forms": [ "Wahrscheinlichkeit", "Wahrscheinlichkeiten" ],
+      "simple": "Die Wahrscheinlichkeit sagt, wie oft etwas passieren kann.",
+      "example": "Die Wahrscheinlichkeit für eine Sechs ist ein Sechstel.",
+      "t": { "ar": "احتمال", "uk": "ймовірність", "tr": "olasılık", "ru": "вероятность", "pl": "prawdopodobieństwo", "ro": "probabilitate", "en": "probability" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "satz-des-pythagoras",
+      "subject": "math",
+      "de": "der Satz des Pythagoras",
+      "forms": [ "Satz des Pythagoras", "Satzes des Pythagoras" ],
+      "simple": "Mit dem Satz des Pythagoras berechnet man Seiten im rechtwinkligen Dreieck.",
+      "example": "Heute lernen wir den Satz des Pythagoras.",
+      "t": { "ar": "نظرية فيثاغورس", "uk": "теорема Піфагора", "tr": "Pisagor teoremi", "ru": "теорема Пифагора", "pl": "twierdzenie Pitagorasa", "ro": "teorema lui Pitagora", "en": "Pythagoras' theorem" },
+      "alt": { "ar": [ "مبرهنة فيثاغورس" ], "tr": [ "Pisagor bağıntısı" ], "en": [ "Pythagorean theorem" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "dezimalzahl",
+      "subject": "math",
+      "de": "die Dezimalzahl",
+      "forms": [ "Dezimalzahl", "Dezimalzahlen" ],
+      "simple": "Eine Dezimalzahl hat ein Komma, zum Beispiel 2,5.",
+      "example": "Schreibt den Bruch als Dezimalzahl.",
+      "t": { "ar": "عدد عشري", "uk": "десятковий дріб", "tr": "ondalık sayı", "ru": "десятичная дробь", "pl": "ułamek dziesiętny", "ro": "număr zecimal", "en": "decimal number" },
+      "alt": { "ro": [ "fracție zecimală" ], "uk": [ "десяткове число" ], "ru": [ "десятичное число" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "primzahl",
+      "subject": "math",
+      "de": "die Primzahl",
+      "forms": [ "Primzahl", "Primzahlen" ],
+      "simple": "Eine Primzahl kann man nur durch 1 und durch sich selbst teilen.",
+      "example": "Ist 17 eine Primzahl?",
+      "t": { "ar": "عدد أولي", "uk": "просте число", "tr": "asal sayı", "ru": "простое число", "pl": "liczba pierwsza", "ro": "număr prim", "en": "prime number" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "durchschnitt",
+      "subject": "math",
+      "de": "der Durchschnitt",
+      "forms": [ "Durchschnitt", "Durchschnitts", "Durchschnittes", "Durchschnitte", "Durchschnitten", "Mittelwert", "Mittelwerts", "Mittelwertes", "Mittelwerte", "Mittelwerten" ],
+      "simple": "Für den Durchschnitt rechnet man alles zusammen und teilt durch die Anzahl.",
+      "example": "Berechnet den Durchschnitt der fünf Zahlen.",
+      "t": { "ar": "متوسط حسابي", "uk": "середнє арифметичне", "tr": "aritmetik ortalama", "ru": "среднее арифметическое", "pl": "średnia arytmetyczna", "ro": "medie aritmetică", "en": "average" },
+      "alt": { "en": [ "mean" ], "uk": [ "середнє значення" ], "ru": [ "среднее значение" ], "tr": [ "ortalama" ], "pl": [ "średnia" ], "ro": [ "medie" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "summe",
+      "subject": "math",
+      "de": "die Summe",
+      "forms": [ "Summe", "Summen" ],
+      "simple": "Die Summe ist das Ergebnis von plus.",
+      "example": "Die Summe von 3 und 4 ist 7.",
+      "t": { "ar": "مجموع", "uk": "сума", "tr": "toplam", "ru": "сумма", "pl": "suma", "ro": "sumă", "en": "sum" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "teiler",
+      "subject": "math",
+      "de": "der Teiler",
+      "forms": [ "Teiler", "Teilers", "Teilern" ],
+      "simple": "Ein Teiler teilt eine Zahl ohne Rest.",
+      "example": "Nennt alle Teiler von 12.",
+      "t": { "ar": "قاسم", "uk": "дільник", "tr": "bölen", "ru": "делитель", "pl": "dzielnik", "ro": "divizor", "en": "factor" },
+      "alt": { "en": [ "divisor" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "textaufgabe",
+      "subject": "math",
+      "de": "die Textaufgabe",
+      "forms": [ "Textaufgabe", "Textaufgaben" ],
+      "simple": "Eine Textaufgabe ist eine Mathe-Aufgabe mit einer kleinen Geschichte.",
+      "example": "Lest die Textaufgabe zweimal.",
+      "t": { "ar": "مسألة كلامية", "uk": "текстова задача", "tr": "sözel problem", "ru": "текстовая задача", "pl": "zadanie tekstowe", "ro": "problemă cu text", "en": "word problem" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "zelle",
+      "subject": "biology",
+      "de": "die Zelle",
+      "forms": [ "Zelle", "Zellen" ],
+      "simple": "Eine Zelle ist der kleinste Baustein von Lebewesen.",
+      "example": "Zeichnet eine Zelle und beschriftet sie.",
+      "t": { "ar": "خلية", "uk": "клітина", "tr": "hücre", "ru": "клетка", "pl": "komórka", "ro": "celulă", "en": "cell" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "zellkern",
+      "subject": "biology",
+      "de": "der Zellkern",
+      "forms": [ "Zellkern", "Zellkerns", "Zellkernes", "Zellkerne", "Zellkernen" ],
+      "simple": "Der Zellkern steuert die Zelle.",
+      "example": "Im Zellkern liegt die DNA.",
+      "t": { "ar": "نواة الخلية", "uk": "ядро клітини", "tr": "hücre çekirdeği", "ru": "ядро клетки", "pl": "jądro komórkowe", "ro": "nucleul celulei", "en": "cell nucleus" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "fotosynthese",
+      "subject": "biology",
+      "de": "die Fotosynthese",
+      "forms": [ "Fotosynthese", "Photosynthese" ],
+      "simple": "Pflanzen machen mit Licht Zucker und Sauerstoff.",
+      "example": "Für die Fotosynthese braucht die Pflanze Licht.",
+      "t": { "ar": "تركيب ضوئي", "uk": "фотосинтез", "tr": "fotosentez", "ru": "фотосинтез", "pl": "fotosynteza", "ro": "fotosinteză", "en": "photosynthesis" },
+      "alt": { "ar": [ "بناء ضوئي" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "blutkreislauf",
+      "subject": "biology",
+      "de": "der Blutkreislauf",
+      "forms": [ "Blutkreislauf", "Blutkreislaufs", "Blutkreislaufes" ],
+      "simple": "Das Herz pumpt das Blut durch den ganzen Körper.",
+      "example": "Der Blutkreislauf bringt Sauerstoff in die Muskeln.",
+      "t": { "ar": "الدورة الدموية", "uk": "кровообіг", "tr": "kan dolaşımı", "ru": "кровообращение", "pl": "krwiobieg", "ro": "circulația sângelui", "en": "blood circulation" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "atmung",
+      "subject": "biology",
+      "de": "die Atmung",
+      "forms": [ "Atmung" ],
+      "simple": "Bei der Atmung nimmt der Körper Sauerstoff auf.",
+      "example": "Bei der Atmung arbeitet das Zwerchfell mit.",
+      "t": { "ar": "تنفس", "uk": "дихання", "tr": "solunum", "ru": "дыхание", "pl": "oddychanie", "ro": "respirație", "en": "breathing" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "verdauung",
+      "subject": "biology",
+      "de": "die Verdauung",
+      "forms": [ "Verdauung" ],
+      "simple": "Der Körper macht aus Essen kleine Stoffe und Energie.",
+      "example": "Die Verdauung beginnt im Mund.",
+      "t": { "ar": "هضم", "uk": "травлення", "tr": "sindirim", "ru": "пищеварение", "pl": "trawienie", "ro": "digestie", "en": "digestion" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "skelett",
+      "subject": "biology",
+      "de": "das Skelett",
+      "forms": [ "Skelett", "Skeletts", "Skelettes", "Skelette", "Skeletten" ],
+      "simple": "Das Skelett sind alle Knochen zusammen.",
+      "example": "Das Skelett stützt den Körper.",
+      "t": { "ar": "هيكل عظمي", "uk": "скелет", "tr": "iskelet", "ru": "скелет", "pl": "szkielet", "ro": "schelet", "en": "skeleton" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "wirbelsaeule",
+      "subject": "biology",
+      "de": "die Wirbelsäule",
+      "forms": [ "Wirbelsäule", "Wirbelsäulen" ],
+      "simple": "Die Wirbelsäule sind die Knochen in der Mitte vom Rücken.",
+      "example": "Die Wirbelsäule trägt den Kopf.",
+      "t": { "ar": "العمود الفقري", "uk": "хребет", "tr": "omurga", "ru": "позвоночник", "pl": "kręgosłup", "ro": "coloană vertebrală", "en": "spine" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "saeugetier",
+      "subject": "biology",
+      "de": "das Säugetier",
+      "forms": [ "Säugetier", "Säugetiers", "Säugetieres", "Säugetiere", "Säugetieren" ],
+      "simple": "Säugetiere geben ihren Babys Milch.",
+      "example": "Der Wal ist ein Säugetier.",
+      "t": { "ar": "حيوان ثديي", "uk": "ссавець", "tr": "memeli hayvan", "ru": "млекопитающее", "pl": "ssak", "ro": "mamifer", "en": "mammal" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "nahrungskette",
+      "subject": "biology",
+      "de": "die Nahrungskette",
+      "forms": [ "Nahrungskette", "Nahrungsketten" ],
+      "simple": "Eine Nahrungskette zeigt, wer wen frisst.",
+      "example": "Am Anfang der Nahrungskette steht oft eine Pflanze.",
+      "t": { "ar": "سلسلة غذائية", "uk": "ланцюг живлення", "tr": "besin zinciri", "ru": "пищевая цепь", "pl": "łańcuch pokarmowy", "ro": "lanț trofic", "en": "food chain" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "oekosystem",
+      "subject": "biology",
+      "de": "das Ökosystem",
+      "forms": [ "Ökosystem", "Ökosystems", "Ökosysteme", "Ökosystemen" ],
+      "simple": "Ein Ökosystem sind alle Lebewesen an einem Ort und ihre Umwelt.",
+      "example": "Der Wald ist ein Ökosystem.",
+      "t": { "ar": "نظام بيئي", "uk": "екосистема", "tr": "ekosistem", "ru": "экосистема", "pl": "ekosystem", "ro": "ecosistem", "en": "ecosystem" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "bestaeubung",
+      "subject": "biology",
+      "de": "die Bestäubung",
+      "forms": [ "Bestäubung" ],
+      "simple": "Pollen kommt von einer Blüte auf eine andere Blüte.",
+      "example": "Bienen helfen bei der Bestäubung.",
+      "t": { "ar": "تلقيح", "uk": "запилення", "tr": "tozlaşma", "ru": "опыление", "pl": "zapylanie", "ro": "polenizare", "en": "pollination" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "vererbung",
+      "subject": "biology",
+      "de": "die Vererbung",
+      "forms": [ "Vererbung" ],
+      "simple": "Eltern geben Merkmale an ihre Kinder weiter, zum Beispiel die Augenfarbe.",
+      "example": "Mendel hat die Vererbung bei Erbsen untersucht.",
+      "t": { "ar": "وراثة", "uk": "спадковість", "tr": "kalıtım", "ru": "наследственность", "pl": "dziedziczenie", "ro": "ereditate", "en": "heredity" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "nomen",
+      "subject": "german",
+      "de": "das Nomen",
+      "forms": [ "Nomen", "Nomens", "Substantiv", "Substantivs", "Substantive", "Substantiven" ],
+      "simple": "Ein Nomen ist ein Name für Menschen, Tiere oder Dinge.",
+      "example": "Nomen schreibt man im Deutschen groß.",
+      "t": { "ar": "اسم", "uk": "іменник", "tr": "isim", "ru": "существительное", "pl": "rzeczownik", "ro": "substantiv", "en": "noun" },
+      "alt": { "tr": [ "ad" ], "ru": [ "имя существительное" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "verb",
+      "subject": "german",
+      "de": "das Verb",
+      "forms": [ "Verb", "Verbs", "Verben" ],
+      "simple": "Ein Verb sagt, was jemand tut.",
+      "example": "Unterstreicht das Verb im Satz.",
+      "t": { "ar": "فعل", "uk": "дієслово", "tr": "fiil", "ru": "глагол", "pl": "czasownik", "ro": "verb", "en": "verb" },
+      "alt": { "tr": [ "eylem" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "adjektiv",
+      "subject": "german",
+      "de": "das Adjektiv",
+      "forms": [ "Adjektiv", "Adjektivs", "Adjektive", "Adjektiven" ],
+      "simple": "Ein Adjektiv sagt, wie etwas ist.",
+      "example": "Findet drei Adjektive im Text.",
+      "t": { "ar": "صفة", "uk": "прикметник", "tr": "sıfat", "ru": "прилагательное", "pl": "przymiotnik", "ro": "adjectiv", "en": "adjective" },
+      "alt": { "ru": [ "имя прилагательное" ], "tr": [ "ön ad" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "subjekt",
+      "subject": "german",
+      "de": "das Subjekt",
+      "forms": [ "Subjekt", "Subjekts", "Subjektes", "Subjekte", "Subjekten" ],
+      "simple": "Das Subjekt sagt, wer etwas tut.",
+      "example": "Fragt mit „wer oder was“ nach dem Subjekt.",
+      "t": { "ar": "فاعل", "uk": "підмет", "tr": "özne", "ru": "подлежащее", "pl": "podmiot", "ro": "subiect", "en": "subject" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "praedikat",
+      "subject": "german",
+      "de": "das Prädikat",
+      "forms": [ "Prädikat", "Prädikats", "Prädikates", "Prädikate", "Prädikaten" ],
+      "simple": "Das Prädikat ist das Verb im Satz.",
+      "example": "Das Prädikat steht im Hauptsatz an zweiter Stelle.",
+      "t": { "ar": "مسند", "uk": "присудок", "tr": "yüklem", "ru": "сказуемое", "pl": "orzeczenie", "ro": "predicat", "en": "predicate" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "nominativ",
+      "subject": "german",
+      "de": "der Nominativ",
+      "forms": [ "Nominativ", "Nominativs" ],
+      "simple": "Der Nominativ ist der erste Fall. Man fragt: Wer oder was?",
+      "example": "Das Subjekt steht im Nominativ.",
+      "t": { "ar": "حالة الرفع", "uk": "називний відмінок", "tr": "yalın hâl", "ru": "именительный падеж", "pl": "mianownik", "ro": "nominativ", "en": "nominative" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "dativ",
+      "subject": "german",
+      "de": "der Dativ",
+      "forms": [ "Dativ", "Dativs" ],
+      "simple": "Der Dativ ist der dritte Fall. Man fragt: Wem?",
+      "example": "Nach „mit“ steht der Dativ.",
+      "t": { "ar": "حالة الجر", "uk": "давальний відмінок", "tr": "yönelme hâli", "ru": "дательный падеж", "pl": "celownik", "ro": "dativ", "en": "dative" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "akkusativ",
+      "subject": "german",
+      "de": "der Akkusativ",
+      "forms": [ "Akkusativ", "Akkusativs" ],
+      "simple": "Der Akkusativ ist der vierte Fall. Man fragt: Wen oder was?",
+      "example": "Setzt das Wort in den Akkusativ.",
+      "t": { "ar": "حالة النصب", "uk": "знахідний відмінок", "tr": "belirtme hâli", "ru": "винительный падеж", "pl": "biernik", "ro": "acuzativ", "en": "accusative" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "praeteritum",
+      "subject": "german",
+      "de": "das Präteritum",
+      "forms": [ "Präteritum", "Präteritums" ],
+      "simple": "Das Präteritum ist eine Zeitform für früher, zum Beispiel „ich ging“.",
+      "example": "Schreibt die Geschichte im Präteritum.",
+      "t": { "ar": "الماضي البسيط", "uk": "претерит", "tr": "hikâye geçmiş zamanı", "ru": "претерит", "pl": "czas przeszły Präteritum", "ro": "preterit", "en": "simple past" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "hauptsatz",
+      "subject": "german",
+      "de": "der Hauptsatz",
+      "forms": [ "Hauptsatz", "Hauptsatzes", "Hauptsätze", "Hauptsätzen" ],
+      "simple": "Ein Hauptsatz kann allein stehen.",
+      "example": "Im Hauptsatz steht das Verb an zweiter Stelle.",
+      "t": { "ar": "جملة رئيسية", "uk": "головне речення", "tr": "temel cümle", "ru": "главное предложение", "pl": "zdanie główne", "ro": "propoziție principală", "en": "main clause" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "nebensatz",
+      "subject": "german",
+      "de": "der Nebensatz",
+      "forms": [ "Nebensatz", "Nebensatzes", "Nebensätze", "Nebensätzen" ],
+      "simple": "Ein Nebensatz kann nicht allein stehen.",
+      "example": "Im Nebensatz steht das Verb am Ende.",
+      "t": { "ar": "جملة فرعية", "uk": "підрядне речення", "tr": "yan cümle", "ru": "придаточное предложение", "pl": "zdanie podrzędne", "ro": "propoziție subordonată", "en": "subordinate clause" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "aufsatz",
+      "subject": "german",
+      "de": "der Aufsatz",
+      "forms": [ "Aufsatz", "Aufsatzes", "Aufsätze", "Aufsätzen" ],
+      "simple": "Ein Aufsatz ist ein längerer Text, den du selbst schreibst.",
+      "example": "Nächste Woche schreiben wir einen Aufsatz.",
+      "t": { "ar": "موضوع تعبير", "uk": "твір", "tr": "kompozisyon", "ru": "сочинение", "pl": "wypracowanie", "ro": "compunere", "en": "essay" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "inhaltsangabe",
+      "subject": "german",
+      "de": "die Inhaltsangabe",
+      "forms": [ "Inhaltsangabe", "Inhaltsangaben" ],
+      "simple": "Eine Inhaltsangabe sagt kurz, was in einem Text passiert.",
+      "example": "Schreibt eine Inhaltsangabe zu der Geschichte.",
+      "t": { "ar": "ملخص", "uk": "стислий переказ", "tr": "özet", "ru": "краткое изложение", "pl": "streszczenie", "ro": "rezumat", "en": "summary" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "gedicht",
+      "subject": "german",
+      "de": "das Gedicht",
+      "forms": [ "Gedicht", "Gedichts", "Gedichtes", "Gedichte", "Gedichten" ],
+      "simple": "Ein Gedicht ist ein kurzer Text in Versen. Oft reimt er sich.",
+      "example": "Lernt das Gedicht auswendig.",
+      "t": { "ar": "قصيدة", "uk": "вірш", "tr": "şiir", "ru": "стихотворение", "pl": "wiersz", "ro": "poezie", "en": "poem" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "rechtschreibung",
+      "subject": "german",
+      "de": "die Rechtschreibung",
+      "forms": [ "Rechtschreibung" ],
+      "simple": "Rechtschreibung heißt: Wörter richtig schreiben.",
+      "example": "Achtet auf die Rechtschreibung.",
+      "t": { "ar": "إملاء", "uk": "правопис", "tr": "yazım kuralları", "ru": "правописание", "pl": "ortografia", "ro": "ortografie", "en": "spelling" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "masse",
+      "subject": "physics-chemistry",
+      "de": "die Masse",
+      "forms": [ "Masse" ],
+      "simple": "Die Masse sagt, wie viel Kilogramm etwas hat.",
+      "example": "Die Masse des Steins ist zwei Kilogramm.",
+      "t": { "ar": "كتلة", "uk": "маса", "tr": "kütle", "ru": "масса", "pl": "masa", "ro": "masă", "en": "mass" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "gewichtskraft",
+      "subject": "physics-chemistry",
+      "de": "die Gewichtskraft",
+      "forms": [ "Gewichtskraft" ],
+      "simple": "Mit der Gewichtskraft zieht die Erde etwas nach unten.",
+      "example": "Die Gewichtskraft misst man in Newton.",
+      "t": { "ar": "قوة الثقل", "uk": "сила тяжіння", "tr": "ağırlık kuvveti", "ru": "сила тяжести", "pl": "siła ciężkości", "ro": "forță de greutate", "en": "weight" },
+      "alt": { "uk": [ "вага" ], "ru": [ "вес" ], "en": [ "gravitational force" ], "ar": [ "قوة الجاذبية" ], "tr": [ "ağırlık" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "geschwindigkeit",
+      "subject": "physics-chemistry",
+      "de": "die Geschwindigkeit",
+      "forms": [ "Geschwindigkeit", "Geschwindigkeiten" ],
+      "simple": "Die Geschwindigkeit sagt, wie schnell etwas ist.",
+      "example": "Berechnet die Geschwindigkeit des Autos.",
+      "t": { "ar": "سرعة", "uk": "швидкість", "tr": "hız", "ru": "скорость", "pl": "prędkość", "ro": "viteză", "en": "speed" },
+      "alt": { "tr": [ "sürat" ], "pl": [ "szybkość" ], "en": [ "velocity" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "beschleunigung",
+      "subject": "physics-chemistry",
+      "de": "die Beschleunigung",
+      "forms": [ "Beschleunigung", "Beschleunigungen" ],
+      "simple": "Beschleunigung heißt: Etwas wird schneller oder langsamer.",
+      "example": "Die Beschleunigung ist am Anfang am größten.",
+      "t": { "ar": "تسارع", "uk": "прискорення", "tr": "ivme", "ru": "ускорение", "pl": "przyspieszenie", "ro": "accelerație", "en": "acceleration" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "dichte",
+      "subject": "physics-chemistry",
+      "de": "die Dichte",
+      "forms": [ "Dichte" ],
+      "simple": "Die Dichte sagt, wie schwer ein Kubikzentimeter von einem Stoff ist.",
+      "example": "Die Dichte von Eis ist kleiner als die von Wasser.",
+      "t": { "ar": "كثافة", "uk": "густина", "tr": "yoğunluk", "ru": "плотность", "pl": "gęstość", "ro": "densitate", "en": "density" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "reibung",
+      "subject": "physics-chemistry",
+      "de": "die Reibung",
+      "forms": [ "Reibung" ],
+      "simple": "Reibung bremst, wenn zwei Dinge aneinander reiben.",
+      "example": "Auf Eis ist die Reibung klein.",
+      "t": { "ar": "احتكاك", "uk": "тертя", "tr": "sürtünme", "ru": "трение", "pl": "tarcie", "ro": "frecare", "en": "friction" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "elektrische-spannung",
+      "subject": "physics-chemistry",
+      "de": "die elektrische Spannung",
+      "forms": [ "elektrische Spannung", "elektrischen Spannung", "elektrischer Spannung", "elektrische Spannungen", "elektrischen Spannungen" ],
+      "simple": "Die Spannung treibt den Strom an. Man misst sie in Volt.",
+      "example": "Messt die elektrische Spannung an der Batterie.",
+      "t": { "ar": "جهد كهربائي", "uk": "електрична напруга", "tr": "elektriksel gerilim", "ru": "электрическое напряжение", "pl": "napięcie elektryczne", "ro": "tensiune electrică", "en": "voltage" },
+      "alt": { "ar": [ "توتر كهربائي" ], "uk": [ "напруга" ], "ru": [ "напряжение" ], "pl": [ "napięcie" ], "tr": [ "gerilim" ], "ro": [ "tensiune" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "stromkreis",
+      "subject": "physics-chemistry",
+      "de": "der Stromkreis",
+      "forms": [ "Stromkreis", "Stromkreises", "Stromkreise", "Stromkreisen" ],
+      "simple": "Im Stromkreis fließt der Strom im Kreis.",
+      "example": "Schließt den Stromkreis, dann leuchtet die Lampe.",
+      "t": { "ar": "دارة كهربائية", "uk": "електричне коло", "tr": "elektrik devresi", "ru": "электрическая цепь", "pl": "obwód elektryczny", "ro": "circuit electric", "en": "electric circuit" },
+      "alt": { "ar": [ "دائرة كهربائية" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "elektrischer-widerstand",
+      "subject": "physics-chemistry",
+      "de": "der elektrische Widerstand",
+      "forms": [ "elektrische Widerstand", "elektrischen Widerstand", "elektrischer Widerstand", "elektrischen Widerstands", "elektrischen Widerstandes" ],
+      "simple": "Der Widerstand macht es dem Strom schwer. Man misst ihn in Ohm.",
+      "example": "Der elektrische Widerstand steigt mit der Länge des Drahts.",
+      "t": { "ar": "مقاومة كهربائية", "uk": "електричний опір", "tr": "elektriksel direnç", "ru": "электрическое сопротивление", "pl": "opór elektryczny", "ro": "rezistență electrică", "en": "electrical resistance" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "atom",
+      "subject": "physics-chemistry",
+      "de": "das Atom",
+      "forms": [ "Atom", "Atoms", "Atome", "Atomen" ],
+      "simple": "Ein Atom ist ein sehr kleines Teilchen. Alles besteht aus Atomen.",
+      "example": "Ein Atom hat einen Kern und eine Hülle.",
+      "t": { "ar": "ذرة", "uk": "атом", "tr": "atom", "ru": "атом", "pl": "atom", "ro": "atom", "en": "atom" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "molekuel",
+      "subject": "physics-chemistry",
+      "de": "das Molekül",
+      "forms": [ "Molekül", "Moleküls", "Moleküle", "Molekülen" ],
+      "simple": "Ein Molekül besteht aus mehreren Atomen.",
+      "example": "Ein Molekül Wasser hat drei Atome.",
+      "t": { "ar": "جزيء", "uk": "молекула", "tr": "molekül", "ru": "молекула", "pl": "cząsteczka", "ro": "moleculă", "en": "molecule" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "saeure",
+      "subject": "physics-chemistry",
+      "de": "die Säure",
+      "forms": [ "Säure", "Säuren" ],
+      "simple": "Eine Säure schmeckt sauer und kann ätzen. Nicht probieren!",
+      "example": "Vorsicht, die Säure ist ätzend.",
+      "t": { "ar": "حمض", "uk": "кислота", "tr": "asit", "ru": "кислота", "pl": "kwas", "ro": "acid", "en": "acid" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "chemische-reaktion",
+      "subject": "physics-chemistry",
+      "de": "die chemische Reaktion",
+      "forms": [ "chemische Reaktion", "chemischen Reaktion", "chemischer Reaktion", "chemische Reaktionen", "chemischen Reaktionen", "chemischer Reaktionen" ],
+      "simple": "Aus Stoffen werden neue Stoffe.",
+      "example": "Beim Verbrennen läuft eine chemische Reaktion ab.",
+      "t": { "ar": "تفاعل كيميائي", "uk": "хімічна реакція", "tr": "kimyasal tepkime", "ru": "химическая реакция", "pl": "reakcja chemiczna", "ro": "reacție chimică", "en": "chemical reaction" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "aggregatzustand",
+      "subject": "physics-chemistry",
+      "de": "der Aggregatzustand",
+      "forms": [ "Aggregatzustand", "Aggregatzustands", "Aggregatzustandes", "Aggregatzustände", "Aggregatzuständen" ],
+      "simple": "Ein Stoff ist fest, flüssig oder gasförmig.",
+      "example": "Welchen Aggregatzustand hat Wasser bei 120 Grad?",
+      "t": { "ar": "حالة المادة", "uk": "агрегатний стан", "tr": "maddenin hâli", "ru": "агрегатное состояние", "pl": "stan skupienia", "ro": "stare de agregare", "en": "state of matter" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "hausaufgabe",
+      "subject": "organisation",
+      "de": "die Hausaufgabe",
+      "forms": [ "Hausaufgabe", "Hausaufgaben" ],
+      "simple": "Die Hausaufgabe machst du nach der Schule zu Hause.",
+      "example": "Die Hausaufgabe ist bis Freitag fertig.",
+      "t": { "ar": "واجب منزلي", "uk": "домашнє завдання", "tr": "ev ödevi", "ru": "домашнее задание", "pl": "praca domowa", "ro": "temă pentru acasă", "en": "homework" },
+      "alt": { "ar": [ "وظيفة" ], "pl": [ "zadanie domowe" ], "tr": [ "ödev" ], "ro": [ "temă" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "schulaufgabe",
+      "subject": "organisation",
+      "de": "die Schulaufgabe",
+      "forms": [ "Schulaufgabe", "Schulaufgaben" ],
+      "simple": "Eine Schulaufgabe ist ein großer Test in der Schule. Die Lehrkraft sagt den Tag vorher.",
+      "example": "Am Dienstag schreiben wir eine Schulaufgabe.",
+      "t": { "ar": "امتحان كتابي", "uk": "контрольна робота", "tr": "yazılı sınav", "ru": "контрольная работа", "pl": "sprawdzian", "ro": "lucrare de control", "en": "written exam" },
+      "alt": { "pl": [ "praca klasowa" ], "en": [ "written test", "class test" ], "ar": [ "اختبار كتابي" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "stegreifaufgabe",
+      "subject": "organisation",
+      "de": "die Stegreifaufgabe",
+      "forms": [ "Stegreifaufgabe", "Stegreifaufgaben" ],
+      "simple": "Eine Stegreifaufgabe ist ein kurzer Test. Niemand weiß vorher den Tag.",
+      "example": "In der Stegreifaufgabe geht es um die letzte Stunde.",
+      "t": { "ar": "اختبار مفاجئ", "uk": "неоголошена перевірна робота", "tr": "habersiz sınav", "ru": "проверочная работа без предупреждения", "pl": "niezapowiedziana kartkówka", "ro": "extemporal", "en": "unannounced test" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "klassenarbeit",
+      "subject": "organisation",
+      "de": "die Klassenarbeit",
+      "forms": [ "Klassenarbeit", "Klassenarbeiten" ],
+      "simple": "Eine Klassenarbeit ist ein großer Test für die ganze Klasse.",
+      "example": "Morgen schreiben wir eine Klassenarbeit.",
+      "t": { "ar": "امتحان كتابي", "uk": "контрольна робота", "tr": "yazılı sınav", "ru": "контрольная работа", "pl": "praca klasowa", "ro": "lucrare de control", "en": "class test" },
+      "alt": { "pl": [ "sprawdzian" ], "en": [ "written test" ], "ar": [ "اختبار كتابي" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "arbeitsblatt",
+      "subject": "organisation",
+      "de": "das Arbeitsblatt",
+      "forms": [ "Arbeitsblatt", "Arbeitsblatts", "Arbeitsblattes", "Arbeitsblätter", "Arbeitsblättern" ],
+      "simple": "Ein Arbeitsblatt ist ein Blatt mit Aufgaben.",
+      "example": "Nehmt bitte das Arbeitsblatt heraus.",
+      "t": { "ar": "ورقة عمل", "uk": "робочий аркуш", "tr": "çalışma kâğıdı", "ru": "рабочий лист", "pl": "karta pracy", "ro": "fișă de lucru", "en": "worksheet" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "attest",
+      "subject": "organisation",
+      "de": "das Attest",
+      "forms": [ "Attest", "Attests", "Attestes", "Atteste", "Attesten" ],
+      "simple": "Ein Attest ist ein Zettel vom Arzt. Darauf steht: Du bist krank.",
+      "example": "Wer krank war, bringt bitte ein Attest mit.",
+      "t": { "ar": "تقرير طبي", "uk": "медична довідка", "tr": "doktor raporu", "ru": "медицинская справка", "pl": "zaświadczenie lekarskie", "ro": "adeverință medicală", "en": "doctor's note" },
+      "alt": { "tr": [ "sağlık raporu" ], "ar": [ "شهادة طبية" ], "en": [ "medical certificate" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "entschuldigungsschreiben",
+      "subject": "organisation",
+      "de": "das Entschuldigungsschreiben",
+      "forms": [ "Entschuldigungsschreiben", "Entschuldigungsschreibens", "Entschuldigungszettel", "Entschuldigungszettels", "Entschuldigungszetteln" ],
+      "simple": "Die Eltern schreiben, warum du nicht in der Schule warst.",
+      "example": "Gebt das Entschuldigungsschreiben im Sekretariat ab.",
+      "t": { "ar": "رسالة تبرير الغياب", "uk": "пояснювальна записка від батьків", "tr": "mazeret dilekçesi", "ru": "объяснительная записка от родителей", "pl": "usprawiedliwienie", "ro": "motivarea absenței", "en": "absence note" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "elternabend",
+      "subject": "organisation",
+      "de": "der Elternabend",
+      "forms": [ "Elternabend", "Elternabends", "Elternabende", "Elternabenden" ],
+      "simple": "Am Elternabend treffen sich die Eltern und die Lehrkräfte in der Schule.",
+      "example": "Der Elternabend beginnt um 19 Uhr.",
+      "t": { "ar": "اجتماع أولياء الأمور", "uk": "батьківські збори", "tr": "veli toplantısı", "ru": "родительское собрание", "pl": "zebranie rodziców", "ro": "ședință cu părinții", "en": "parents' evening" },
+      "alt": { "en": [ "parents' meeting", "parents' night" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "elternsprechtag",
+      "subject": "organisation",
+      "de": "der Elternsprechtag",
+      "forms": [ "Elternsprechtag", "Elternsprechtags", "Elternsprechtages", "Elternsprechtage", "Elternsprechtagen" ],
+      "simple": "Die Eltern sprechen einzeln mit den Lehrkräften.",
+      "example": "Für den Elternsprechtag braucht ihr einen Termin.",
+      "t": { "ar": "يوم مقابلة أولياء الأمور للمعلمين", "uk": "день індивідуальних бесід з батьками", "tr": "veli görüşme günü", "ru": "день индивидуальных бесед с родителями", "pl": "dzień konsultacji dla rodziców", "ro": "ziua consultațiilor cu părinții", "en": "parent-teacher conference" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "elternbrief",
+      "subject": "organisation",
+      "de": "der Elternbrief",
+      "forms": [ "Elternbrief", "Elternbriefs", "Elternbriefes", "Elternbriefe", "Elternbriefen" ],
+      "simple": "Ein Elternbrief ist ein Brief von der Schule an die Eltern.",
+      "example": "Gebt den Elternbrief zu Hause ab.",
+      "t": { "ar": "رسالة إلى أولياء الأمور", "uk": "лист до батьків", "tr": "veli mektubu", "ru": "письмо родителям", "pl": "list do rodziców", "ro": "scrisoare către părinți", "en": "letter to parents" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "stundenplan",
+      "subject": "organisation",
+      "de": "der Stundenplan",
+      "forms": [ "Stundenplan", "Stundenplans", "Stundenplanes", "Stundenpläne", "Stundenplänen" ],
+      "simple": "Der Stundenplan zeigt, wann du welches Fach hast.",
+      "example": "Ab Montag gilt ein neuer Stundenplan.",
+      "t": { "ar": "جدول الحصص", "uk": "розклад уроків", "tr": "ders programı", "ru": "расписание уроков", "pl": "plan lekcji", "ro": "orar", "en": "timetable" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "vertretungsplan",
+      "subject": "organisation",
+      "de": "der Vertretungsplan",
+      "forms": [ "Vertretungsplan", "Vertretungsplans", "Vertretungsplanes", "Vertretungspläne", "Vertretungsplänen" ],
+      "simple": "Der Vertretungsplan zeigt: Heute ist etwas anders als im Stundenplan.",
+      "example": "Schaut jeden Morgen auf den Vertretungsplan.",
+      "t": { "ar": "جدول الحصص البديلة", "uk": "розклад замін", "tr": "ders değişiklik planı", "ru": "расписание замен", "pl": "plan zastępstw", "ro": "planul suplinirilor", "en": "substitution plan" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "zeugnis",
+      "subject": "organisation",
+      "de": "das Zeugnis",
+      "forms": [ "Zeugnis", "Zeugnisses", "Zeugnisse", "Zeugnissen" ],
+      "simple": "Im Zeugnis stehen deine Noten.",
+      "example": "Am Freitag gibt es die Zeugnisse.",
+      "t": { "ar": "شهادة مدرسية", "uk": "табель", "tr": "karne", "ru": "табель успеваемости", "pl": "świadectwo szkolne", "ro": "carnet de note", "en": "school report" },
+      "alt": { "en": [ "report card" ], "uk": [ "свідоцтво" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "klassenleitung",
+      "subject": "organisation",
+      "de": "die Klassenleitung",
+      "forms": [ "Klassenleitung", "Klassenleiter", "Klassenleiters", "Klassenleiterin", "Klassenlehrer", "Klassenlehrers", "Klassenlehrerin" ],
+      "simple": "Diese Lehrkraft ist für deine Klasse da. Du kannst sie alles fragen.",
+      "example": "Fragt bitte eure Klassenleitung.",
+      "t": { "ar": "مربي الصف", "uk": "класний керівник", "tr": "sınıf öğretmeni", "ru": "классный руководитель", "pl": "wychowawca klasy", "ro": "diriginte", "en": "class teacher" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "sekretariat",
+      "subject": "organisation",
+      "de": "das Sekretariat",
+      "forms": [ "Sekretariat", "Sekretariats", "Sekretariates" ],
+      "simple": "Das Sekretariat ist das Büro der Schule.",
+      "example": "Meldet euch bitte im Sekretariat.",
+      "t": { "ar": "أمانة السر", "uk": "секретаріат", "tr": "sekreterlik", "ru": "секретариат", "pl": "sekretariat", "ro": "secretariat", "en": "school office" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "pause",
+      "subject": "organisation",
+      "de": "die Pause",
+      "forms": [ "Pause", "Pausen" ],
+      "simple": "In der Pause ist kein Unterricht.",
+      "example": "In der Pause geht ihr in den Hof.",
+      "t": { "ar": "استراحة", "uk": "перерва", "tr": "teneffüs", "ru": "перемена", "pl": "przerwa", "ro": "pauză", "en": "break" },
+      "alt": { "ar": [ "فرصة" ], "ro": [ "recreație" ] },
+      "review": "ai-draft"
+    },
+    {
+      "id": "note",
+      "subject": "organisation",
+      "de": "die Note",
+      "forms": [ "Note" ],
+      "simple": "Die Note sagt, wie gut deine Leistung war. In Deutschland ist 1 sehr gut.",
+      "example": "Die Note steht unter dem Test.",
+      "t": { "ar": "درجة", "uk": "оцінка", "tr": "not", "ru": "оценка", "pl": "ocena", "ro": "notă", "en": "grade" },
+      "review": "ai-draft"
+    },
+    {
+      "id": "wandertag",
+      "subject": "organisation",
+      "de": "der Wandertag",
+      "forms": [ "Wandertag", "Wandertags", "Wandertages", "Wandertage", "Wandertagen" ],
+      "simple": "Am Wandertag macht die Klasse einen Ausflug.",
+      "example": "Am Wandertag braucht ihr feste Schuhe.",
+      "t": { "ar": "رحلة مدرسية", "uk": "день екскурсій", "tr": "okul gezisi günü", "ru": "день школьной экскурсии", "pl": "dzień wycieczki szkolnej", "ro": "zi de excursie școlară", "en": "school trip day" },
+      "review": "ai-draft"
+    }
+  ]
+}

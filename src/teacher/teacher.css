@@ -1,0 +1,205 @@
+/*
+ * Read from two metres away. Every size depends on the width of .tv, not of the window,
+ * because the demo page shows this view in a narrow column.
+ */
+.tv { container: tv / inline-size; position: relative; color: var(--text); }
+.tv-full { block-size: 100dvh; }
+.tv-icon { inline-size: 1.35em; block-size: 1.35em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.tv-title { font-size: var(--step-1); font-weight: 750; }
+
+.tv-view {
+  display: grid; block-size: 100%; background: var(--paper);
+  grid-template: "head head" auto "notices notices" auto "stage inbox" minmax(0, 1fr) "composer inbox" auto "radar radar" auto / minmax(0, 1fr) clamp(20rem, 30cqi, 30rem);
+}
+
+/* ---- header ---- */
+.tv-head { grid-area: head; display: flex; align-items: center; gap: var(--s3) var(--s5); padding: var(--s2) var(--s5); background: var(--ink); color: var(--on-ink); }
+.tv-code {
+  display: inline-flex; align-items: center; gap: var(--s3); min-block-size: var(--tap); padding: 0 var(--s3); margin-inline-start: calc(-1 * var(--s3));
+  border: 0; border-radius: var(--radius); background: none; color: var(--teacher); cursor: pointer;
+  font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: 0.06em; font-variant-numeric: tabular-nums;
+}
+.tv-code:hover { background: var(--ink-3); }
+.tv-code .tv-icon { font-size: 1.25rem; color: var(--on-ink); }
+.tv-students { white-space: nowrap; }
+.tv-count { font-size: var(--step-2); font-variant-numeric: tabular-nums; }
+.tv-langs { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); color: var(--on-ink-muted); }
+.tv-langs b { color: var(--on-ink); font-variant-numeric: tabular-nums; }
+.tv-head-actions { display: flex; gap: var(--s2); margin-inline-start: auto; }
+.tv-head-actions .btn { white-space: nowrap; }
+
+/* ---- notices ---- */
+.tv-view > .tv-notice-area { grid-area: notices; }
+.tv-notice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); padding: var(--s2) var(--s5); min-block-size: 3rem;
+  background: var(--surface); border-block-end: 1px solid var(--line); font-weight: 600;
+}
+.tv-notice progress { inline-size: 12rem; block-size: 0.75rem; accent-color: var(--ink); }
+
+/* ---- captions ---- */
+.tv-stage { grid-area: stage; min-block-size: 0; }
+.tv-scroll { display: flex; flex-direction: column; block-size: 100%; padding: var(--s5); overflow-y: auto; scrollbar-width: thin; }
+.tv-scroll:focus-visible { outline-offset: -4px; }
+.tv-log { margin-block-start: auto; display: grid; gap: var(--s2); }
+.tv-bar {
+  padding: 0.14em 0.42em 0.18em; background: var(--ink); color: var(--teacher); font-weight: 600; overflow-wrap: anywhere;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.tv-cap { font-size: clamp(1.125rem, 1.75cqi, 1.625rem); line-height: 1.4; }
+/* What is being said now is the subtitle: the live text if there is any, otherwise the last caption. Everything before it steps back. */
+.tv-cap .tv-bar { padding: 0; background: none; color: var(--muted); }
+.tv-stage:not(.tv-talking) .tv-cap:last-child .tv-bar { padding: 0.14em 0.42em 0.18em; background: var(--ink); color: var(--teacher); }
+.tv-interim, .tv-stage:not(.tv-talking) .tv-cap:last-child { font-size: clamp(1.75rem, 3.7cqi, 3.75rem); line-height: 1.44; text-wrap: pretty; }
+.tv-stage:not(.tv-talking) .tv-cap:last-child:not(:first-child), .tv-interim { margin-block-start: var(--s3); }
+.tv-interim .tv-bar::after { content: ""; display: inline-block; inline-size: 0.5em; block-size: 0.8em; margin-inline-start: 0.18em; background: var(--teacher); vertical-align: -0.06em; animation: tv-cursor 1.1s steps(1) infinite; }
+@keyframes tv-cursor { 50% { opacity: 0; } }
+.tv-tag { display: inline-block; padding: 0 0.5em; background: var(--unclear); color: var(--ink); font-size: max(1rem, 0.6em); font-weight: 750; line-height: 1.7; vertical-align: 0.12em; white-space: nowrap; }
+.tv-empty { margin-block: auto; max-inline-size: 24ch; font-size: clamp(1.5rem, 3cqi, 2.75rem); font-weight: 650; line-height: 1.25; color: var(--muted); text-wrap: balance; }
+
+/* ---- microphone and typing ---- */
+.tv-composer { grid-area: composer; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2) var(--s4); padding: var(--s3) var(--s5) var(--s3); }
+.tv-mic {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-inline-size: 13.5rem; min-block-size: 3.75rem; padding: var(--s2) var(--s4);
+  border: 3px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--on-ink); font-size: var(--step-1); font-weight: 750; line-height: 1.15; cursor: pointer;
+}
+.tv-mic .tv-icon { font-size: 1.5rem; }
+.tv-mic:hover { background: var(--ink-3); }
+.tv-mic:disabled { background: transparent; color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+.tv-mic.tv-on { background: var(--teacher); color: var(--ink); }
+.tv-mic.tv-on .tv-icon { border-radius: 50%; animation: tv-listen 1.6s ease-out infinite; }
+@keyframes tv-listen { from { box-shadow: 0 0 0 0 var(--ink); } 70%, to { box-shadow: 0 0 0 0.6rem transparent; } }
+.tv-form { display: flex; gap: var(--s2); }
+.tv-form .btn { padding-inline: var(--s5); }
+.tv-input { flex: 1; min-inline-size: 0; min-block-size: 3.75rem; padding: 0 var(--s4); border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); font-size: var(--step-1); }
+.tv-input::placeholder { color: var(--muted); opacity: 1; }
+.tv-hint { grid-column: 1 / -1; font-size: var(--step--1); color: var(--muted); }
+.tv-hint.tv-problem { font-size: var(--step-0); font-weight: 650; color: var(--text); }
+.tv-link { min-block-size: var(--tap); margin-block: -0.75rem; padding: 0; border: 0; background: none; color: var(--text); font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+/* ---- radar: the lesson as a strip, yellow = a sentence was said, pink = how many did not get it ---- */
+.tv-radar { grid-area: radar; padding: var(--s3) var(--s5) var(--s4); background: var(--ink); color: var(--on-ink); }
+.tv-radar-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s4); margin-block-end: var(--s2); }
+.tv-radar-head .tv-title { color: var(--unclear); }
+.tv-radar-small { font-size: var(--step--1); color: var(--on-ink-muted); }
+.tv-strip { display: flex; gap: 2px; block-size: 4.5rem; box-shadow: inset 0 -5px var(--ink-3); }
+.tv-cell { position: relative; flex: 1 1 0; min-inline-size: 2px; padding: 0; border: 0; border-block-end: 5px solid var(--teacher); background: var(--ink-2); cursor: pointer; }
+.tv-cell:hover { background: var(--ink-3); }
+.tv-fill { position: absolute; inset-block-end: 0; inset-inline: 0; background: var(--unclear); transition: block-size 0.35s ease-out; }
+.tv-settled .tv-fill { background: none; border: 2px solid var(--unclear); border-block-end: 0; opacity: 0.75; }
+.tv-shown { outline: 2px solid var(--on-ink); outline-offset: 1px; z-index: 1; }
+.on-ink .tv-cell:focus-visible { outline: 3px solid var(--teacher); outline-offset: 2px; z-index: 2; }
+.tv-axis { display: flex; justify-content: space-between; margin-block-start: var(--s1); font-size: var(--step--1); color: var(--on-ink-muted); font-variant-numeric: tabular-nums; }
+.tv-callout { display: grid; align-items: center; min-block-size: 4.25rem; margin-block-start: var(--s1); }
+.tv-hot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4); }
+.tv-hot-count { min-inline-size: 4.6em; padding: 0.1em 0.4em; background: var(--ink-3); font-size: var(--step-2); font-weight: 800; line-height: 1.35; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tv-hot-marked .tv-hot-count { background: var(--unclear); color: var(--ink); }
+.tv-hot-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--teacher); font-size: var(--step-1); font-weight: 600; line-height: 1.3; }
+.tv-hot-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.tv-hot .tv-again { background: var(--on-ink); border-color: var(--on-ink); color: var(--ink); }
+.tv-hot .tv-again:hover { background: var(--line); }
+.tv-radar-empty { color: var(--on-ink-muted); font-size: var(--step-1); }
+
+/* ---- inbox ---- */
+.tv-inbox { grid-area: inbox; display: flex; flex-direction: column; min-block-size: 0; padding: var(--s4); background: var(--surface); border-inline-start: 1px solid var(--line); }
+.tv-inbox-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); margin-block-end: var(--s3); }
+.tv-aloud { padding-inline: var(--s3); font-size: var(--step--1); }
+.tv-aloud[aria-pressed="false"] { border-color: var(--line); color: var(--muted); }
+.tv-aloud[aria-pressed="false"] > span:last-child { text-decoration: line-through; }
+.tv-aloud-icon { display: inline-flex; }
+.tv-inbox-empty { max-inline-size: 22ch; font-size: var(--step-1); line-height: 1.35; color: var(--muted); }
+.tv-items { display: grid; align-content: start; gap: var(--s3); min-block-size: 0; overflow-y: auto; margin: -4px; padding: 4px; }
+.tv-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--s1) var(--s3); padding: var(--s3) var(--s4) var(--s4); border-radius: var(--radius); }
+.tv-item > :not(.tv-done) { grid-column: 1 / -1; }
+.tv-item > .tv-item-sub { grid-column: 1; align-self: center; }
+.tv-item > .tv-done { grid-column: 2; grid-row: 3; }
+.tv-item-kind { display: flex; align-items: center; gap: var(--s2); font-size: var(--step--1); font-weight: 700; }
+.tv-item-kind time { margin-inline-start: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tv-item-text { font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; }
+.tv-item-sub { overflow-wrap: anywhere; line-height: 1.4; }
+.tv-item-sign { background: var(--sign); color: var(--ink); animation: tv-arrive 0.4s ease-out; }
+.tv-item-sign .tv-item-kind .tv-icon { font-size: 1.5rem; }
+.tv-item-sign .tv-item-text { font-size: clamp(1.75rem, 2.8cqi, 2.75rem); font-weight: 800; }
+.tv-item-sign .tv-item-sub { font-size: var(--step--1); font-weight: 650; letter-spacing: 0.04em; }
+.tv-item-sign .btn { background: transparent; }
+.tv-item-sign .btn:hover { background: var(--surface); }
+.tv-item-question { background: var(--ink); color: var(--on-ink); }
+.tv-item-question .tv-item-kind { color: var(--on-ink-muted); }
+.tv-item-question .tv-item-text { color: var(--question); font-size: clamp(1.3125rem, 1.8cqi, 1.75rem); }
+.tv-item-question .btn { background: transparent; border-color: var(--on-ink-muted); color: var(--on-ink); }
+.tv-item-question .btn:hover { background: var(--ink-3); }
+.tv-item-question .btn:focus-visible { outline-color: var(--question); }
+@keyframes tv-arrive { from { transform: translateY(-0.75rem); opacity: 0; } }
+
+/* A sign has no sound of its own: the whole screen says that a hand went up. */
+.tv-frame { position: absolute; inset: 0; z-index: 5; border: 10px solid var(--sign); opacity: 0; pointer-events: none; }
+.tv-frame.tv-flash { animation: tv-frame 2.8s ease-in-out; }
+@keyframes tv-frame { 0%, 33%, 66%, 100% { opacity: 0; } 12%, 45%, 78% { opacity: 1; } }
+
+/* ---- code and QR ---- */
+.tv-join { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s6); }
+.tv-join-label { font-size: var(--step-1); font-weight: 700; }
+.tv-join-code { inline-size: fit-content; margin-block: var(--s2) var(--s5); padding: 0.02em 0.12em 0.04em 0.16em; background: var(--ink); color: var(--teacher); font-size: clamp(5rem, 17.5cqi, 20rem); font-weight: 800; line-height: 1; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
+.tv-join-how { font-size: var(--step-1); }
+.tv-join-url { font-size: clamp(1.375rem, 2.6cqi, 2.5rem); font-weight: 750; line-height: 1.2; overflow-wrap: anywhere; }
+.tv-scan { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s5); margin-block-start: var(--s4); font-size: var(--step-1); font-weight: 600; color: var(--muted); }
+.tv-qr { background: #fff; border: 3px solid var(--ink); inline-size: clamp(16rem, 33cqi, 34rem); line-height: 0; }
+.tv-qr svg { inline-size: 100%; fill: #000; }
+
+.tv-lobby { display: grid; grid-template-rows: auto auto 1fr auto; min-block-size: 100%; }
+.tv-lobby-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s3) var(--s6); }
+.tv-lobby-head h1 { font-size: var(--step-1); font-weight: 800; }
+.tv-lobby .tv-notice { padding-inline: var(--s6); }
+.tv-lobby .tv-join { padding: var(--s4) var(--s6); }
+.tv-lobby-foot { position: sticky; inset-block-end: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: var(--s4) var(--s6); background: var(--ink); color: var(--on-ink); }
+.tv-lobby-count { font-size: var(--step-2); font-weight: 750; }
+.tv-lobby-foot .tv-langs { flex: 1 1 14rem; font-size: var(--step-1); }
+.tv-lobby-foot .tv-start { margin-inline-start: auto; min-block-size: 4rem; padding-inline: var(--s6); background: var(--teacher); border-color: var(--teacher); color: var(--ink); font-size: var(--step-1); font-weight: 800; }
+.tv-lobby-foot .tv-start:hover { background: var(--on-ink); border-color: var(--on-ink); }
+
+.tv-dialog { border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text); padding: var(--s5); }
+.tv-dialog::backdrop { background: rgb(16 20 24 / 0.8); }
+.tv-dialog-qr { inline-size: min(94cqi, 90rem); max-inline-size: none; }
+.tv-dialog-qr > .btn { display: flex; margin-inline-start: auto; }
+.tv-dialog-end { display: none; gap: var(--s3); max-inline-size: 28rem; }
+.tv-dialog-end[open] { display: grid; }
+.tv-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); margin-block-start: var(--s3); }
+
+.tv-ended, .tv-message { display: grid; place-content: center; justify-items: start; gap: var(--s4); min-block-size: 100%; padding: var(--s6); }
+.tv-message { min-block-size: 100dvh; font-size: var(--step-1); }
+.tv-ended h1 { padding: 0.1em 0.3em 0.15em; background: var(--ink); color: var(--teacher); font-size: clamp(2.25rem, 7cqi, 5rem); }
+.tv-ended h1:focus-visible, .tv-title:focus-visible { outline: none; } /* only there to receive the focus */
+.tv-ended p { font-size: var(--step-2); }
+
+/* ---- laptop with little room ---- */
+@container tv (max-width: 1100px) {
+  .tv-head { padding-inline: var(--s4); gap: var(--s3) var(--s4); }
+  .tv-scroll, .tv-composer { padding-inline: var(--s4); }
+  .tv-composer { padding-block-start: 0; }
+  .tv-radar { padding-inline: var(--s4); }
+  .tv-hot { grid-template-columns: auto minmax(0, 1fr); }
+  .tv-hot-actions { grid-column: 1 / -1; }
+  .tv-mic { min-inline-size: 11rem; }
+  .tv-strip { block-size: 3.25rem; }
+}
+
+/* ---- one column: demo page, tablet upright, phone ---- */
+@container tv (max-width: 760px) {
+  .tv-view { grid-template: "head" auto "notices" auto "stage" auto "composer" auto "inbox" auto "radar" auto / minmax(0, 1fr); block-size: auto; min-block-size: 100%; }
+  .tv-head { flex-wrap: wrap; }
+  .tv-langs { order: 1; flex-basis: 100%; }
+  .tv-scroll { block-size: 19rem; }
+  .tv-inbox { border-inline-start: 0; border-block-start: 1px solid var(--line); min-block-size: 9rem; }
+  .tv-items { overflow: visible; }
+  .tv-item-sign .tv-item-text { font-size: 2rem; }
+  .tv-strip { block-size: 4.5rem; }
+  .tv-join { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s5); text-align: center; }
+  .tv-join-code { margin-inline: auto; font-size: 28cqi; }
+  .tv-scan { justify-content: center; }
+  .tv-lobby-head, .tv-lobby .tv-join, .tv-lobby .tv-notice, .tv-lobby-foot { padding-inline: var(--s4); }
+}
+@container tv (max-width: 480px) {
+  .tv-composer { grid-template-columns: minmax(0, 1fr); }
+  .tv-head-actions { margin-inline-start: 0; }
+  .tv-hot { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .tv-lobby-foot .tv-start { inline-size: 100%; }
+}

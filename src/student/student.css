@@ -1,0 +1,272 @@
+/*
+ * The student phone: a subtitle screen. The current sentence sits on solid yellow bars (yellow = teacher),
+ * everything older is quiet white text above it. Colour only ever says who is speaking.
+ * All sizes follow the container, so the same view runs full screen and inside a phone frame.
+ */
+.sv {
+  --sv-zoom: 1;
+  container: sv / inline-size;
+  block-size: 100%; min-block-size: 0; overflow: hidden;
+  background: var(--ink); color: var(--on-ink);
+}
+.sv-in {
+  display: flex; flex-direction: column;
+  block-size: 100%; min-block-size: 0; max-inline-size: 64rem; margin-inline: auto;
+  --sv-pad: clamp(0.75rem, 4.5cqi, 2rem);
+  font-size: 1.0625rem; line-height: 1.4;
+}
+.sv-in [lang|="ar"] { line-height: 1.6; }
+.sv-icon { flex: none; inline-size: 1.5rem; block-size: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sv button { font: inherit; line-height: 1.2; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Header */
+.sv-head {
+  display: flex; align-items: center; gap: var(--s1);
+  padding: calc(var(--s1) + env(safe-area-inset-top)) calc(var(--sv-pad) - 0.75rem) var(--s1);
+  border-block-end: 1px solid var(--ink-3);
+}
+.sv-pill, .sv-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-inline-size: var(--tap); min-block-size: var(--tap); padding: 0 0.75rem;
+  border: 0; border-radius: var(--radius); background: none; color: var(--on-ink);
+}
+.sv-pill { min-inline-size: 0; margin-inline-end: auto; }
+.sv-lang-now { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-aa { font-weight: 700; }
+.sv-aa span { font-size: 1.25rem; }
+.sv-pill:hover, .sv-icon-btn:hover, .sv-pill[aria-expanded="true"], .sv-icon-btn[aria-expanded="true"] { background: var(--ink-3); }
+.sv [dir="rtl"] .sv-flip .sv-icon, .sv-in[dir="rtl"] .sv-flip .sv-icon { transform: scaleX(-1); }
+.sv-banner { padding: var(--s2) var(--sv-pad); background: var(--on-ink); color: var(--ink); font-weight: 650; }
+
+/* Captions */
+.sv-stage { position: relative; flex: 1 1 0; min-block-size: 6rem; }
+.sv-scroll {
+  position: relative; display: flex; flex-direction: column;
+  block-size: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent;
+}
+.sv-scroll:focus-visible { outline-offset: -3px; }
+.sv-list { margin-block-start: auto; padding: var(--s4) var(--sv-pad) var(--s2); }
+.sv-cap {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s2); align-items: start;
+  padding-block: var(--s3);
+}
+.sv-cap::before { content: ""; position: absolute; inset-block: var(--s3); inset-inline-start: calc(var(--sv-pad) * -1); inline-size: 6px; }
+.sv-cap.is-marked::before { background: var(--unclear); }
+.sv-main { overflow-wrap: break-word; hyphens: auto; font-size: calc(clamp(1.125rem, 4.9cqi, 1.5rem) * var(--sv-zoom)); }
+.sv-german { margin-block-start: 0.15em; color: var(--on-ink-muted); overflow-wrap: break-word; hyphens: auto; font-size: calc(clamp(0.9375rem, 3.9cqi, 1.125rem) * var(--sv-zoom)); line-height: 1.35; }
+.sv-note { color: var(--on-ink-muted); font-size: 0.9375rem; }
+.sv-term { font-weight: inherit; text-decoration: underline; text-decoration-thickness: 0.12em; text-underline-offset: 0.14em; }
+
+.is-newest .sv-words { grid-column: 1 / -1; }
+.is-newest .sv-main {
+  /* Never so large that an eleven-letter word breaks in the middle of the line. */
+  font-size: min(clamp(1.5rem, 8.2cqi, 3.25rem) * var(--sv-zoom), max(13cqi, 2rem)); font-weight: 600; line-height: 1.34; letter-spacing: -0.005em;
+  padding-inline: 0.28em;
+}
+.is-newest .sv-main[lang|="ar"] { line-height: 1.62; letter-spacing: 0; }
+.is-newest [lang|="ar"] .sv-bar { padding-block: 0.22em; }
+/* Lifts the letters above the bars, or the bar of the next line would cut off their descenders. */
+.sv-ink { position: relative; }
+.is-newest .sv-bar {
+  background: var(--teacher); color: var(--ink);
+  padding: 0.09em 0.28em; margin-inline: -0.28em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.is-newest .sv-german, .is-newest .sv-note { margin-block-start: var(--s2); }
+.is-newest .sv-german { color: var(--on-ink); font-size: calc(clamp(0.9375rem, 4.6cqi, 1.5rem) * var(--sv-zoom)); }
+
+/* School terms */
+.sv-terms { grid-column: 1 / -1; margin-block-start: var(--s1); }
+.sv-chips { display: flex; flex-wrap: wrap; gap: 12px var(--s2); padding-block: 6px; }
+.sv-chip {
+  position: relative;
+  display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: var(--s2); text-align: start;
+  min-block-size: 36px; max-inline-size: 100%; padding: 0.2rem 0.65rem;
+  border: 1px solid var(--on-ink-muted); border-radius: var(--radius); background: var(--ink-2); font-size: 1rem;
+}
+/* Looks 36px high, still takes a 48px tap. */
+.sv-chip::after { content: ""; position: absolute; inset: -7px -4px; }
+.sv-chip-de { font-weight: 700; }
+.sv-chip-own { color: var(--on-ink-muted); }
+.sv-chip:hover { background: var(--ink-3); }
+.sv-chip[aria-expanded="true"] { background: var(--on-ink); border-color: var(--on-ink); color: var(--ink); }
+.sv-chip[aria-expanded="true"] .sv-chip-own { color: var(--muted); }
+.sv-explain { display: flex; align-items: center; gap: var(--s2); margin-block-start: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--radius); background: var(--ink-2); font-size: calc(1.0625rem * (1 + (var(--sv-zoom) - 1) * 0.5)); }
+.sv-explain p { flex: 1; }
+.sv-explain .sv-icon-btn { margin-block: calc(var(--s1) * -1); margin-inline-end: calc(var(--s2) * -1); }
+
+/* "I did not understand" */
+.sv-unclear {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s3);
+  min-inline-size: var(--tap); min-block-size: var(--tap);
+  border: 2px solid transparent; border-radius: var(--radius); background: none; color: var(--unclear);
+}
+.sv .sv-unclear { color: var(--unclear); }
+.sv-unclear-icon { display: grid; }
+.sv-unclear .sv-icon-check, .sv-unclear[aria-pressed="true"] .sv-icon-unclear { display: none; }
+.sv-unclear[aria-pressed="true"] .sv-icon-check { display: block; }
+.sv-cap:not(.is-newest) .sv-unclear { grid-column: 2; grid-row: 1; margin-block-start: -0.5rem; margin-inline-end: -0.75rem; }
+.sv-cap:not(.is-newest) .sv-unclear-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-newest .sv-unclear {
+  /* Sticks to the bottom edge while a very long sentence is taller than the screen. */
+  position: sticky; inset-block-end: var(--s2); grid-column: 1 / -1; margin-block-start: var(--s4);
+  min-block-size: 4rem; padding: var(--s2) var(--s4); background: var(--ink-2); border-color: var(--unclear); box-shadow: 0 0 0 8px var(--ink), 0 4px 0 8px var(--ink); text-align: start; justify-content: start;
+}
+.is-newest .sv-unclear-icon .sv-icon { inline-size: 2rem; block-size: 2rem; }
+.sv-unclear-text { display: grid; gap: 0.15rem; }
+.sv-unclear-label { font-weight: 700; font-size: 1.1875rem; }
+.sv-unclear-note { font-size: 0.9375rem; color: var(--on-ink); }
+.sv-unclear:hover { background: var(--ink-3); }
+.sv .sv-unclear[aria-pressed="true"] { background: var(--unclear); border-color: var(--unclear); color: var(--ink); }
+.sv-unclear[aria-pressed="true"] .sv-unclear-note { color: var(--ink); }
+.sv-unclear:disabled { cursor: default; }
+
+.sv-newest {
+  position: absolute; inset-block-end: var(--s3); inset-inline: 0; margin-inline: auto; inline-size: max-content; max-inline-size: calc(100% - 2 * var(--sv-pad));
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-block-size: 3.25rem; padding: var(--s2) var(--s4); border: 0; border-radius: var(--radius); font-weight: 700;
+  outline: 4px solid var(--ink);
+}
+.sv .sv-newest { background: var(--on-ink); color: var(--ink); }
+
+/* What the teacher is saying right now: one quiet line of fixed height, newest words always visible. */
+.sv-interim {
+  display: flex; justify-content: flex-end; overflow: hidden; white-space: nowrap; flex: none;
+  block-size: 1.75rem; margin-inline: var(--sv-pad); color: var(--on-ink-muted); font-size: 0.9375rem; line-height: 1.75rem;
+}
+.sv-interim span { margin-inline-end: auto; }
+
+/* Nothing said yet */
+.sv-empty { margin: auto; padding: var(--s5) var(--sv-pad); display: grid; gap: var(--s3); justify-items: center; text-align: center; max-inline-size: 30rem; }
+.sv-empty-title { font-size: clamp(1.375rem, 6.6cqi, 2.25rem); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.sv-empty-text { color: var(--on-ink-muted); text-wrap: balance; }
+.sv-lines { display: grid; gap: 6px; justify-items: center; margin-block-end: var(--s3); }
+.sv-lines i { block-size: 14px; background: var(--ink-3); animation: sv-line 3s infinite; }
+.sv-lines i:nth-child(1) { inline-size: 7.5rem; }
+.sv-lines i:nth-child(2) { inline-size: 9.5rem; animation-delay: 0.4s; }
+.sv-lines i:nth-child(3) { inline-size: 5rem; animation-delay: 0.8s; }
+@keyframes sv-line { 0%, 70%, 100% { background: var(--ink-3); } 30% { background: var(--teacher); } }
+
+/* Bottom actions */
+.sv-dock, .sv-end, .sv-panel { flex: none; padding: var(--s2) var(--sv-pad) calc(var(--s3) + env(safe-area-inset-bottom)); }
+.sv-dock { display: flex; gap: var(--s2); }
+.sv-act {
+  flex: 1 1 0; min-inline-size: 0; display: flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-block-size: 3.5rem; padding: var(--s1) var(--s2); border: 0; border-radius: var(--radius); background: var(--ink-2); font-weight: 700; overflow-wrap: anywhere;
+}
+.sv-act:hover { background: var(--ink-3); }
+.sv .sv-act-ask { color: var(--question); }
+.sv .sv-act-sign { color: var(--sign); }
+.sv-end { display: grid; gap: var(--s1); padding-block-start: var(--s4); border-block-start: 1px solid var(--ink-3); }
+.sv-end-title { font-size: 1.3125rem; font-weight: 700; }
+.sv-end .sv-btn { margin-block-start: var(--s2); }
+
+.sv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-block-size: 3.25rem; padding: var(--s2) var(--s4); border: 2px solid var(--on-ink-muted); border-radius: var(--radius); background: none; font-weight: 700;
+}
+.sv-btn:hover { background: var(--ink-3); }
+.sv-btn[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+
+/* Panels push the captions up instead of covering them: the lesson goes on. */
+.sv-panel { flex: 0 1 auto; min-block-size: 0; max-block-size: 72%; display: flex; flex-direction: column; padding-block-start: 0; background: var(--ink-2); border-block-start: 1px solid var(--ink-3); }
+.sv-in[data-panel="ask"] .sv-stage { min-block-size: 3.5rem; }
+.sv-in.is-away .is-newest .sv-unclear { position: static; }
+/* With a panel open there is little room, so the sentence comes first. */
+.sv-in:not([data-panel=""]) .sv-interim { display: none; }
+.sv-in:not([data-panel=""]) .is-newest .sv-unclear { position: static; }
+.sv-in:not([data-panel=""], [data-panel="view"]) .is-newest .sv-main { font-size: min(clamp(1.25rem, 6.4cqi, 2.5rem) * var(--sv-zoom), max(11cqi, 1.75rem)); }
+.sv-panel:focus { outline: none; }
+.sv-panel-sign, .sv-panel-ask { max-block-size: 82%; }
+.sv-panel-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding-block: var(--s2) var(--s1); }
+.sv-panel-head h2 { font-size: 1.1875rem; }
+.sv-panel-head .sv-icon-btn { margin-inline-end: -0.75rem; }
+.sv-panel-body { min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--s2); align-content: start; margin-inline: -4px; padding-inline: 4px; padding-block-end: 4px; }
+.sv-sub { font-size: 0.9375rem; font-weight: 400; color: var(--on-ink-muted); }
+.sv-row { display: flex; gap: var(--s2); }
+.sv-row > * { flex: 1 1 0; min-inline-size: 0; }
+
+.sv-fieldbox { position: relative; }
+.sv-field {
+  display: block; inline-size: 100%; resize: none; padding: var(--s3); padding-block-end: 1.75rem;
+  border: 2px solid var(--question); border-radius: var(--radius); background: var(--ink); color: var(--on-ink); font-size: 1.1875rem; line-height: 1.4;
+}
+.sv-field::placeholder { color: var(--on-ink-muted); opacity: 1; }
+.sv-count { position: absolute; inset-block-end: 0.35rem; inset-inline-end: 0.75rem; font-size: 0.8125rem; color: var(--on-ink-muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+.sv-status { font-weight: 650; }
+.sv-status:empty { margin-block-start: calc(var(--s2) * -1); }
+.sv-status.is-sent { color: var(--question); }
+.sv .sv-send { background: var(--question); border-color: var(--question); color: var(--ink); }
+.sv-mic .sv-icon-stop, .sv-mic[aria-pressed="true"] .sv-icon-mic { display: none; }
+.sv-mic[aria-pressed="true"] .sv-icon-stop { display: block; fill: currentColor; }
+.sv .sv-mic[aria-pressed="true"] { background: var(--on-ink); border-color: var(--on-ink); color: var(--ink); }
+.sv-hint { font-size: 0.9375rem; color: var(--on-ink-muted); }
+.sv-sent-item { display: flex; gap: var(--s2); padding-block: var(--s2); border-block-start: 1px solid var(--ink-3); overflow-wrap: anywhere; }
+.sv-sent-item span { flex: 1; min-inline-size: 0; }
+.sv-sent-item .sv-icon { color: var(--question); }
+.sv-sent-item.is-sign .sv-icon { color: var(--sign); }
+
+/* The camera part brings its own padding and its own note that the picture stays on the phone. */
+.sv-panel-sign { background: var(--ink); }
+.sv-camera { margin-inline: -0.75rem; }
+.sv-saw { position: sticky; inset-block-end: 0; padding: var(--s2) var(--s3); background: var(--sign); color: var(--ink); border-radius: var(--radius); }
+.sv-saw-text { font-weight: 700; font-size: 1.1875rem; }
+.sv-saw.is-problem { background: var(--on-ink); }
+
+.sv-size { display: grid; gap: var(--s2); }
+.sv-zoom { display: flex; align-items: flex-end; gap: 6px; block-size: 1.75rem; }
+.sv-zoom i { flex: 1; block-size: 35%; background: var(--ink-3); }
+.sv-zoom i:nth-child(2) { block-size: 55%; }
+.sv-zoom i:nth-child(3) { block-size: 75%; }
+.sv-zoom i:nth-child(4) { block-size: 100%; }
+.sv-zoom i.is-on { background: var(--on-ink); }
+.sv-switch { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-block-size: 3.25rem; inline-size: 100%; padding: 0; border: 0; background: none; text-align: start; }
+.sv-knob { flex: none; position: relative; inline-size: 3.25rem; block-size: 1.875rem; border: 2px solid var(--on-ink-muted); border-radius: 1rem; }
+.sv-knob::after { content: ""; position: absolute; inset-block: 3px; inset-inline-start: 3px; inline-size: 1.25rem; border-radius: 50%; background: var(--on-ink-muted); }
+.sv-switch[aria-checked="true"] .sv-knob { background: var(--on-ink); border-color: var(--on-ink); }
+.sv-switch[aria-checked="true"] .sv-knob::after { inset-inline: auto 3px; background: var(--ink); }
+
+/* Language list: lesson panel and join page */
+.sv-langs { display: grid; }
+.sv-lang {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--s3);
+  inline-size: 100%; min-block-size: 3.75rem; padding: var(--s2) var(--s2); text-align: start;
+  border: 0; border-block-start: 1px solid var(--ink-3); background: none;
+}
+.sv-lang:hover { background: var(--ink-3); }
+.sv-lang-name { font-size: 1.5rem; font-weight: 650; }
+.sv-lang-note { grid-column: 1; margin-block-start: 0.2rem; font-size: 1rem; line-height: 1.4; color: var(--on-ink-muted); }
+.sv-lang .sv-icon { grid-column: 2; grid-row: 1; }
+
+/* Join page */
+.sv-page { block-size: 100dvh; display: flex; flex-direction: column; background: var(--ink); }
+.sv-page > main { flex: 1 1 0; min-block-size: 0; }
+.sv-test { flex: none; padding: var(--s1) var(--s4); background: var(--ink-3); color: var(--on-ink); font-size: 0.875rem; text-align: center; }
+.sv-join { display: flex; flex-direction: column; block-size: 100%; overflow-y: auto; }
+.sv-join-in { inline-size: 100%; max-inline-size: 30rem; margin: auto; padding: calc(var(--s5) + env(safe-area-inset-top)) var(--sv-pad) calc(var(--s5) + env(safe-area-inset-bottom)); display: grid; gap: var(--s4); }
+.sv-join h1:focus { outline: none; }
+.sv-join h1 { font-size: clamp(1.75rem, 9cqi, 2.75rem); }
+.sv-join-hint { color: var(--on-ink-muted); }
+.sv-code { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+.sv-code span { display: grid; place-items: center; block-size: 5.5rem; background: var(--ink-2); border-block-end: 6px solid var(--ink-3); font-size: 3.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.sv-code span.is-filled { background: var(--teacher); border-color: var(--teacher); color: var(--ink); }
+.sv-code input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; font-size: 2rem; cursor: text; }
+.sv-code:focus-within span.is-next { border-color: var(--on-ink); }
+.sv-code:focus-within { outline: 3px solid var(--teacher); outline-offset: 6px; border-radius: 2px; }
+.sv-back { justify-self: start; }
+
+@container sv (inline-size < 330px) {
+  .sv-in { font-size: 1rem; }
+  .sv-act { flex-direction: column; gap: 0; font-size: 0.9375rem; }
+  .sv-act .sv-icon { inline-size: 1.375rem; block-size: 1.375rem; }
+  .is-newest .sv-unclear { min-block-size: 3.5rem; padding-inline: var(--s3); margin-block-start: var(--s3); }
+  .is-newest .sv-unclear-icon .sv-icon { inline-size: 1.625rem; block-size: 1.625rem; }
+  .sv-unclear-label { font-size: 1.0625rem; }
+  .sv-unclear-note { font-size: 0.875rem; }
+  .sv-chip { font-size: 0.9375rem; }
+  .sv-lang-name { font-size: 1.25rem; }
+}
+@container sv (inline-size >= 720px) {
+  .sv-dock { justify-content: center; }
+  .sv-act { max-inline-size: 18rem; }
+}

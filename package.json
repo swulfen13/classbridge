@@ -10,7 +10,11 @@
     "typecheck": "tsc",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "models": "node scripts/fetch-models.mjs",
+    "predev": "node scripts/fetch-models.mjs",
+    "prebuild": "node scripts/fetch-models.mjs",
+    "eval:glossary": "node scripts/eval-glossary.ts"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",

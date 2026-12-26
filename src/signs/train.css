@@ -1,0 +1,83 @@
+.tr { min-block-size: 100dvh; }
+.tr :is(h1, h2, p, ul, ol) { margin: 0; }
+.tr-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s5); padding: var(--s2) var(--s4); background: var(--ink); color: var(--on-ink); }
+.tr-home { display: inline-flex; align-items: center; min-block-size: var(--tap); font-weight: 650; }
+.tr-head h1 { font-size: var(--step-1); }
+.tr-lang { display: flex; margin-inline-start: auto; }
+
+.tr-toggle { min-block-size: var(--tap); padding: var(--s2) var(--s4); border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-weight: 650; cursor: pointer; }
+.tr-toggle + .tr-toggle { border-inline-start: 0; }
+.tr-toggle[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.tr-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.on-ink .tr-toggle { border-color: var(--on-ink-muted); background: none; color: var(--on-ink); }
+.on-ink .tr-toggle[aria-pressed="true"] { background: var(--on-ink); border-color: var(--on-ink); color: var(--ink); }
+
+.tr-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); max-inline-size: 76rem; margin-inline: auto; padding: var(--s5) var(--s4) var(--s7); }
+.tr-intro { display: grid; gap: var(--s2); max-inline-size: 44rem; }
+.tr-tabs { display: flex; flex-wrap: wrap; border-block-end: 2px solid var(--ink); }
+.tr-tab { min-block-size: var(--tap); padding: var(--s2) var(--s3); border: 0; background: none; color: var(--text); font-weight: 650; cursor: pointer; }
+.tr-tab:hover { background: var(--surface); }
+.tr-tab[aria-current] { background: var(--ink); color: var(--on-ink); }
+
+.tr-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+.tr-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start; }
+/* While testing you look at the answer, so it comes before the picture. */
+.tr-stack.is-test > :nth-child(2) { order: 2; }
+.tr-stack.is-test > :nth-child(3) { order: 1; min-block-size: 13rem; }
+.tr-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); }
+.tr-kinds { display: flex; }
+.tr-field { display: grid; gap: 2px; font-size: var(--step--1); font-weight: 650; }
+.tr-select { min-block-size: var(--tap); max-inline-size: 100%; padding-inline: var(--s3); border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); font-size: var(--step-0); font-weight: 650; }
+.tr-hint { color: var(--muted); font-size: 0.9375rem; }
+.tr-link { display: inline-flex; align-items: center; min-block-size: var(--tap); font-weight: 650; text-underline-offset: 3px; }
+.tr-h2 { font-size: var(--step-1); }
+.tr-current h2 { font-size: var(--step-2); overflow-wrap: anywhere; }
+.tr-warning { padding: var(--s3); background: var(--surface); border: 2px solid var(--unclear-strong); border-radius: var(--radius); }
+.tr-warning .tr-row { margin-block-start: var(--s3); }
+.tr-note { font-weight: 650; overflow-wrap: anywhere; }
+
+.tr-camera { inline-size: 100%; max-inline-size: 34rem; background: var(--ink); color: var(--on-ink); border-radius: var(--radius); overflow: hidden; }
+.tr-camera .tr-row { padding: var(--s3); }
+.tr-view { position: relative; aspect-ratio: 4 / 3; background: var(--ink-2); overflow: hidden; }
+.tr-view.is-off { aspect-ratio: auto; }
+.tr-view.is-off :is(video, canvas) { display: none; }
+.tr-video, .tr-overlay { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transform: scaleX(-1); }
+.tr-status { position: absolute; inset-block-start: 0; inset-inline-start: 0; max-inline-size: 100%; padding: var(--s1) var(--s3); background: var(--ink); font-weight: 650; }
+.tr-view.is-off .tr-status { position: static; padding: var(--s3); background: none; }
+.tr-count { position: absolute; inset: 0; display: grid; place-content: center; font-size: 7rem; font-weight: 800; line-height: 1; text-shadow: 0 0 12px var(--ink), 0 0 4px var(--ink); }
+.tr-camera .tr-go { background: var(--sign); border-color: var(--sign); color: var(--ink); }
+.tr-camera .tr-go:hover:not(:disabled) { background: var(--on-ink); }
+
+.tr-takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: var(--s3); }
+.tr-take { display: grid; gap: var(--s1); padding: var(--s2); background: var(--surface); border-radius: var(--radius); font-size: 0.9375rem; }
+.tr-take canvas { inline-size: 100%; background: var(--ink); border-radius: 3px; }
+
+.tr-result { display: grid; justify-self: start; padding: var(--s2) var(--s4); background: var(--sign); color: var(--ink); }
+.tr-result strong { font-size: var(--step-2); line-height: 1.2; }
+.tr-rejected { justify-self: start; padding: var(--s2) var(--s4); background: var(--ink); color: var(--on-ink); font-weight: 650; }
+.tr-ranked { display: grid; gap: var(--s2); }
+.tr-ranked li { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+.tr-start { justify-self: start; }
+.tr-big { font-size: var(--step-3); font-weight: 750; line-height: 1.1; }
+
+.tr-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); align-content: start; }
+.tr-list { display: grid; gap: var(--s1); }
+.tr-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s2); align-items: baseline; inline-size: 100%; min-block-size: var(--tap);
+  padding: var(--s2) var(--s3); border: 0; border-radius: var(--radius); background: var(--surface); color: var(--text); text-align: start; cursor: pointer;
+}
+.tr-item:hover:not(:disabled, [aria-current]) { background: var(--line); }
+.tr-item[aria-current] { background: var(--ink); color: var(--on-ink); }
+.tr-item:disabled { cursor: not-allowed; }
+.tr-gloss { font-weight: 650; overflow-wrap: anywhere; }
+.tr-n { font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.tr-bar { grid-column: 1 / -1; block-size: 4px; background: var(--line); }
+.tr-item[aria-current] .tr-bar { background: var(--ink-3); }
+.tr-bar i { display: block; block-size: 100%; background: var(--ink); }
+.tr-item[aria-current] .tr-bar i { background: var(--sign); }
+
+@media (min-width: 900px) {
+  .tr-cols { grid-template-columns: minmax(0, 1fr) 20rem; }
+  .tr-side { position: sticky; inset-block-start: var(--s4); max-block-size: calc(100dvh - 2 * var(--s4)); grid-template-rows: auto auto minmax(0, 1fr); }
+  .tr-list { overflow-y: auto; align-content: start; }
+}

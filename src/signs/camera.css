@@ -1,0 +1,77 @@
+/* Sits inside any page: all sizes depend on its own width, not on the window. */
+.sc-root { container-type: inline-size; background: var(--ink); color: var(--on-ink); font-size: var(--step-0); }
+.sc-root :is(h3, h4, p) { margin: 0; }
+.sc-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s3); }
+
+.sc-modes { display: grid; grid-template-columns: 1fr 1fr; }
+.sc-mode {
+  min-block-size: var(--tap); padding: var(--s2); border: 2px solid var(--on-ink-muted); background: none; color: var(--on-ink);
+  font-weight: 650; line-height: 1.2; cursor: pointer; overflow-wrap: break-word;
+}
+.sc-mode:first-child { border-start-start-radius: var(--radius); border-end-start-radius: var(--radius); }
+.sc-mode:last-child { border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); border-inline-start: 0; }
+.sc-mode:hover { background: var(--ink-3); }
+.sc-mode[aria-pressed="true"] { background: var(--on-ink); border-color: var(--on-ink); color: var(--ink); }
+
+.sc-btn {
+  min-block-size: var(--tap); padding: var(--s2) var(--s4); border: 2px solid var(--on-ink-muted); border-radius: var(--radius);
+  background: none; color: var(--on-ink); font-weight: 650; line-height: 1.2; cursor: pointer;
+}
+.sc-btn:hover:not(:disabled) { background: var(--ink-3); }
+.sc-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.sc-btn-send { background: var(--sign); border-color: var(--sign); color: var(--ink); }
+.sc-btn-send:hover:not(:disabled) { background: var(--on-ink); }
+
+.sc-notice { display: grid; gap: var(--s3); justify-items: start; padding: var(--s3); background: var(--ink-2); border-radius: var(--radius); }
+
+.sc-view { position: relative; aspect-ratio: 4 / 3; background: var(--ink-2); overflow: hidden; border-radius: var(--radius); }
+/* Like a mirror, for the picture and the lines on it. */
+.sc-video, .sc-overlay { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transform: scaleX(-1); }
+.sc-status { position: absolute; inset-block-start: 0; inset-inline-start: 0; max-inline-size: 100%; padding: var(--s1) var(--s3); background: var(--ink); font-weight: 650; }
+
+/* The recognised sign as a subtitle. Cyan = signed by a student, see base.css. */
+.sc-bar { position: absolute; inset-inline: 0; inset-block-end: 0; background: var(--sign); color: var(--ink); }
+.sc-bar-text { padding: var(--s2) var(--s3); }
+.sc-bar-own { font-size: var(--step-1); font-weight: 750; line-height: 1.2; }
+.sc-bar-de { font-weight: 600; line-height: 1.25; }
+.sc-bar-note { font-size: var(--step--1); }
+.sc-count { block-size: 6px; background: var(--ink); transform-origin: 0 50%; animation: sc-count linear forwards; }
+[dir="rtl"] .sc-count { transform-origin: 100% 50%; }
+@keyframes sc-count { to { transform: scaleX(0); } }
+.sc-cancel { display: block; inline-size: 100%; min-block-size: 56px; border: 3px solid var(--ink); border-block-start: 0; background: var(--on-ink); color: var(--ink); font-size: var(--step-1); font-weight: 700; cursor: pointer; }
+.sc-cancel:hover { background: var(--line); }
+
+.sc-title { font-size: var(--step-1); font-weight: 700; }
+.sc-word { display: grid; gap: var(--s2); }
+.sc-word-text { justify-self: start; min-inline-size: 3ch; padding: var(--s1) var(--s3); background: var(--sign); color: var(--ink); font-size: var(--step-2); font-weight: 750; letter-spacing: 0.06em; line-height: 1.25; overflow-wrap: anywhere; }
+.sc-word-actions { display: grid; gap: var(--s2); }
+
+.sc-honest { display: grid; gap: var(--s1); color: var(--on-ink-muted); font-size: 0.9375rem; line-height: 1.4; }
+
+.sc-grid { display: grid; gap: var(--s4); }
+.sc-group { display: grid; gap: var(--s2); }
+.sc-group-title { font-size: 0.9375rem; font-weight: 650; color: var(--on-ink-muted); }
+.sc-phrases { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+.sc-phrase {
+  display: grid; align-content: center; gap: 2px; min-block-size: 52px; padding: var(--s2) var(--s3); border: 0; border-radius: var(--radius);
+  background: var(--ink-2); color: var(--on-ink); font-weight: 650; line-height: 1.25; text-align: start; cursor: pointer; overflow-wrap: break-word;
+}
+.sc-phrase:hover, .sc-key:hover { background: var(--ink-3); }
+.sc-phrase.is-tapped, .sc-key:active { background: var(--sign); color: var(--ink); }
+.sc-phrase-de { font-size: var(--step--1); font-weight: 450; color: var(--on-ink-muted); text-align: start; }
+.sc-root[dir="rtl"] :is(.sc-phrase-de, .sc-bar-de) { text-align: end; }
+.sc-phrase.is-tapped .sc-phrase-de { color: var(--ink); }
+.sc-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; }
+.sc-key { min-block-size: var(--tap); padding: 0; border: 0; border-radius: var(--radius); background: var(--ink-2); color: var(--on-ink); font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+
+@container (min-width: 350px) {
+  .sc-phrases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-word-actions { grid-template-columns: 1fr 1fr; }
+}
+@container (min-width: 700px) {
+  .sc-inner { padding: var(--s4); }
+  .sc-view { max-inline-size: 40rem; }
+  .sc-phrases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Without the animation the bar would vanish at once and lie about the time left. */
+@media (prefers-reduced-motion: reduce) { .sc-count { display: none; } }
