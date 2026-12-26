@@ -1,0 +1,150 @@
+/*
+ * One classroom on one screen: the teacher's laptop on the left, four phones on the right, the story above them.
+ * The screens are the real views. The rules for .tv-* and .sv-* below only fit them into this frame.
+ */
+.dm { --dm-gap: 1rem; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); block-size: 100dvh; min-block-size: 42rem; background: var(--paper); }
+.dm-glyph { inline-size: 1.25rem; block-size: 1.25rem; flex: none; fill: currentColor; }
+.dm-glyph-line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.dm-top { display: flex; align-items: center; gap: var(--s2) var(--s5); min-block-size: 3.5rem; padding: var(--s1) var(--s5); background: var(--ink); color: var(--on-ink); }
+.dm-brand { display: inline-flex; align-items: center; min-block-size: var(--tap); color: var(--teacher); font-size: var(--step-1); font-weight: 800; text-decoration: none; }
+.dm-honest { flex: 1; font-size: var(--step--1); line-height: 1.35; color: var(--on-ink-muted); }
+.dm-honest b { color: var(--on-ink); }
+.dm .dm-sound { min-inline-size: 7.5rem; }
+.dm .dm-sound[aria-pressed="true"] { background: var(--teacher); border-color: var(--teacher); color: var(--ink); }
+
+.dm-main {
+  display: grid; gap: 0 var(--dm-gap); min-block-size: 0; padding: var(--s3) var(--s5) var(--s4);
+  grid-template: "teacher story" 8.75rem "teacher phones" minmax(0, 1fr) / clamp(20rem, 30vw, 27.5rem) minmax(0, 1fr);
+}
+
+/* ---- the story ---- */
+.dm-story { grid-area: story; display: grid; grid-template-rows: 1fr auto; align-items: start; justify-items: start; gap: var(--s2); min-inline-size: 0; }
+.dm-story h1 { font-size: 1.75rem; font-weight: 750; letter-spacing: -0.01em; }
+.dm-note-text { max-inline-size: 85ch; margin-block-start: var(--s1); color: var(--muted); line-height: 1.35; }
+.dm-gloss { display: flex; align-items: baseline; gap: var(--s3); min-block-size: 2.25rem; line-height: 1.35; }
+.dm-gloss-label { flex: none; color: var(--muted); font-size: var(--step--1); }
+.dm-gloss-text { padding: 0.12em 0.45em 0.16em; background: var(--ink); font-size: 1.25rem; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.dm-gloss-text:empty { visibility: hidden; }
+.is-teacher .dm-gloss-text { color: var(--teacher); }
+.is-sign .dm-gloss-text { color: var(--sign); }
+.is-question .dm-gloss-text { color: var(--question); }
+.dm-gloss.is-hint { display: block; }
+.is-hint .dm-gloss-label { display: none; }
+.is-hint .dm-gloss-text { padding: 0; background: none; font-size: var(--step-0); }
+.dm-start { min-inline-size: 14rem; min-block-size: 3.5rem; background: var(--teacher); font-size: var(--step-1); font-weight: 750; }
+.dm-start:hover { background: var(--ink); color: var(--teacher); }
+.dm-next { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+/* ---- screens ---- */
+.dm-pane { display: flex; flex-direction: column; min-block-size: 0; min-inline-size: 0; }
+.dm-pane-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-block-size: 3rem; }
+.dm-pane-head h2 { overflow: hidden; font-size: var(--step-0); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.dm-swap { flex: none; min-block-size: var(--tap); padding: 0; border: 0; background: none; color: var(--muted); font-size: var(--step--1); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.dm-swap:hover { color: var(--text); }
+.dm-tabs { display: none; }
+.dm-phones { position: relative; grid-area: phones; display: grid; grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr)); gap: var(--dm-gap); min-block-size: 0; min-inline-size: 0; }
+.dm-frame { flex: 1; min-block-size: 0; overflow: hidden; border: 6px solid var(--ink-3); border-radius: 14px; background: var(--ink); }
+.dm-phone-screen { --dm-zoom: 0.76; zoom: var(--dm-zoom); block-size: 100%; }
+
+.dm-teacher { grid-area: teacher; }
+.dm-teacher-screen { flex: 1; min-block-size: 0; overflow: hidden; border: 6px solid var(--ink-3); border-radius: 14px; background: var(--paper); }
+.dm-teacher-screen .tv { block-size: 100%; }
+.dm-teacher-screen .tv-view { grid-template: "notices" auto "stage" minmax(8rem, 1fr) "radar" auto "inbox" minmax(9rem, 1.35fr) / minmax(0, 1fr); block-size: 100%; min-block-size: 0; }
+.dm-teacher-screen .tv-scroll { block-size: 100%; padding: var(--s3) var(--s4); }
+.dm-teacher-screen .tv-cap { font-size: 1rem; }
+.dm-teacher-screen .tv-interim, .dm-teacher-screen .tv-stage:not(.tv-talking) .tv-cap:last-child { font-size: 1.5rem; line-height: 1.4; }
+.dm-teacher-screen .tv-notice { padding: var(--s2) var(--s4); font-size: var(--step--1); }
+.dm-teacher-screen .tv-radar { padding: var(--s2) var(--s4) var(--s3); }
+.dm-teacher-screen .tv-strip { block-size: 2.75rem; }
+.dm-teacher-screen .tv-callout { min-block-size: 5.75rem; }
+.dm-teacher-screen .tv-hot { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; gap: var(--s2) var(--s3); }
+.dm-teacher-screen .tv-hot-count { min-inline-size: 0; font-size: var(--step-1); }
+.dm-teacher-screen .tv-hot-text { font-size: var(--step-0); }
+.dm-teacher-screen .tv-hot-actions .btn { flex: 1 1 auto; padding-inline: var(--s2); font-size: 1rem; white-space: nowrap; }
+.dm-teacher-screen .tv-inbox { min-block-size: 0; padding: var(--s3) var(--s4); }
+.dm-teacher-screen .tv-inbox-head { margin-block-end: var(--s2); }
+.dm-teacher-screen .tv-items { gap: var(--s2); overflow-y: auto; }
+.dm-teacher-screen .tv-item { padding: var(--s2) var(--s3); }
+.dm-teacher-screen .tv-item-sign .tv-item-text { font-size: 1.625rem; }
+
+/* On a low screen the newest message matters more than old captions. */
+@media (max-height: 820px) {
+  .dm-teacher-screen .tv-view:has(.tv-has-items) { grid-template-rows: auto 6.5rem auto minmax(0, 1fr); }
+}
+
+/* ---- the scripted sign ---- */
+.dm-sign { display: grid; gap: var(--s3); padding: var(--s2) 0.75rem var(--s3); }
+.dm-signing { position: relative; display: grid; gap: 0.1rem; padding: var(--s4) var(--s3) var(--s5); overflow: hidden; background: var(--sign); color: var(--ink); }
+.dm-signing b { font-size: 1.5rem; letter-spacing: 0.02em; }
+.dm-signing i { position: absolute; inset: auto 0 0; block-size: 8px; background: var(--ink); transform-origin: left; animation: dm-signing 2.7s linear both; }
+.is-paused .dm-signing i { animation-play-state: paused; }
+@keyframes dm-signing { from { transform: scaleX(0); } }
+.dm-sign-note { color: var(--on-ink-muted); font-size: 1rem; }
+.dm-sign-list { display: grid; gap: var(--s2); }
+
+/* ---- player ---- */
+.dm-player { display: grid; grid-template-columns: auto minmax(0, 1fr) 11rem; align-items: center; gap: var(--s5); padding: var(--s2) var(--s5) var(--s3); background: var(--ink); color: var(--on-ink); }
+.dm-buttons { display: flex; gap: var(--s2); }
+.dm-player .dm-toggle { min-inline-size: 8.5rem; background: var(--on-ink); border-color: var(--on-ink); color: var(--ink); }
+.dm-player .dm-toggle:hover { background: var(--line); border-color: var(--line); }
+.dm-player .dm-restart { padding-inline: 0.7rem; }
+.dm-steps { display: flex; gap: 4px; }
+.dm-steps li { flex: 1 1 0; min-inline-size: 0; }
+.dm-step { display: flex; flex-direction: column; justify-content: center; gap: var(--s1); inline-size: 100%; min-block-size: 3.25rem; padding: 0; border: 0; background: none; color: var(--on-ink-muted); text-align: start; cursor: pointer; }
+.dm-track { display: block; inline-size: 100%; block-size: 10px; background: var(--ink-3); overflow: hidden; }
+.dm-track i { display: block; block-size: 100%; background: var(--teacher); transform: scaleX(0); transform-origin: left; }
+.dm-step-label { overflow: hidden; font-size: 0.9375rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.dm-step:hover, .dm-step.is-now { color: var(--on-ink); }
+.dm-step:hover .dm-track { background: var(--muted); }
+.dm-info { font-size: var(--step--1); line-height: 1.3; }
+.dm-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.dm-status { color: var(--on-ink-muted); }
+
+/* ---- small laptop ---- */
+@media (max-width: 1439px) {
+  .dm-phone-screen { --dm-zoom: 0.68; }
+}
+/* Two phones and a bit of the third. The story scrolls to the one that matters. */
+@media (max-width: 1199px) {
+  .dm-main { grid-template-rows: 9.25rem minmax(0, 1fr); }
+  .dm-phones { grid-template-columns: repeat(4, 15.75rem); overflow-x: auto; scrollbar-width: thin; margin-inline-end: calc(-1 * var(--s5)); padding-inline-end: var(--s5); }
+  .dm-phone-screen { --dm-zoom: 0.8; }
+  .dm-story h1 { font-size: 1.5rem; }
+  .dm-note-text { font-size: 1rem; }
+  .dm-gloss-text { font-size: 1.125rem; }
+  .dm-honest span { display: none; }
+  .dm-player { grid-template-columns: auto minmax(0, 1fr) 7.5rem; gap: var(--s4); }
+  .dm-step-label { font-size: 0.875rem; }
+}
+
+/* ---- phone and upright tablet: one screen at a time, the story chooses which ---- */
+@media (max-width: 999px) {
+  .dm { min-block-size: 36rem; }
+  .dm-top { padding-inline: var(--s4); gap: var(--s3); }
+  .dm .dm-sound { min-inline-size: 0; padding-inline: var(--s3); white-space: nowrap; }
+  .dm-main { display: flex; flex-direction: column; padding: var(--s3) var(--s4); }
+  .dm-story { flex: none; min-block-size: 9.5rem; }
+  .dm-story h1 { font-size: 1.375rem; }
+  .dm-note-text { font-size: 1rem; }
+  .dm-gloss { display: block; }
+  .dm-gloss-label { display: block; }
+  .dm-tabs { flex: none; display: flex; margin-inline: calc(-1 * var(--s4)); padding-inline: var(--s4); overflow-x: auto; scrollbar-width: none; }
+  .dm-tab { flex: 1 0 auto; min-block-size: var(--tap); padding: 0 var(--s2); font-size: 1rem; border: 0; border-block-end: 4px solid var(--line); background: none; color: var(--muted); font-weight: 650; cursor: pointer; }
+  .dm-tab[aria-pressed="true"] { border-color: var(--ink); color: var(--text); }
+  .dm-phones { display: contents; }
+  .dm-pane { display: none; flex: 1; inline-size: 100%; max-inline-size: 34rem; margin-inline: auto; padding-block-start: var(--s2); }
+  .dm-pane.is-front { display: flex; }
+  .dm-pane-head h2, .dm-teacher .dm-pane-head { display: none; }
+  .dm-pane-head { justify-content: flex-end; margin-block-start: calc(-1 * var(--s2)); }
+  .dm-phone-screen { --dm-zoom: 0.82; }
+  .dm-teacher-screen .tv-view { overflow-y: auto; }
+  .dm-teacher-screen .tv-view:has(.tv-has-items) { grid-template: "notices" auto "stage" 8.5rem "inbox" max-content "radar" max-content / minmax(0, 1fr); }
+  .dm-teacher-screen .tv-items { overflow: visible; }
+  .dm-player { grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--s4); padding: var(--s1) var(--s4) var(--s2); }
+  .dm-steps { grid-column: 1 / -1; }
+  .dm-step { min-block-size: var(--tap); }
+  .dm-step-label { display: none; }
+  .dm-buttons { grid-row: 2; }
+  .dm-info { text-align: end; }
+}

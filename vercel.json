@@ -1,5 +1,5 @@
 {
-  "rewrites": [{ "source": "/((?!api/|assets/|mediapipe/|signs/|demo/).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!api/|assets/|mediapipe/|signs/).*)", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",
