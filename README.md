@@ -104,7 +104,8 @@ AI tools: the code was written with Claude Code (Anthropic) under our direction;
 | MediaPipe Tasks Vision, hand and pose models (Google) | Apache 2.0 |
 | supabase-js, qrcode, zod, Vite, Vitest, happy-dom | MIT |
 | TypeScript, playwright-core | Apache 2.0 |
-| Atkinson Hyperlegible Next, Noto Sans, Noto Sans Arabic | OFL 1.1 |
+| Gabarito, Atkinson Hyperlegible Next, Noto Sans, Noto Sans Arabic | OFL 1.1 |
+| Kokoro-82M (voice in the demo video, run locally) | Apache 2.0 |
 
 Sign lookup links go to [SignDict](https://signdict.org).
 

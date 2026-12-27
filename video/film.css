@@ -1,0 +1,101 @@
+@import "@fontsource-variable/gabarito";
+/*
+ * The film borrows the look of the website: squared paper with a red margin line, blue ink, colour covers.
+ * Own names (f-...) and own values, so changes to the website cannot break a shot.
+ */
+:root {
+  --f-pen: #1d3fc4; --f-deep: #14297f; --f-ink: #101418; --f-karo: #dde8f7; --f-line: #f0616b;
+  --f-yellow: #ffe14d; --f-cyan: #4de3ff; --f-green: #7df08c; --f-pink: #ff9ad5;
+  --f-head: "Gabarito Variable", sans-serif;
+  --f-text: "Atkinson Hyperlegible Next Variable", "Noto Sans Variable", "Noto Sans Arabic Variable", sans-serif;
+}
+html, body { margin: 0; overflow: hidden; background: #fff; }
+#film { position: relative; inline-size: 1920px; block-size: 1080px; overflow: hidden; background: #fff; color: var(--f-deep); font-family: var(--f-text); }
+.f-stage { position: absolute; inset: 0 0 124px; overflow: hidden; }
+.f-full .f-stage { inset: 0; }
+.f-world { position: absolute; inset: 0 auto auto 0; inline-size: 0; block-size: 0; transform-origin: 0 0; }
+.f-world > * { position: absolute; max-inline-size: none; }
+.f-fixed { position: absolute; inset: 0; pointer-events: none; }
+.f-fixed > * { position: absolute; }
+
+.f-paper {
+  inset: -4800px auto auto -4800px; inline-size: 14400px; block-size: 12000px;
+  background: linear-gradient(var(--f-karo) 2px, transparent 2px) 0 0 / 48px 48px, linear-gradient(90deg, var(--f-karo) 2px, transparent 2px) 0 0 / 48px 48px #fff;
+}
+.f-margin { inset: -4800px auto auto 0; inline-size: 4px; block-size: 12000px; background: var(--f-line); }
+
+/* ---- covers ---- */
+.f-cover { position: absolute; inset: 0; background: var(--cover); }
+.f-fold::before { content: ""; position: absolute; inset: 0 auto 0 0; inline-size: 144px; background: rgb(20 41 127 / 0.1); }
+.f-card { position: absolute; inset: 0; z-index: 9; background: var(--cover); }
+.f-card::before { content: ""; position: absolute; inset: 0 auto 0 0; inline-size: 144px; background: rgb(20 41 127 / 0.1); }
+.f-card h2 { position: absolute; inset: auto auto 200px 240px; margin: 0; color: var(--f-deep); font: 800 290px/0.98 var(--f-head); letter-spacing: -0.025em; white-space: nowrap; }
+.f-card h2 span { display: block; }
+
+/* ---- subtitles ---- */
+.f-band { position: absolute; inset: auto 0 0; block-size: 124px; display: grid; place-items: center; background: #fff; }
+.f-sub { margin: 0; color: var(--f-deep); font: 600 46px/1.2 var(--f-text); text-align: center; white-space: nowrap; }
+.f-full :is(.f-band, .f-scripted) { display: none; }
+
+/* ---- devices: the app inside is the real one ---- */
+.f-dev { overflow: hidden; background: var(--f-ink); }
+.f-phone { padding: 12px; border-radius: 46px; }
+.f-laptop { padding: 16px; border-radius: 26px; }
+/* Raised parts of a page stay inside their own device. */
+.f-phone, .f-laptop { isolation: isolate; }
+.f-screen { position: relative; block-size: 100%; overflow: hidden; border-radius: 10px; background: #fff; }
+.f-phone .f-screen { border-radius: 35px; }
+.f-screen > * { zoom: var(--zoom, 1); }
+.f-screen .tv, .f-screen .tv-full { block-size: 100%; }
+/* These hints describe the real computer in front of the user. In a scripted film they would claim something nobody checked. */
+.f-screen .tv-hint { display: none; }
+.f-screen iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+.f-screen * { scrollbar-width: none !important; cursor: none; }
+
+.f-label { margin: 0; color: var(--f-pen); font: 800 76px/1 var(--f-head); letter-spacing: -0.02em; white-space: nowrap; }
+.f-names { display: flex; gap: 52px; margin: 0; white-space: nowrap; color: var(--f-pen); font: 700 68px/1.2 var(--f-text); }
+.f-big { margin: 0; color: var(--f-pen); font: 800 200px/1 var(--f-head); letter-spacing: -0.025em; white-space: nowrap; }
+.f-big b { font-weight: 800; color: var(--f-deep); }
+/* A note of the film, not of the app: what the German or the picture means. */
+.f-note { margin: 0; inline-size: max-content; padding: 0.42em 0.7em 0.48em; border-radius: 0.35em; background: var(--f-pen); color: #fff; font: 700 44px/1.2 var(--f-head); }
+.f-pen { overflow: visible; fill: none; stroke: var(--f-pen); stroke-linecap: round; stroke-linejoin: round; }
+.f-tap { inline-size: 88px; block-size: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: rgb(20 41 127 / 0.28); border: 5px solid var(--f-deep); opacity: 0; }
+
+/* ---- s01 ---- */
+.f-word { margin: 0; color: var(--f-pen); font: 800 284px/432px var(--f-head); letter-spacing: -0.025em; white-space: nowrap; }
+.f-word span { position: relative; display: inline-block; margin-inline-end: 0.2em; }
+.f-word b { font-weight: inherit; }
+.f-word i { position: absolute; inset: auto 0 72px; block-size: 24px; border-radius: 12px; background: var(--f-pen); transform-origin: 0 50%; }
+
+/* ---- s05 ---- */
+.f-radar, .f-cut { box-shadow: 0 0 0 14px var(--f-pink); }
+.f-radar { overflow: hidden; block-size: 800px; background: var(--f-ink); border-radius: 26px 26px 0 0; padding: 16px 16px 0; }
+.f-radar .tv { zoom: 1.5; border-radius: 8px 8px 0 0; overflow: hidden; }
+.f-radar .tv-view { display: block !important; block-size: auto !important; min-block-size: 0 !important; }
+.f-radar :is(.tv-notice-area, .tv-stage, .tv-inbox, .tv-frame) { display: none !important; }
+.f-short .sv-interim { display: none; }
+
+/* ---- s06: stands where the camera picture is. A diagram, on purpose not a hand. ---- */
+.f-cam { container-type: inline-size; background: #fff; color: var(--f-deep); }
+.f-cam-view { position: relative; aspect-ratio: 1 / 1.02; margin-inline: 0.5rem; overflow: hidden; border-radius: 10px; background: linear-gradient(var(--f-karo) 1px, transparent 1px) 0 0 / 5cqi 5cqi, linear-gradient(90deg, var(--f-karo) 1px, transparent 1px) 0 0 / 5cqi 5cqi #fff; border: 2px solid var(--f-deep); }
+.f-cam-view svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.f-cam-view > p { position: absolute; left: 5%; margin: 0; font: 700 4.6cqi/1.1 var(--f-head); }
+/* Says so for as long as the sign is on its way. */
+.f-scripted { position: absolute; inset: auto auto 45px 48px; margin: 0; color: var(--f-deep); font: 500 26px/1.2 var(--f-text); }
+.f-cam .sc-bar { z-index: 2; }
+
+/* ---- s08 ---- */
+.f-asked { overflow: hidden; background: var(--f-ink); border-radius: 26px; padding: 14px; }
+.f-asked .tv { zoom: 2; border-radius: 8px; overflow: hidden; }
+.f-asked .tv-view { display: block !important; block-size: auto !important; min-block-size: 0 !important; }
+.f-asked :is(.tv-notice-area, .tv-stage, .tv-radar, .tv-frame, .tv-inbox-head, .tv-inbox-empty) { display: none !important; }
+.f-asked .tv-inbox { padding: 0; border: 0; min-block-size: 0 !important; }
+.f-asked .tv-items { margin: 0; padding: 0; }
+.f-asked .tv-item { border-radius: 0; }
+
+/* ---- s10 ---- */
+.f-foot { background: linear-gradient(90deg, #efc92c 0 4944px, var(--f-yellow) 0); }
+.f-address { margin: 0; color: var(--f-deep); font: 700 74px/1 var(--f-text); letter-spacing: -0.01em; white-space: nowrap; }
+.f-button { margin: 0; padding: 26px 46px 28px; border-radius: 18px; background: var(--f-pen); color: #fff; font: 700 48px/1.1 var(--f-text); white-space: nowrap; }
+.f-credits { margin: 0; color: var(--f-deep); font: 500 30px/1.4 var(--f-text); white-space: nowrap; }
+.f-fonts { position: absolute; inset: 0 auto auto 0; opacity: 0.001; font-size: 10px; inline-size: 600px; }
